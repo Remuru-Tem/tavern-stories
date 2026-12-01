@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Закулисье ролевого клуба „Пьяный дварф“ — Таверна историй</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   ПАЛИТРА С КАРТИНКИ (горно-лесная)
+   #263a39  #4b6969  #93b79b  #b86a2c  #463933
+   ========================================================= */
+:root{
+  --forest-deep:#263a39;
+  --forest-mid:#4b6969;
+  --moss-light:#93b79b;
+  --bark-amber:#b86a2c;
+  --earth:#463933;
+
+  --bg:#efe9dc;
+  --bg-2:#e7dfcf;
+  --bg-3:#ddd3bf;
+  --parchment:#f8f3e7;
+  --parchment-2:#efe6d3;
+  --parchment-3:#e4d9c2;
+
+  --ink:#2b2a24;
+  --ink-soft:#5a554a;
+
+  --moss:var(--forest-mid);
+  --moss-deep:var(--forest-deep);
+  --leaf:var(--moss-light);
+  --leaf-soft:#b8cdb8;
+  --amber:var(--bark-amber);
+  --amber-soft:#d59a62;
+  --clay:var(--earth);
+
+  --line:rgba(38,58,57,.22);
+  --shadow:0 12px 34px rgba(38,58,57,.16);
+  --radius:14px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  min-height:100vh;
+  font-family:'Spectral', Georgia, 'Times New Roman', serif;
+  font-size:18px; line-height:1.7;
+  color:var(--ink);
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(255,250,235,.65), transparent 55%),
+    radial-gradient(circle at 8% 4%, rgba(75,105,105,.22), transparent 42%),
+    radial-gradient(circle at 92% 2%, rgba(38,58,57,.16), transparent 38%),
+    radial-gradient(circle at 50% 112%, rgba(70,57,51,.22), transparent 58%),
+    linear-gradient(170deg, var(--bg), var(--bg-2) 55%, var(--bg-3));
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    repeating-linear-gradient(90deg, rgba(38,58,57,.035) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(0deg, rgba(38,58,57,.025) 0 1px, transparent 1px 6px),
+    radial-gradient(circle at 30% 20%, rgba(255,255,255,.22), transparent 40%);
+  mix-blend-mode:multiply;
+  opacity:.9;
+}
+
+/* ================= HEADER ================= */
+header{
+  position:sticky; top:0; z-index:50;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  gap:14px; padding:14px clamp(14px,3vw,32px);
+  background:linear-gradient(180deg, rgba(248,243,231,.98), rgba(239,230,211,.94));
+  border-bottom:1px solid var(--line);
+  box-shadow:0 6px 24px rgba(38,58,57,.14);
+  backdrop-filter:blur(8px);
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;}
+.brand .lantern{
+  font-size:1.6rem;
+  filter:drop-shadow(0 0 12px rgba(184,106,44,.8));
+  animation:lantern 4s ease-in-out infinite;
+  flex:0 0 auto;
+}
+@keyframes lantern{
+  0%,100%{opacity:.85;transform:scale(1);}
+  50%{opacity:1;transform:scale(1.06);}
+}
+.brand h1{
+  font-family:'Cinzel Decorative',serif;
+  font-size:clamp(.95rem,2.2vw,1.3rem);
+  letter-spacing:.3px; line-height:1.2;
+  color:var(--forest-deep);
+}
+nav{display:flex;gap:4px;flex-wrap:wrap;}
+nav button{
+  font-family:'Cinzel',serif; font-size:.76rem; letter-spacing:1.1px; text-transform:uppercase;
+  color:var(--ink-soft); background:transparent; border:1px solid transparent;
+  padding:9px 14px; border-radius:9px; cursor:pointer; transition:.22s;
+}
+nav button:hover{color:var(--forest-deep); border-color:var(--line); background:rgba(147,183,155,.22);}
+nav button.active{
+  color:#fff; border-color:var(--forest-deep);
+  background:linear-gradient(180deg,var(--forest-mid),var(--forest-deep));
+  box-shadow:0 4px 14px rgba(38,58,57,.32);
+}
+.user-area{display:flex;align-items:center;gap:10px;}
+.user-chip{
+  display:flex;align-items:center;gap:8px; padding:5px 14px 5px 5px; border-radius:22px;
+  background:rgba(147,183,155,.25); border:1px solid var(--line);
+  color:var(--forest-deep); font-family:'Cinzel',serif; font-size:.78rem;
+  cursor:pointer; transition:.22s;
+}
+.user-chip:hover{background:rgba(147,183,155,.4); border-color:var(--forest-mid);}
+.user-chip .avatar{
+  width:28px; height:28px; border-radius:50%;
+  background:linear-gradient(135deg,var(--amber-soft),var(--bark-amber));
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; font-weight:700; font-size:.9rem;
+  border:2px solid transparent;
+}
+.btn-logout{
+  padding:8px 14px; border-radius:9px; background:transparent;
+  border:1px solid var(--line); color:var(--ink-soft);
+  font-family:'Cinzel',serif; font-size:.72rem; cursor:pointer;
+  transition:.22s; letter-spacing:1px; text-transform:uppercase;
+}
+.btn-logout:hover{border-color:var(--earth); color:var(--earth);}
+
+/* ================= LAYOUT ================= */
+main{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 20px 90px;}
+.view{display:none;}
+.view.active{display:block;animation:fadeUp .4s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+
+/* ================= HERO ================= */
+.hero{text-align:center;padding:clamp(36px,7vw,72px) 10px clamp(26px,4vw,44px);}
+.hero h2{
+  font-family:'Cinzel Decorative',serif; font-size:clamp(1.5rem,4.4vw,2.7rem);
+  line-height:1.22; color:var(--forest-deep); margin-bottom:16px;
+  text-shadow:0 2px 0 rgba(255,255,255,.4);
+}
+.hero p{
+  max-width:660px; margin:0 auto 12px; font-size:clamp(1rem,2.2vw,1.18rem);
+  color:var(--ink-soft); font-style:italic;
+}
+.ornament{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  margin:22px auto; max-width:420px; color:var(--forest-mid); opacity:.85;
+}
+.ornament::before,.ornament::after{
+  content:""; flex:1; height:1px;
+  background:linear-gradient(90deg,transparent,var(--forest-mid),transparent);
+}
+.hero-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px;}
+
+/* ================= BUTTONS ================= */
+.btn{
+  font-family:'Cinzel',serif; font-size:.8rem; letter-spacing:1.1px; text-transform:uppercase;
+  padding:12px 24px; border-radius:10px; cursor:pointer; transition:.22s;
+  border:1px solid var(--line); background:var(--parchment);
+  color:var(--ink); display:inline-flex; align-items:center; gap:8px;
+}
+.btn:hover{border-color:var(--forest-mid); color:var(--forest-deep); box-shadow:var(--shadow); transform:translateY(-2px);}
+.btn-primary{
+  background:linear-gradient(180deg,var(--bark-amber),#8f4f1f);
+  color:#fff; border-color:#8f4f1f;
+  box-shadow:0 6px 18px rgba(143,79,31,.28);
+}
+.btn-primary:hover{color:#fff; box-shadow:0 8px 26px rgba(143,79,31,.42);}
+.btn-ghost{background:transparent;}
+
+/* ================= AUTH ================= */
+.auth-wrap{display:flex;justify-content:center;padding:clamp(30px,6vw,64px) 10px;}
+.auth-panel{width:min(480px,100%);}
+.auth-tabs{
+  display:flex;gap:6px;margin-bottom:22px;
+  background:rgba(248,243,231,.8);padding:5px;border-radius:11px;
+  border:1px solid var(--line);
+}
+.auth-tab{
+  flex:1;font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:1.1px;
+  text-transform:uppercase;padding:10px;border-radius:8px;cursor:pointer;
+  background:transparent;border:none;color:var(--ink-soft);transition:.22s;
+}
+.auth-tab.active{background:linear-gradient(180deg,var(--forest-mid),var(--forest-deep));color:#fff;font-weight:600;}
+.auth-form{display:flex;flex-direction:column;}
+.auth-form .btn{width:100%;justify-content:center;margin-top:8px;}
+.auth-note{
+  margin-top:20px;font-size:.88rem;color:var(--ink-soft);
+  font-style:italic;text-align:center;line-height:1.55;
+}
+
+/* ================= PANEL / FORM ================= */
+.panel{
+  background:linear-gradient(180deg, var(--parchment), var(--parchment-2));
+  border:1px solid var(--line); border-radius:var(--radius);
+  padding:clamp(22px,4vw,40px);
+  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.7);
+  position:relative;
+}
+.panel h3{
+  font-family:'Cinzel',serif; font-size:1.22rem; letter-spacing:.6px;
+  color:var(--forest-deep); margin-bottom:20px;
+  display:flex; align-items:center; gap:10px;
+}
+.field{margin-bottom:18px; display:flex; flex-direction:column; gap:7px;}
+.field label{
+  font-family:'Cinzel',serif; font-size:.74rem; letter-spacing:1.4px;
+  text-transform:uppercase; color:var(--ink-soft);
+}
+input,select,textarea{
+  font-family:'Spectral',Georgia,serif; font-size:1.05rem; color:var(--ink);
+  background:#fffdf6; border:1px solid var(--line);
+  border-radius:10px; padding:11px 14px; width:100%; transition:.22s; resize:vertical;
+}
+input::placeholder,textarea::placeholder{color:#a99f8a;font-style:italic;}
+input:focus,select:focus,textarea:focus{
+  outline:none; border-color:var(--forest-mid);
+  box-shadow:0 0 0 3px rgba(75,105,105,.25);
+}
+select option{background:#fffdf6;color:var(--ink);}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.hint{font-size:.84rem;color:var(--ink-soft);font-style:italic;text-align:right;}
+
+/* ================= LIBRARY ================= */
+.section-head{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:16px;margin:32px 0 22px;
+}
+.section-head h3{
+  font-family:'Cinzel Decorative',serif; font-size:clamp(1.3rem,3.2vw,1.8rem);
+  color:var(--forest-deep);
+}
+.search-box{position:relative;min-width:240px;flex:1;max-width:360px;}
+.search-box input{padding-left:40px;}
+.search-box span{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.55;}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px;}
+.card{
+  display:flex; flex-direction:column;
+  background:linear-gradient(165deg, #fffdf6, var(--parchment-2));
+  border:1px solid var(--line); border-radius:12px; padding:20px;
+  box-shadow:0 8px 24px rgba(38,58,57,.1); transition:.25s;
+  position:relative; overflow:hidden;
+}
+.card::before{
+  content:""; position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg,transparent,var(--forest-mid),var(--moss-light),var(--forest-mid),transparent);
+  opacity:.55; transition:.3s;
+}
+.card:hover{transform:translateY(-4px);border-color:var(--forest-mid);box-shadow:0 16px 36px rgba(38,58,57,.2);}
+.card:hover::before{opacity:1;}
+.card.read-flag{border-color:var(--forest-mid);}
+.card.read-flag::before{opacity:1;}
+.read-mark{
+  position:absolute; top:14px; right:14px;
+  width:28px; height:28px; border-radius:50%;
+  background:linear-gradient(135deg,var(--moss-light),var(--forest-mid));
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; font-size:.9rem; font-weight:bold;
+  box-shadow:0 2px 8px rgba(38,58,57,.45);
+}
+.badge{
+  align-self:flex-start; font-family:'Cinzel',serif;
+  font-size:.64rem; letter-spacing:1.2px; text-transform:uppercase;
+  padding:4px 10px; border-radius:20px; margin-bottom:10px;
+  color:var(--forest-deep); border:1px solid rgba(75,105,105,.35);
+  background:rgba(147,183,155,.28);
+}
+.card h4{
+  font-family:'Cinzel',serif; font-size:1.12rem; line-height:1.35;
+  color:var(--ink); margin-bottom:6px; padding-right:34px;
+}
+.card .meta{font-size:.84rem;color:var(--ink-soft);font-style:italic;margin-bottom:10px;}
+.progress-bar{
+  height:5px; background:rgba(38,58,57,.12);
+  border-radius:3px; overflow:hidden; margin-bottom:10px;
+}
+.progress-bar .fill{height:100%;background:linear-gradient(90deg,var(--forest-mid),var(--moss-light));transition:width .3s;}
+.card .preview{
+  font-size:.98rem; color:var(--ink-soft); flex:1; margin-bottom:16px;
+  display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden;
+  line-height:1.6;
+}
+.card-actions{display:flex;gap:7px;flex-wrap:wrap;}
+.icon-btn{
+  font-family:'Cinzel',serif; font-size:.7rem; letter-spacing:.8px; text-transform:uppercase;
+  padding:8px 12px; border-radius:8px; cursor:pointer; transition:.2s;
+  background:rgba(147,183,155,.16); border:1px solid var(--line);
+  color:var(--ink-soft);
+}
+.icon-btn:hover{color:var(--forest-deep);border-color:var(--forest-mid);background:rgba(147,183,155,.3);}
+.icon-btn.read{
+  flex:1;background:linear-gradient(180deg,var(--forest-mid),var(--forest-deep));
+  color:#fff;border-color:var(--forest-deep);font-weight:600;
+}
+.icon-btn.read:hover{color:#fff;box-shadow:0 0 16px rgba(38,58,57,.4);}
+.icon-btn.del:hover{color:var(--earth);border-color:var(--earth);background:rgba(70,57,51,.14);}
+
+.empty{
+  text-align:center;padding:64px 20px;color:var(--ink-soft);
+  font-style:italic;font-size:1.08rem;
+}
+.empty .big{display:block;font-size:3rem;margin-bottom:12px;opacity:.55;}
+
+/* ================= READER ================= */
+#view-reader{padding-top:26px;}
+.reader-page{
+  max-width:860px; margin:0 auto;
+  background:linear-gradient(180deg,#fffdf6,var(--parchment-2));
+  border:1px solid var(--line); border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:clamp(26px,5vw,56px);
+}
+.reader-topbar{
+  display:flex; justify-content:space-between; align-items:center; gap:12px;
+  flex-wrap:wrap; margin-bottom:22px;
+}
+.reader-topbar .back{
+  font-family:'Cinzel',serif; font-size:.76rem; letter-spacing:1px; text-transform:uppercase;
+  background:transparent; border:1px solid var(--line); color:var(--ink-soft);
+  padding:9px 16px; border-radius:9px; cursor:pointer; transition:.2s;
+}
+.reader-topbar .back:hover{border-color:var(--forest-mid);color:var(--forest-deep);}
+.reader-page .r-badge{
+  display:inline-block;font-family:'Cinzel',serif;font-size:.66rem;
+  letter-spacing:1.4px;text-transform:uppercase;
+  padding:4px 11px;border-radius:20px;margin-bottom:14px;
+  color:var(--forest-deep);border:1px solid rgba(75,105,105,.35);background:rgba(147,183,155,.28);
+}
+.reader-page h2{
+  font-family:'Cinzel Decorative',serif;font-size:clamp(1.4rem,3.6vw,2rem);
+  line-height:1.28;color:var(--forest-deep);margin-bottom:8px;
+}
+.reader-page .r-meta{
+  font-style:italic;font-size:.95rem;color:var(--ink-soft);
+  padding-bottom:16px;margin-bottom:22px;
+  border-bottom:1px solid var(--line);
+}
+.reader-page .r-text{
+  white-space:pre-wrap; word-wrap:break-word;
+  font-family:'Spectral',Georgia,serif;
+  font-size:clamp(1.12rem,2vw,1.26rem);
+  line-height:1.95;
+  color:var(--ink);
+  max-width:70ch;
+  margin:0 auto;
+}
+.reader-page .r-actions{
+  display:flex;gap:10px;flex-wrap:wrap;
+  margin-top:28px;padding-top:22px;
+  border-top:1px solid var(--line);
+  max-width:70ch; margin-left:auto; margin-right:auto;
+}
+.reader-page .r-actions button{
+  font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:1px;text-transform:uppercase;
+  padding:11px 16px;border-radius:9px;cursor:pointer;transition:.2s;
+  border:1px solid var(--line);background:rgba(147,183,155,.16);color:var(--ink-soft);
+  display:inline-flex;align-items:center;gap:7px;
+}
+.reader-page .r-actions button:hover{background:var(--forest-mid);color:#fff;border-color:var(--forest-deep);}
+.reader-page .r-actions button.primary{
+  background:linear-gradient(180deg,var(--forest-mid),var(--forest-deep));color:#fff;border-color:var(--forest-deep);
+}
+.reader-page .r-actions button.primary:hover{box-shadow:0 0 18px rgba(38,58,57,.45);}
+
+/* ================= PROFILE ================= */
+.profile-head{
+  display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-bottom:24px;
+}
+.profile-avatar{
+  width:74px;height:74px;border-radius:50%;
+  background:linear-gradient(135deg,var(--amber-soft),var(--bark-amber));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-family:'Cinzel Decorative',serif;font-size:1.7rem;
+  border:3px solid transparent;
+}
+.profile-avatar.frame-moss{border-color:var(--forest-mid);box-shadow:0 0 0 4px rgba(147,183,155,.4);}
+.profile-avatar.frame-amber{border-color:var(--bark-amber);box-shadow:0 0 0 4px rgba(184,106,44,.35);}
+.profile-avatar.frame-leaf{border-color:var(--moss-light);box-shadow:0 0 0 4px rgba(147,183,155,.5);}
+.profile-avatar.frame-ink{border-color:var(--forest-deep);box-shadow:0 0 0 4px rgba(38,58,57,.3);}
+
+.profile-title-wrap{flex:1;min-width:180px;}
+.profile-title-wrap h2{font-family:'Cinzel Decorative',serif;color:var(--forest-deep);font-size:1.5rem;}
+.level-line{display:flex;align-items:center;gap:10px;margin-top:6px;flex-wrap:wrap;}
+.level-badge{
+  font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.6px;
+  padding:3px 11px;border-radius:20px;background:var(--forest-mid);color:#fff;
+}
+.xp-bar{flex:1;min-width:140px;height:8px;background:rgba(38,58,57,.14);border-radius:5px;overflow:hidden;}
+.xp-bar .fill{height:100%;background:linear-gradient(90deg,var(--bark-amber),var(--moss-light));transition:width .4s;}
+.xp-text{font-size:.82rem;color:var(--ink-soft);font-style:italic;white-space:nowrap;}
+
+.profile-stats{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:12px;margin-bottom:24px;
+}
+.stat{
+  background:rgba(255,253,246,.85);border:1px solid var(--line);
+  border-radius:11px;padding:16px;text-align:center;
+}
+.stat-num{font-family:'Cinzel Decorative',serif;font-size:1.8rem;color:var(--forest-deep);line-height:1;}
+.stat-label{font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink-soft);margin-top:7px;}
+
+.profile-section-title{
+  font-family:'Cinzel',serif;font-size:.98rem;letter-spacing:.6px;
+  color:var(--forest-deep);margin:24px 0 11px;
+}
+.profile-item{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+  padding:11px 15px;background:rgba(255,253,246,.75);
+  border:1px solid var(--line);border-radius:10px;margin-bottom:7px;
+}
+.profile-item strong{color:var(--ink);font-family:'Cinzel',serif;font-size:.92rem;display:block;}
+.pi-meta{font-size:.8rem;color:var(--ink-soft);font-style:italic;}
+.empty-small{color:var(--ink-soft);font-style:italic;padding:6px 0;font-size:.94rem;}
+.profile-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px;}
+
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:640px){.settings-grid{grid-template-columns:1fr;}}
+.toggle-row{display:flex;align-items:center;gap:10px;font-size:.95rem;color:var(--ink-soft);}
+.toggle-row input{width:auto;}
+.cosmetic-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.cosmetic-chip{
+  font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.6px;
+  padding:7px 12px;border-radius:9px;cursor:pointer;
+  border:1px solid var(--line);background:rgba(147,183,155,.14);color:var(--ink-soft);
+  transition:.2s;
+}
+.cosmetic-chip:hover{border-color:var(--forest-mid);}
+.cosmetic-chip.selected{background:var(--forest-mid);color:#fff;border-color:var(--forest-deep);}
+.cosmetic-chip.locked{opacity:.45;cursor:not-allowed;text-decoration:line-through;}
+
+/* ================= FRIENDS ================= */
+.friend-tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap;}
+.friend-tab{
+  font-family:'Cinzel',serif;font-size:.74rem;letter-spacing:.8px;text-transform:uppercase;
+  padding:8px 14px;border-radius:9px;cursor:pointer;border:1px solid var(--line);
+  background:transparent;color:var(--ink-soft);transition:.2s;
+}
+.friend-tab.active{background:var(--forest-mid);color:#fff;border-color:var(--forest-deep);}
+.friend-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 15px;background:rgba(255,253,246,.75);
+  border:1px solid var(--line);border-radius:10px;margin-bottom:8px;flex-wrap:wrap;
+}
+.friend-row .who{display:flex;align-items:center;gap:10px;min-width:0;}
+.mini-avatar{
+  width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,var(--amber-soft),var(--bark-amber));
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.85rem;
+  flex:0 0 auto;
+}
+.friend-name{font-family:'Cinzel',serif;font-size:.92rem;color:var(--ink);}
+.friend-sub{font-size:.78rem;color:var(--ink-soft);font-style:italic;}
+
+/* ================= ACHIEVEMENTS ================= */
+.achievements-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;
+}
+.ach{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:14px;border-radius:11px;border:1px solid var(--line);
+  background:rgba(255,253,246,.75);
+}
+.ach.locked{opacity:.5;filter:grayscale(.6);}
+.ach-icon{font-size:1.6rem;flex:0 0 auto;line-height:1;}
+.ach-body strong{font-family:'Cinzel',serif;font-size:.9rem;color:var(--ink);display:block;margin-bottom:2px;}
+.ach-body span{font-size:.82rem;color:var(--ink-soft);font-style:italic;}
+.ach-reward{
+  display:inline-block;margin-top:5px;font-size:.72rem;font-family:'Cinzel',serif;
+  padding:2px 8px;border-radius:20px;background:rgba(184,106,44,.2);color:#7a4a1e;
+}
+
+/* ================= ABOUT ================= */
+.about-text p{margin-bottom:14px;color:var(--ink-soft);}
+.about-text strong{color:var(--forest-deep);font-weight:600;}
+.note{
+  margin-top:20px;padding:15px 18px;border-radius:10px;
+  border-left:3px solid var(--bark-amber);
+  background:rgba(184,106,44,.12);
+  font-size:.95rem;color:var(--ink-soft);font-style:italic;
+}
+
+/* ================= TOAST ================= */
+#toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,120%);
+  z-index:200;padding:13px 24px;border-radius:11px;
+  font-family:'Cinzel',serif;font-size:.82rem;letter-spacing:.6px;
+  background:linear-gradient(180deg,var(--forest-mid),var(--forest-deep));
+  color:#fff;border:1px solid var(--forest-deep);
+  box-shadow:0 12px 36px rgba(38,58,57,.42);
+  transition:transform .4s cubic-bezier(.2,1.2,.4,1);
+  pointer-events:none;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis;
+}
+#toast.show{transform:translate(-50%,0);}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:640px){
+  body{font-size:17px;}
+  header{flex-direction:column;align-items:stretch;gap:10px;}
+  .brand{justify-content:center;text-align:center;}
+  nav{justify-content:center;}
+  nav button{padding:8px 10px;font-size:.68rem;}
+  .row{grid-template-columns:1fr;}
+  .reader-page .r-actions button{flex:1;justify-content:center;font-size:.68rem;padding:10px 10px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="lantern">🕯</span>
+    <h1>Закулисье ролевого клуба „Пьяный дварф“</h1>
+  </div>
+  <nav id="nav" style="display:none;">
+    <button data-view="home" class="active">Главная</button>
+    <button data-view="library">Библиотека</button>
+    <button data-view="add">Добавить историю</button>
+    <button data-view="friends">Друзья</button>
+    <button data-view="profile">Профиль</button>
+    <button data-view="about">О таверне</button>
+  </nav>
+  <div class="user-area" id="userArea" style="display:none;">
+    <div class="user-chip" id="userChip" title="Открыть профиль">
+      <div class="avatar" id="userAvatar">?</div>
+      <span id="userName">—</span>
+    </div>
+    <button class="btn-logout" id="logoutBtn">Выйти</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ АВТОРИЗАЦИЯ ============ -->
+  <section id="view-auth" class="view active">
+    <div class="auth-wrap">
+      <div class="panel auth-panel">
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-tab="login">Вход</button>
+          <button class="auth-tab" data-tab="register">Регистрация</button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <div class="field">
+            <label for="loginName">Имя</label>
+            <input id="loginName" type="text" maxlength="30" required placeholder="Имя вашего героя">
+          </div>
+          <div class="field">
+            <label for="loginPass">Пароль</label>
+            <input id="loginPass" type="password" maxlength="100" required placeholder="••••••">
+          </div>
+          <button type="submit" class="btn btn-primary">Войти</button>
+        </form>
+
+        <form id="registerForm" class="auth-form" style="display:none;">
+          <div class="field">
+            <label for="regName">Имя</label>
+            <input id="regName" type="text" maxlength="30" required placeholder="Имя вашего героя">
+          </div>
+          <div class="field">
+            <label for="regPass">Пароль</label>
+            <input id="regPass" type="password" minlength="4" maxlength="100" required placeholder="Не короче 4 символов">
+          </div>
+          <div class="field">
+            <label for="regPass2">Повторите пароль</label>
+            <input id="regPass2" type="password" maxlength="100" required placeholder="••••••">
+          </div>
+          <button type="submit" class="btn btn-primary">Создать профиль</button>
+        </form>
+
+        <p class="auth-note">
+          Профили и истории хранятся только в вашем браузере. Пароль защищает от случайного
+          входа, это не интернет-аккаунт. Можно создать несколько профилей — как сохранения в игре.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ГЛАВНАЯ ============ -->
+  <section id="view-home" class="view">
+    <div class="hero">
+      <h2>Закулисье ролевого клуба „Пьяный дварф“</h2>
+      <div class="ornament">✦</div>
+      <p>Таверна на краю мира, где участники клуба и гости оставляют свои истории,<br>а случайный путник может прочесть их при свете свечи.</p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary" data-goto="add">📜 Рассказать историю</button>
+        <button class="btn" data-goto="library">📚 Войти в библиотеку</button>
+      </div>
+    </div>
+
+    <div class="panel" style="text-align:center;">
+      <h3 style="justify-content:center;">🔥 Слово хозяина таверны</h3>
+      <p style="color:var(--ink-soft);max-width:720px;margin:0 auto;font-style:italic;">
+        «Здесь не судят за вымысел и не требуют правды. Оставь свою повесть —
+        о драконах ли, о буднях ли — и она будет ждать того, кому нужна именно эта сказка.
+        Копируй, сохраняй, уноси с собой — огонь не жадный».
+      </p>
+      <div class="ornament" style="margin-top:26px;">✦</div>
+      <p style="font-size:.95rem;color:var(--ink-soft);font-style:italic;">
+        Историй в библиотеке: <strong id="homeCount" style="color:var(--forest-deep);font-style:normal;">0</strong>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ ДОБАВИТЬ ============ -->
+  <section id="view-add" class="view">
+    <div class="panel" style="margin-top:34px;">
+      <h3>🖋 Оставить историю в таверне</h3>
+      <form id="storyForm">
+        <div class="field">
+          <label for="f-title">Название истории *</label>
+          <input id="f-title" type="text" maxlength="120" required
+                 placeholder="Например: Пламя над Драконьим перевалом">
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="f-author">Автор / псевдоним</label>
+            <input id="f-author" type="text" maxlength="60" placeholder="По умолчанию — имя профиля">
+          </div>
+          <div class="field">
+            <label for="f-genre">Жанр</label>
+            <select id="f-genre">
+              <option>Фэнтези</option>
+              <option>Тёмное фэнтези</option>
+              <option>Приключения</option>
+              <option>Мистика</option>
+              <option>Хоррор</option>
+              <option>Сказка</option>
+              <option>Драма</option>
+              <option>Юмор</option>
+              <option>Другое</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-text">Текст истории *</label>
+          <textarea id="f-text" rows="15" required
+                    placeholder="Однажды, в таверне на краю мира..."></textarea>
+          <div class="hint"><span id="charCount">0</span> символов</div>
+        </div>
+        <button type="submit" class="btn btn-primary">📜 Опубликовать</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ БИБЛИОТЕКА ============ -->
+  <section id="view-library" class="view">
+    <div class="section-head">
+      <h3>📚 Библиотека историй</h3>
+      <div class="search-box">
+        <span>🔍</span>
+        <input id="searchInput" type="text" placeholder="Поиск по названию, автору, тексту...">
+      </div>
+    </div>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <!-- ============ ЧИТАЛКА ============ -->
+  <section id="view-reader" class="view">
+    <div class="reader-page">
+      <div class="reader-topbar">
+        <button class="back" id="readerBack">← Назад в библиотеку</button>
+        <span id="readerPos" style="font-family:'Cinzel',serif;font-size:.74rem;color:var(--ink-soft);"></span>
+      </div>
+      <span class="r-badge" id="r-badge"></span>
+      <h2 id="r-title"></h2>
+      <div class="r-meta" id="r-meta"></div>
+      <div class="r-text" id="r-text"></div>
+      <div class="r-actions">
+        <button class="primary" id="btnCopy">📋 Скопировать</button>
+        <button id="btnDownload">💾 Сохранить в документ</button>
+        <button id="btnMarkRead">✓ Отметить прочитанным</button>
+        <button id="btnResetPos" style="display:none;">↺ Сбросить позицию</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ПРОФИЛЬ ============ -->
+  <section id="view-profile" class="view">
+    <div class="panel" style="margin-top:34px;">
+      <div class="profile-head">
+        <div class="profile-avatar" id="profileAvatar">?</div>
+        <div class="profile-title-wrap">
+          <h2 id="profileName">Профиль</h2>
+          <div class="level-line">
+            <span class="level-badge" id="levelBadge">Уровень 1</span>
+            <div class="xp-bar"><div class="fill" id="xpFill" style="width:0%"></div></div>
+            <span class="xp-text" id="xpText">0 / 100 XP</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-stats" id="profileStats"></div>
+
+      <h4 class="profile-section-title">📖 В процессе</h4>
+      <div id="profileInProgress"></div>
+
+      <h4 class="profile-section-title">✅ Прочитано</h4>
+      <div id="profileRead"></div>
+
+      <h4 class="profile-section-title">🏅 Достижения</h4>
+      <div class="achievements-grid" id="achievementsGrid"></div>
+
+      <h4 class="profile-section-title">🎨 Кастомизация</h4>
+      <div class="settings-grid">
+        <div>
+          <div class="field" style="margin-bottom:10px;">
+            <label>Рамка аватара</label>
+            <div class="cosmetic-grid" id="framePicker"></div>
+          </div>
+          <div class="field">
+            <label>Цвет кнопок профиля</label>
+            <div class="cosmetic-grid" id="themePicker"></div>
+          </div>
+        </div>
+        <div>
+          <div class="toggle-row" style="margin-bottom:14px;">
+            <input type="checkbox" id="privacyToggle">
+            <label for="privacyToggle" style="text-transform:none;letter-spacing:0;font-family:'Spectral',serif;font-size:.95rem;color:var(--ink-soft);">
+              Скрывать прочитанное от друзей
+            </label>
+          </div>
+          <p style="font-size:.85rem;color:var(--ink-soft);font-style:italic;">
+            Если включено, друзья не увидят, что вы читали и на каком месте остановились.
+          </p>
+        </div>
+      </div>
+
+      <h4 class="profile-section-title">💾 Резервная копия</h4>
+      <p style="font-size:.9rem;color:var(--ink-soft);font-style:italic;margin-bottom:12px;">
+        Скачайте JSON-файл, чтобы перенести профили, истории и прогресс в другой браузер
+        или восстановить после очистки данных.
+      </p>
+      <div class="profile-actions">
+        <button class="btn" id="btnExport">📥 Скачать копию</button>
+        <button class="btn" id="btnImportTrigger">📂 Загрузить копию</button>
+        <input type="file" id="importFile" accept=".json,application/json" style="display:none;">
+        <button class="btn" id="btnClearProgress">↺ Сбросить прогресс</button>
+        <button class="btn" id="btnDeleteAccount" style="border-color:var(--earth);color:var(--earth);">🗑 Удалить профиль</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ДРУЗЬЯ ============ -->
+  <section id="view-friends" class="view">
+    <div class="panel" style="margin-top:34px;">
+      <h3>🤝 Друзья</h3>
+
+      <div class="friend-tabs">
+        <button class="friend-tab active" data-ftab="all">Все профили</button>
+        <button class="friend-tab" data-ftab="requests">Заявки</button>
+        <button class="friend-tab" data-ftab="friends">Мои друзья</button>
+      </div>
+
+      <div class="field" style="margin-bottom:18px;">
+        <input id="friendSearch" type="text" placeholder="Поиск профиля по имени...">
+      </div>
+
+      <div id="friendsList"></div>
+    </div>
+  </section>
+
+  <!-- ============ О ТАВЕРНЕ ============ -->
+  <section id="view-about" class="view">
+    <div class="panel about-text" style="margin-top:34px;">
+      <h3>🏮 О таверне ролевого клуба „Пьяный дварф“</h3>
+      <p>Это место для тех, кто пишет и для тех, кто читает. Здесь можно <strong>загрузить свой рассказ</strong>,
+         чтобы его увидели другие гости, <strong>скопировать любой текст одним нажатием</strong>
+         и <strong>сохранить историю в документ</strong> — на память или для чтения офлайн.</p>
+      <p>У каждого профиля свой прогресс: какие истории прочитаны, на каком месте вы остановились.
+         Всё это сохраняется в вашем браузере и не пропадает при обновлении страницы.</p>
+      <div class="note">
+        ⚠️ Данные хранятся в <strong>localStorage</strong> конкретного браузера. Чтобы истории видели
+        все посетители по ссылке, а профили работали на любом устройстве, понадобится серверная часть
+        (база данных + API) — этот макет легко к ней подключить. А пока для переноса используйте
+        экспорт/импорт резервной копии в разделе «Профиль».
+      </div>
+      <div class="ornament" style="margin:30px auto;">✦</div>
+      <p style="text-align:center;font-style:italic;color:var(--ink-soft);">
+        «Заходи гостем — уходи рассказчиком».
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* =========================================================
+   ПОДКЛЮЧЕНИЕ К SUPABASE (ИСПРАВЛЕННАЯ ВЕРСИЯ)
+   ========================================================= */
+const sb = supabase.createClient(
+  'https://ldilaffbxanbotnebpgt.supabase.co', 
+  'sb_publishable_3ajJcko2h4Ds59QBYKL4-A_eunFAp8P'
+);
+
+let users = {};
+let stories = [];
+let currentUser = null;
+let currentStory = null;
+let currentUserProfile = null; 
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+}
+
+function formatDate(ts){
+  return new Date(ts).toLocaleDateString('ru-RU', {day:'2-digit', month:'long', year:'numeric'});
+}
+
+async function loadCloudData() {
+  const { data: storiesData, error: stErr } = await sb.from('stories').select('*').order('ts', { ascending: false });
+  if (stErr) console.error("Ошибка загрузки историй:", stErr);
+  stories = storiesData || [];
+
+  const { data: profilesData, error: prErr } = await sb.from('profiles').select('*');
+  if (prErr) console.error("Ошибка загрузки профилей:", prErr);
+  
+  users = {};
+  if (profilesData) {
+    profilesData.forEach(p => {
+      users[p.username] = {
+        id: p.id, hash: 'cloud', createdAt: Date.now(), privacy: p.privacy, cosmetic: p.cosmetic
+      };
+    });
+  }
+
+  const { data: { session } } = await sb.auth.getSession();
+  if (session) {
+    const profile = profilesData?.find(p => p.id === session.user.id);
+    if (profile) {
+      currentUser = profile.username;
+      currentUserProfile = profile;
+    }
+  } else {
+    currentUser = null;
+    currentUserProfile = null;
+  }
+
+  updateHeaderVisibility();
+  switchView(currentUser ? 'home' : 'auth');
+}
+
+document.querySelectorAll('.auth-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const isLogin = tab.dataset.tab === 'login';
+    document.getElementById('loginForm').style.display = isLogin ? 'flex' : 'none';
+    document.getElementById('registerForm').style.display = isLogin ? 'none' : 'flex';
+  });
+});
+
+document.getElementById('registerForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = document.getElementById('regName').value.trim();
+  const p1 = document.getElementById('regPass').value;
+  const p2 = document.getElementById('regPass2').value;
+
+  if (name.length < 2) return showToast('Имя слишком короткое');
+  if (p1.length < 6) return showToast('Пароль должен быть не короче 6 символов');
+  if (p1 !== p2) return showToast('Пароли не совпадают');
+
+  // Проверяем, свободно ли имя
+  const { data: existing } = await sb.from('profiles').select('id').eq('username', name).maybeSingle();
+  if (existing) return showToast('⚠ Это имя уже занято');
+
+  const randomString = Math.random().toString(36).substring(2, 10);
+  const fakeEmail = `user_${randomString}@gmail.com`;
+
+  showToast('Создаем профиль...');
+
+  const { data: authData, error: authErr } = await sb.auth.signUp({ 
+    email: fakeEmail, 
+    password: p1,
+    options: { data: { username: name } }
+  });
+  
+  if (authErr) return showToast('⚠ ' + authErr.message);
+
+  // Если сессия есть (значит Confirm email выключен) — пускаем сразу
+  if (authData.session) {
+    showToast('🎉 Успешно! Входим...');
+    
+    // Принудительно записываем данные в память сайта, чтобы не ждать базу
+    currentUser = name;
+    currentUserProfile = {
+      id: authData.user.id,
+      username: name,
+      email: fakeEmail,
+      privacy: { hideRead: false },
+      cosmetic: { frame: 'default', theme: 'moss' },
+      progress: {},
+      friends: [],
+      requests: []
+    };
+    
+    updateHeaderVisibility();
+    switchView('home');
+    
+    // В фоне обновляем данные из базы, чтобы подтянуть всё остальное
+    setTimeout(loadCloudData, 1000);
+  } else {
+    // Если сессии нет — значит в Supabase всё еще включено подтверждение почты
+    showToast('⚠ Требуется подтверждение email. Выключите Confirm email в Supabase!');
+  }
+});
+
+document.getElementById('logoutBtn').addEventListener('click', async () => {
+  await sb.auth.signOut();
+  currentUser = null;
+  currentUserProfile = null;
+  updateHeaderVisibility();
+  switchView('auth');
+});
+
+document.getElementById('userChip').addEventListener('click', () => switchView('profile'));
+
+const navButtons = document.querySelectorAll('#nav button');
+const views = {
+  auth: document.getElementById('view-auth'), home: document.getElementById('view-home'),
+  library: document.getElementById('view-library'), add: document.getElementById('view-add'),
+  reader: document.getElementById('view-reader'), profile: document.getElementById('view-profile'),
+  friends: document.getElementById('view-friends'), about: document.getElementById('view-about')
+};
+
+function updateHeaderVisibility(){
+  const nav = document.getElementById('nav');
+  const area = document.getElementById('userArea');
+  if(currentUser){
+    nav.style.display = 'flex'; area.style.display = 'flex';
+    document.getElementById('userName').textContent = currentUser;
+    document.getElementById('userAvatar').textContent = currentUser[0].toUpperCase();
+  } else {
+    nav.style.display = 'none'; area.style.display = 'none';
+  }
+}
+
+function switchView(name){
+  if(!currentUser && name !== 'auth') name = 'auth';
+  if(currentUser && name === 'auth') name = 'home';
+
+  Object.values(views).forEach(v => v.classList.remove('active'));
+  if(views[name]) views[name].classList.add('active');
+  navButtons.forEach(b => b.classList.toggle('active', b.dataset.view === name));
+  window.scrollTo({top:0, behavior:'smooth'});
+
+  if(name === 'library') renderLibrary();
+  if(name === 'home') updateHomeCount();
+  if(name === 'profile') renderProfile();
+  if(name === 'friends') renderFriends();
+}
+
+navButtons.forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
+document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => switchView(b.dataset.goto)));
+
+function getProgress(storyId){
+  if(!currentUserProfile) return {pct:0, read:false, ts:0};
+  return currentUserProfile.progress[storyId] || {pct:0, read:false, ts:0};
+}
+
+async function setProgress(storyId, patch){
+  if(!currentUserProfile) return;
+  const cur = getProgress(storyId);
+  currentUserProfile.progress[storyId] = Object.assign({}, cur, patch, {ts: Date.now()});
+  await sb.from('profiles').update({ progress: currentUserProfile.progress }).eq('id', currentUserProfile.id);
+}
+
+function calcXP(){
+  if(!currentUserProfile) return 0;
+  let xp = 0; const u = currentUserProfile.progress || {};
+  Object.keys(u).forEach(sid => {
+    if(u[sid].read){
+      const story = stories.find(s => s.id === sid);
+      xp += 10 + Math.max(1, Math.floor((story ? story.text.length : 0) / 1000));
+    }
+  });
+  return xp;
+}
+
+function levelInfo(xp){
+  let level = 1, need = 100, acc = 0;
+  while(xp >= acc + need){ acc += need; level++; need = level * 100; }
+  return { level, xpInLevel: xp - acc, need, pct: Math.round(((xp - acc) / need) * 100) };
+}
+
+const ACHIEVEMENTS = [
+  { id:'first',   icon:'🌱', title:'Первый росток',   desc:'Прочитайте первую историю', test:st => st.readCount >= 1,  reward:null },
+  { id:'five',    icon:'🍃', title:'Лесной житель',   desc:'Прочитайте 5 историй',      test:st => st.readCount >= 5,  reward:'frame-moss' },
+  { id:'ten',     icon:'🌳', title:'Древо познания',  desc:'Прочитайте 10 историй',     test:st => st.readCount >= 10, reward:'theme-forest' }
+];
+
+function getStats(){
+  const xp = calcXP(); const li = levelInfo(xp);
+  const u = currentUserProfile ? currentUserProfile.progress : {};
+  let readCount = 0, chars = 0;
+  Object.keys(u).forEach(sid => {
+    if(u[sid].read){
+      readCount++;
+      const story = stories.find(s => s.id === sid);
+      if(story) chars += story.text.length;
+    }
+  });
+  return { xp, level: li.level, readCount, chars, li };
+}
+
+function unlockedAchievements(){ return ACHIEVEMENTS.filter(a => a.test(getStats())); }
+function hasReward(rewardId){ if(!rewardId) return true; return unlockedAchievements().some(a => a.reward === rewardId); }
+
+const grid = document.getElementById('grid');
+const searchInput = document.getElementById('searchInput');
+
+function renderLibrary(){
+  if(!grid) return;
+  const q = (searchInput.value || '').trim().toLowerCase();
+  const list = stories.filter(s => !q || (s.title + ' ' + s.author + ' ' + s.genre + ' ' + s.text).toLowerCase().includes(q));
+
+  if(!list.length){
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1;"><span class="big">🕸</span>${stories.length ? 'Ничего не нашлось.' : 'Библиотека пуста.'}</div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(s => {
+    const p = getProgress(s.id);
+    const preview = s.text.length > 180 ? s.text.slice(0,180).trim() + '…' : s.text;
+    let cardClass = 'card', readMark = '', progressHtml = '', readLabel = 'Читать';
+
+    if(p.read){ cardClass += ' read-flag'; readMark = '<div class="read-mark">✓</div>'; readLabel = 'Читать снова'; }
+    else if(p.pct > 0 && p.pct < 100){
+      progressHtml = `<div class="progress-bar"><div class="fill" style="width:${p.pct}%"></div></div>`;
+      readLabel = `Продолжить (${p.pct}%)`;
+    }
+
+    return `
+      <article class="${cardClass}" data-id="${s.id}">
+        ${readMark}
+        <span class="badge">${escapeHtml(s.genre)}</span>
+        <h4>${escapeHtml(s.title)}</h4>
+        <div class="meta">✍ ${escapeHtml(s.author)} · ${escapeHtml(s.date)}</div>
+        ${progressHtml}
+        <div class="preview">${escapeHtml(preview)}</div>
+        <div class="card-actions">
+          <button class="icon-btn read" data-act="read">${readLabel}</button>
+          <button class="icon-btn" data-act="copy">📋</button>
+          <button class="icon-btn" data-act="download">💾</button>
+          ${currentUser === s.author ? `<button class="icon-btn del" data-act="delete">✕</button>` : ''}
+        </div>
+      </article>`;
+  }).join('');
+}
+
+grid.addEventListener('click', e => {
+  const btn = e.target.closest('[data-act]');
+  if(!btn) return;
+  const story = stories.find(s => s.id === btn.closest('.card').dataset.id);
+  if(!story) return;
+  if(btn.dataset.act === 'read') openReader(story);
+  if(btn.dataset.act === 'copy') copyStory(story);
+  if(btn.dataset.act === 'download') downloadDoc(story);
+  if(btn.dataset.act === 'delete') deleteStory(story);
+});
+
+searchInput.addEventListener('input', renderLibrary);
+
+function openReader(story){
+  currentStory = story;
+  const p = getProgress(story.id);
+
+  document.getElementById('r-badge').textContent = story.genre;
+  document.getElementById('r-title').textContent = story.title;
+  document.getElementById('r-meta').textContent = `✍ ${story.author} · ${story.date}`;
+  document.getElementById('r-text').textContent = story.text;
+
+  switchView('reader');
+  updateReaderButtons();
+
+  // Восстанавливаем позицию!
+  setTimeout(() => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (p.pct > 0 && p.pct < 100 && !p.read) {
+      // Если есть сохраненный прогресс, скроллим туда
+      window.scrollTo({ top: max * (p.pct / 100), behavior: 'smooth' });
+      showToast(`Возвращаемся на место (${p.pct}%)`);
+    } else {
+      // Если читаем впервые или уже прочитано — наверх
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+    
+    if (document.getElementById('readerPos')) {
+      document.getElementById('readerPos').textContent = 'Позиция: ' + (p.pct || 0) + '%';
+    }
+  }, 100); // Небольшая задержка, чтобы страница успела прогрузиться
+}
+
+document.getElementById('btnMarkRead').addEventListener('click', () => {
+  if(!currentStory) return;
+  const p = getProgress(currentStory.id);
+  setProgress(currentStory.id, p.read ? {read:false, pct:0} : {read:true, pct:100});
+  showToast(p.read ? 'Отметка снята' : '✓ Прочитано');
+  updateReaderButtons();
+});
+
+function updateReaderButtons(){
+  if(!currentStory) return;
+  const p = getProgress(currentStory.id);
+  document.getElementById('btnMarkRead').textContent = p.read ? '↺ Снять отметку' : '✓ Отметить прочитанным';
+  document.getElementById('btnResetPos').style.display = (p.pct > 0 || p.read) ? 'inline-flex' : 'none';
+}
+
+document.getElementById('f-text').addEventListener('input', (e) => { document.getElementById('charCount').textContent = e.target.value.length; });
+
+document.getElementById('storyForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const title = document.getElementById('f-title').value.trim();
+  const text = document.getElementById('f-text').value.trim();
+  const author = document.getElementById('f-author').value.trim() || currentUser;
+  const genre = document.getElementById('f-genre').value;
+
+  if(!title || !text) return showToast('Заполните поля');
+
+  const newStory = { id: 's-' + Date.now(), title, author, genre, text, ts: Date.now(), date: formatDate(Date.now()) };
+  showToast('Отправка...');
+  
+  const { error } = await sb.from('stories').insert([newStory]);
+  if(error) return showToast('Ошибка: ' + error.message);
+
+  stories.unshift(newStory);
+  document.getElementById('storyForm').reset();
+  showToast('📜 История добавлена!');
+  switchView('library');
+});
+
+async function deleteStory(story){
+  if(!confirm(`Удалить историю «${story.title}»?`)) return;
+  const { error } = await sb.from('stories').delete().eq('id', story.id);
+  if(error) return showToast('Ошибка удаления: ' + error.message);
+  stories = stories.filter(s => s.id !== story.id);
+  renderLibrary();
+  showToast('История удалена');
+}
+
+function renderProfile(){
+  if(!currentUser || !currentUserProfile) return;
+  const st = getStats();
+  const cos = currentUserProfile.cosmetic;
+
+  document.getElementById('profileName').textContent = currentUser;
+  document.getElementById('profileAvatar').textContent = currentUser[0].toUpperCase();
+  document.getElementById('profileAvatar').className = 'profile-avatar' + (cos.frame !== 'default' ? ' ' + cos.frame : '');
+  document.getElementById('levelBadge').textContent = 'Уровень ' + st.li.level;
+  document.getElementById('xpFill').style.width = st.li.pct + '%';
+  document.getElementById('xpText').textContent = st.li.xpInLevel + ' / ' + st.li.need + ' XP';
+
+  document.getElementById('profileStats').innerHTML = `
+    <div class="stat"><div class="stat-num">${st.readCount}</div><div class="stat-label">Прочитано</div></div>
+    <div class="stat"><div class="stat-num">${st.xp}</div><div class="stat-label">Всего XP</div></div>
+    <div class="stat"><div class="stat-num">${st.chars.toLocaleString('ru-RU')}</div><div class="stat-label">Символов</div></div>
+  `;
+
+  const unlocked = unlockedAchievements().map(a => a.id);
+  document.getElementById('achievementsGrid').innerHTML = ACHIEVEMENTS.map(a => {
+    const on = unlocked.includes(a.id);
+    return `<div class="ach ${on ? '' : 'locked'}"><div class="ach-icon">${a.icon}</div><div class="ach-body"><strong>${a.title}</strong><span>${a.desc}</span></div></div>`;
+  }).join('');
+
+  document.getElementById('framePicker').innerHTML = ['default', 'frame-moss', 'frame-amber', 'frame-leaf', 'frame-ink'].map(f => {
+    const ok = f === 'default' || hasReward(f);
+    return `<button class="cosmetic-chip ${cos.frame === f ? 'selected' : ''} ${ok ? '' : 'locked'}" data-frame="${f}" ${ok ? '' : 'disabled'}>${f === 'default' ? 'Стандарт' : f.replace('frame-', '')}</button>`;
+  }).join('');
+}
+
+document.getElementById('framePicker').addEventListener('click', async e => {
+  const chip = e.target.closest('[data-frame]');
+  if(!chip || chip.disabled) return;
+  currentUserProfile.cosmetic.frame = chip.dataset.frame;
+  renderProfile();
+  await sb.from('profiles').update({ cosmetic: currentUserProfile.cosmetic }).eq('id', currentUserProfile.id);
+  showToast('Рамка обновлена');
+});
+
+function renderFriends(){
+  if(!currentUser) return;
+  const listEl = document.getElementById('friendsList');
+  const allNames = Object.keys(users).filter(n => n !== currentUser);
+  
+  if(!allNames.length) { listEl.innerHTML = '<p class="empty-small">Пока нет других пользователей.</p>'; return; }
+
+  listEl.innerHTML = allNames.map(n => `
+    <div class="friend-row"><div class="who"><div class="mini-avatar">${n[0].toUpperCase()}</div><div><span class="friend-name">${escapeHtml(n)}</span></div></div><div class="card-actions"><button class="icon-btn" disabled>В разработке</button></div></div>
+  `).join('');
+}
+
+function updateHomeCount(){ document.getElementById('homeCount').textContent = stories.length; }
+
+async function copyToClipboard(text){
+  try { await navigator.clipboard.writeText(text); return true; } catch(e) {}
+  try {
+    const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0;';
+    document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
+  } catch(e){ return false; }
+}
+async function copyStory(story){ const ok = await copyToClipboard(`${story.title}\n${story.author} · ${story.genre} · ${story.date}\n\n${story.text}`); showToast(ok ? '📋 Скопировано' : 'Ошибка'); }
+document.getElementById('btnCopy').addEventListener('click', () => { if(currentStory) copyStory(currentStory); });
+function safeFileName(name){ return (name || 'история').replace(/[\\/:*?"<>|]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 80) || 'история'; }
+function downloadDoc(story){
+  const bodyHtml = escapeHtml(story.text).replace(/\r?\n/g, '<br>');
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${escapeHtml(story.title)}</title><style>@page{size:A4;margin:2cm;}body{font-family:'Times New Roman',serif;font-size:14pt;line-height:1.6;color:#1a1a1a;}h1{font-size:20pt;margin:0 0 6pt 0;}.meta{font-size:11pt;font-style:italic;color:#666;margin:0 0 20pt 0;}.body{text-align:justify;}</style></head><body><h1>${escapeHtml(story.title)}</h1><p class="meta">${escapeHtml(story.author)} &middot; ${escapeHtml(story.genre)} &middot; ${escapeHtml(story.date)}</p><div class="body">${bodyHtml}</div></body></html>`;
+  const blob = new Blob(['\ufeff', html], {type: 'application/msword'}); const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = safeFileName(story.title) + '.doc';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(() => URL.revokeObjectURL(url), 1500); showToast('💾 Сохранено');
+}
+document.getElementById('btnDownload').addEventListener('click', () => { if(currentStory) downloadDoc(currentStory); });
+// =========================================================
+// ОТСЛЕЖИВАНИЕ ПРОГРЕССА ЧТЕНИЯ
+// =========================================================
+let scrollTimer = null;
+
+window.addEventListener('scroll', () => {
+  // Работает только если открыта читалка и есть текущая история
+  if (!currentStory || !currentUser || !views.reader.classList.contains('active')) return;
+
+  clearTimeout(scrollTimer);
+  
+  // Ждем 500 мс после последнего скролла, чтобы не спамить базу
+  scrollTimer = setTimeout(() => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (max <= 0) return;
+
+    const pct = Math.min(100, Math.round((window.scrollY / max) * 100));
+    const prev = getProgress(currentStory.id);
+    
+    // Если пользователь долистал до самого низа, ставим статус "Прочитано"
+    const nearBottom = window.scrollY >= max - 50;
+    const patch = { pct: pct };
+    if (nearBottom && !prev.read) {
+      patch.read = true;
+      showToast('✓ История прочитана!');
+    }
+
+    // Обновляем в памяти и отправляем в Supabase
+    setProgress(currentStory.id, patch);
+    
+    // Обновляем текст позиции в читалке
+    if (document.getElementById('readerPos')) {
+      document.getElementById('readerPos').textContent = 'Позиция: ' + pct + '%';
+    }
+  }, 500);
+});
+document.getElementById('btnResetPos').addEventListener('click', () => {
+  if(!currentStory) return;
+  setProgress(currentStory.id, {pct:0, read:false});
+  window.scrollTo({top:0, behavior:'smooth'});
+  updateReaderButtons();
+  showToast('Позиция чтения сброшена');
+});
+loadCloudData();
+</script>
+</body>
+</html>
