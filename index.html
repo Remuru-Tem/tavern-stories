@@ -826,12 +826,9 @@ function formatDate(ts){
 
 async function loadCloudData() {
   const { data: storiesData, error: stErr } = await sb.from('stories').select('*').order('ts', { ascending: false });
-  if (stErr) console.error("Ошибка загрузки историй:", stErr);
   stories = storiesData || [];
 
-  const { data: profilesData, error: prErr } = await sb.from('profiles').select('*');
-  if (prErr) console.error("Ошибка загрузки профилей:", prErr);
-  
+  const { data: profilesData } = await sb.from('profiles').select('*');
   users = {};
   if (profilesData) {
     profilesData.forEach(p => {
@@ -867,6 +864,25 @@ document.querySelectorAll('.auth-tab').forEach(tab => {
   });
 });
 
+document.getElementById('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = document.getElementById('loginName').value.trim();
+  const pass = document.getElementById('loginPass').value;
+
+  const { data: profile, error: findErr } = await sb.from('profiles').select('email').eq('username', name).single();
+  
+  if (findErr || !profile) {
+    showToast('⚠ Профиль с таким именем не найден');
+    return;
+  }
+
+  const { error } = await sb.auth.signInWithPassword({ email: profile.email, password: pass });
+  if (error) { showToast('⚠ Неверный пароль'); return; }
+  
+  showToast('👋 Добро пожаловать, ' + name);
+  await loadCloudData();
+});
+
 document.getElementById('registerForm').addEventListener('submit', async e => {
   e.preventDefault();
   const name = document.getElementById('regName').value.trim();
@@ -877,14 +893,11 @@ document.getElementById('registerForm').addEventListener('submit', async e => {
   if (p1.length < 6) return showToast('Пароль должен быть не короче 6 символов');
   if (p1 !== p2) return showToast('Пароли не совпадают');
 
-  // Проверяем, свободно ли имя
   const { data: existing } = await sb.from('profiles').select('id').eq('username', name).maybeSingle();
   if (existing) return showToast('⚠ Это имя уже занято');
 
   const randomString = Math.random().toString(36).substring(2, 10);
   const fakeEmail = `user_${randomString}@gmail.com`;
-
-  showToast('Создаем профиль...');
 
   const { data: authData, error: authErr } = await sb.auth.signUp({ 
     email: fakeEmail, 
@@ -892,33 +905,13 @@ document.getElementById('registerForm').addEventListener('submit', async e => {
     options: { data: { username: name } }
   });
   
-  if (authErr) return showToast('⚠ ' + authErr.message);
+  if (authErr) { showToast('⚠ ' + authErr.message); return; }
 
-  // Если сессия есть (значит Confirm email выключен) — пускаем сразу
   if (authData.session) {
-    showToast('🎉 Успешно! Входим...');
-    
-    // Принудительно записываем данные в память сайта, чтобы не ждать базу
-    currentUser = name;
-    currentUserProfile = {
-      id: authData.user.id,
-      username: name,
-      email: fakeEmail,
-      privacy: { hideRead: false },
-      cosmetic: { frame: 'default', theme: 'moss' },
-      progress: {},
-      friends: [],
-      requests: []
-    };
-    
-    updateHeaderVisibility();
-    switchView('home');
-    
-    // В фоне обновляем данные из базы, чтобы подтянуть всё остальное
-    setTimeout(loadCloudData, 1000);
+    showToast('🎉 Профиль создан!');
+    await loadCloudData();
   } else {
-    // Если сессии нет — значит в Supabase всё еще включено подтверждение почты
-    showToast('⚠ Требуется подтверждение email. Выключите Confirm email в Supabase!');
+    showToast('⚠ Выключите Confirm email в Supabase!');
   }
 });
 
@@ -1081,32 +1074,36 @@ searchInput.addEventListener('input', renderLibrary);
 function openReader(story){
   currentStory = story;
   const p = getProgress(story.id);
-
   document.getElementById('r-badge').textContent = story.genre;
   document.getElementById('r-title').textContent = story.title;
   document.getElementById('r-meta').textContent = `✍ ${story.author} · ${story.date}`;
   document.getElementById('r-text').textContent = story.text;
-
   switchView('reader');
   updateReaderButtons();
-
-  // Восстанавливаем позицию!
+  
   setTimeout(() => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     if (p.pct > 0 && p.pct < 100 && !p.read) {
-      // Если есть сохраненный прогресс, скроллим туда
       window.scrollTo({ top: max * (p.pct / 100), behavior: 'smooth' });
       showToast(`Возвращаемся на место (${p.pct}%)`);
     } else {
-      // Если читаем впервые или уже прочитано — наверх
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
-    
     if (document.getElementById('readerPos')) {
       document.getElementById('readerPos').textContent = 'Позиция: ' + (p.pct || 0) + '%';
     }
-  }, 100); // Небольшая задержка, чтобы страница успела прогрузиться
+  }, 100);
 }
+
+document.getElementById('readerBack').addEventListener('click', () => {
+  if(currentStory && currentUser) {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 100;
+    setProgress(currentStory.id, {pct: Math.round(pct)});
+  }
+  currentStory = null;
+  switchView('library');
+});
 
 document.getElementById('btnMarkRead').addEventListener('click', () => {
   if(!currentStory) return;
@@ -1114,6 +1111,14 @@ document.getElementById('btnMarkRead').addEventListener('click', () => {
   setProgress(currentStory.id, p.read ? {read:false, pct:0} : {read:true, pct:100});
   showToast(p.read ? 'Отметка снята' : '✓ Прочитано');
   updateReaderButtons();
+});
+
+document.getElementById('btnResetPos').addEventListener('click', () => {
+  if(!currentStory) return;
+  setProgress(currentStory.id, {pct:0, read:false});
+  window.scrollTo({top:0, behavior:'smooth'});
+  updateReaderButtons();
+  showToast('Позиция чтения сброшена');
 });
 
 function updateReaderButtons(){
@@ -1226,49 +1231,31 @@ function downloadDoc(story){
   document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(() => URL.revokeObjectURL(url), 1500); showToast('💾 Сохранено');
 }
 document.getElementById('btnDownload').addEventListener('click', () => { if(currentStory) downloadDoc(currentStory); });
-// =========================================================
-// ОТСЛЕЖИВАНИЕ ПРОГРЕССА ЧТЕНИЯ
-// =========================================================
+
+// Отслеживание прогресса скролла
 let scrollTimer = null;
-
 window.addEventListener('scroll', () => {
-  // Работает только если открыта читалка и есть текущая история
   if (!currentStory || !currentUser || !views.reader.classList.contains('active')) return;
-
   clearTimeout(scrollTimer);
-  
-  // Ждем 500 мс после последнего скролла, чтобы не спамить базу
   scrollTimer = setTimeout(() => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     if (max <= 0) return;
-
     const pct = Math.min(100, Math.round((window.scrollY / max) * 100));
     const prev = getProgress(currentStory.id);
-    
-    // Если пользователь долистал до самого низа, ставим статус "Прочитано"
     const nearBottom = window.scrollY >= max - 50;
     const patch = { pct: pct };
     if (nearBottom && !prev.read) {
       patch.read = true;
       showToast('✓ История прочитана!');
     }
-
-    // Обновляем в памяти и отправляем в Supabase
     setProgress(currentStory.id, patch);
-    
-    // Обновляем текст позиции в читалке
     if (document.getElementById('readerPos')) {
       document.getElementById('readerPos').textContent = 'Позиция: ' + pct + '%';
     }
   }, 500);
 });
-document.getElementById('btnResetPos').addEventListener('click', () => {
-  if(!currentStory) return;
-  setProgress(currentStory.id, {pct:0, read:false});
-  window.scrollTo({top:0, behavior:'smooth'});
-  updateReaderButtons();
-  showToast('Позиция чтения сброшена');
-});
+
+// Запуск
 loadCloudData();
 </script>
 </body>
