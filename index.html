@@ -641,6 +641,61 @@ select option{background:#fffdf6;color:var(--ink);}
   object-fit: cover; 
   border-radius: 50%;
 }
+  .reader-bottom-nav{
+  display:none;
+  max-width:70ch;
+  margin:22px auto 0;
+  padding-top:18px;
+  border-top:1px solid var(--line);
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.reader-bottom-nav.show{display:flex;}
+.reader-bottom-nav .rbn-info{
+  font-family:'Cinzel',serif;
+  font-size:.75rem;
+  color:var(--ink-soft);
+}
+.reader-bottom-nav button{
+  font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:1px;text-transform:uppercase;
+  padding:11px 16px;border-radius:9px;cursor:pointer;transition:.2s;
+  border:1px solid var(--line);background:rgba(147,183,155,.16);color:var(--ink-soft);
+  display:inline-flex;align-items:center;gap:7px;
+}
+.reader-bottom-nav button:hover{background:var(--forest-mid);color:#fff;border-color:var(--forest-deep);}
+
+.floating-home-btn{
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  z-index:80;
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  border:1px solid rgba(245,225,185,.35);
+  background:linear-gradient(180deg,#3a4a2b,#26301d);
+  color:#f6d573;
+  font-size:1.25rem;
+  cursor:pointer;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 6px 20px rgba(0,0,0,.4);
+  transition:.22s;
+}
+.floating-home-btn.show{display:flex;}
+.floating-home-btn:hover{
+  color:#fff;
+  border-color:#f6d573;
+  background:linear-gradient(180deg,#4a5c38,#2f3c25);
+  transform:translateY(-2px);
+}
+
+@media(max-width:640px){
+  .floating-home-btn{width:42px;height:42px;font-size:1.1rem;bottom:14px;left:14px;}
+}
 </style>
 
 </head>
@@ -862,12 +917,13 @@ select option{background:#fffdf6;color:var(--ink);}
       <div class="r-meta" id="r-meta"></div>
        <div id="readerCollectionNav"></div>
       <div class="r-text" id="r-text"></div>
-      <div class="r-actions">
+         <div class="r-actions">
         <button class="primary" id="btnCopy">📋 Скопировать</button>
         <button id="btnDownload">💾 Сохранить в документ</button>
         <button id="btnMarkRead">✓ Отметить прочитанным</button>
         <button id="btnResetPos" style="display:none;">↺ Сбросить позицию</button>
       </div>
+      <div id="readerBottomNav" class="reader-bottom-nav"></div>
     </div>
   </section>
 
@@ -990,6 +1046,7 @@ select option{background:#fffdf6;color:var(--ink);}
 </main>
 
 <div id="toast"></div>
+   <button id="floatingHomeBtn" class="floating-home-btn" title="На главную">🏠</button>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -1138,7 +1195,16 @@ document.getElementById('logoutBtn').addEventListener('click', async () => {
   switchView('auth');
 });
 
-document.getElementById('userChip').addEventListener('click', () => switchView('profile'));
+document.getElementById('floatingHomeBtn').addEventListener('click', () => {
+  if (currentStory && currentUser) {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 100;
+    setProgress(currentStory.id, {pct: Math.round(pct)});
+  }
+  currentStory = null;
+  readerReturnView = 'library';
+  switchView('home');
+});
 
 /* =========================================================
    НАВИГАЦИЯ
@@ -1175,6 +1241,8 @@ function switchView(name){
   Object.values(views).forEach(v => v && v.classList.remove('active'));
   if (views[name]) views[name].classList.add('active');
   navButtons.forEach(b => b.classList.toggle('active', b.dataset.view === name));
+  const homeBtn = document.getElementById('floatingHomeBtn');
+  if (homeBtn) homeBtn.classList.toggle('show', name === 'reader');
   window.scrollTo({top:0, behavior:'smooth'});
 
   if (name === 'library') renderLibrary();
@@ -1427,8 +1495,9 @@ function openReader(story, returnView){
 
   document.getElementById('r-text').textContent = story.text;
   switchView('reader');
-  updateReaderButtons();
+   updateReaderButtons();
   updateReaderCollectionNav();
+  updateReaderBottomNav();
 
   setTimeout(() => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -1442,7 +1511,29 @@ function openReader(story, returnView){
     if (posEl) posEl.textContent = 'Позиция: ' + (p.pct || 0) + '%';
   }, 100);
 }
+function updateReaderBottomNav(){
+  const el = document.getElementById('readerBottomNav');
+  if (!el) return;
+  if (!currentStory || !currentStory.collection){
+    el.classList.remove('show'); el.innerHTML = ''; return;
+  }
+  const list = getCollectionStories(currentStory.collection);
+  const idx = list.findIndex(s => s.id === currentStory.id);
+  if (idx < 0){ el.classList.remove('show'); el.innerHTML = ''; return; }
 
+  const prev = list[idx - 1];
+  const next = list[idx + 1];
+
+  el.classList.add('show');
+  el.innerHTML = `
+    <div class="rbn-info">📚 ${idx + 1} из ${list.length}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      ${prev ? `<button id="prevInCollectionBottom" title="${escapeHtml(prev.title)}">← Пред.</button>` : ''}
+      ${next ? `<button id="nextInCollectionBottom" title="${escapeHtml(next.title)}">След. →</button>` : ''}
+    </div>`;
+  if (prev) document.getElementById('prevInCollectionBottom').addEventListener('click', () => openReader(prev, readerReturnView));
+  if (next) document.getElementById('nextInCollectionBottom').addEventListener('click', () => openReader(next, readerReturnView));
+}
 function updateReaderCollectionNav(){
   const el = document.getElementById('readerCollectionNav');
   if (!el) return;
