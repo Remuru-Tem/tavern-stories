@@ -583,50 +583,41 @@ select option{background:#fffdf6;color:var(--ink);}
   .reader-page .r-actions button{flex:1;justify-content:center;font-size:.68rem;padding:10px 10px;}
 }
 </style>
-/* ... ваш старый код ... */
-@media(max-width:640px){
-  body{font-size:17px;}
-  header{flex-direction:column;align-items:stretch;gap:10px;}
-  .brand{justify-content:center;text-align:center;}
-  nav{justify-content:center;}
-  nav button{padding:8px 10px;font-size:.68rem;}
-  .row{grid-template-columns:1fr;}
-  .reader-page .r-actions button{flex:1;justify-content:center;font-size:.68rem;padding:10px 10px;}
-}
-
-/* ========================================= */
-/* ВСТАВЛЯЙТЕ НОВЫЙ КОД СЮДА */
 @media (max-width: 640px) {
+  /* 1. Отключаем "липкую" шапку и убираем размытие */
   header {
     position: relative;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    padding: 10px 12px; 
+    padding: 10px 12px; /* Уменьшаем отступы */
     gap: 8px;
   }
+
+  /* 2. Разрешаем кнопкам меню переноситься на новую строку */
   nav {
     flex-wrap: wrap;
     justify-content: center;
     gap: 4px;
   }
+
+  /* 3. Уменьшаем размеры кнопок и шрифтов */
   nav button {
     padding: 6px 8px;
-    font-size: 0.65rem; 
+    font-size: 0.65rem; /* Чуть меньше шрифт */
   }
+
   .brand h1 {
-    font-size: 1rem; 
-    transform: none; 
+    font-size: 1rem; /* Уменьшаем заголовок */
+    transform: none; /* Убираем смещение, которое было в оригинале */
   }
+
+  /* Делаем аватарку в шапке компактной, чтобы она не растягивалась */
   .user-chip .avatar {
     width: 26px;
     height: 26px;
     font-size: 0.75rem;
   }
 }
-/* ========================================= */
-
-</style>
-</head>
 </head>
 <body>
 <canvas id="dust-canvas"></canvas>
