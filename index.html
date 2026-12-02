@@ -77,12 +77,57 @@ header{
   box-shadow:0 6px 24px rgba(0,0,0,.4);
   backdrop-filter:blur(8px);
 }
-.brand .lantern{
-  font-size:1.6rem;
-  display: inline-block; /* Обязательно для правильной работы анимации движения */
-  flex:0 0 auto;
-  /* Запускаем новую анимацию мерцания */
-  animation: candleFlicker 1.5s infinite alternate ease-in-out;
+/* Контейнер для свечки */
+.candle-container {
+  width: 32px;
+  height: 50px;
+  flex: 0 0 auto;
+  /* Золотое свечение вокруг всей свечи */
+  filter: drop-shadow(0 0 8px rgba(255, 180, 50, 0.6));
+  animation: candleFloat 4s ease-in-out infinite alternate;
+}
+
+.candle-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Мягкое покачивание всей свечи */
+@keyframes candleFloat {
+  0% { transform: translateY(0) rotate(-1deg); }
+  100% { transform: translateY(-2px) rotate(1deg); }
+}
+
+/* Свечение вокруг огня (дышит) */
+.candle-halo {
+  fill: rgba(255, 150, 0, 0.15);
+  animation: haloPulse 1.5s infinite alternate;
+}
+@keyframes haloPulse {
+  0% { r: 15px; opacity: 0.5; }
+  100% { r: 22px; opacity: 0.8; }
+}
+
+/* Внешнее пламя (мерцает и меняет форму) */
+.flame-outer {
+  transform-origin: 25px 40px;
+  animation: flickerOuter 1s infinite alternate ease-in-out;
+}
+@keyframes flickerOuter {
+  0% { transform: scale(1) rotate(-2deg); fill: #ff8a3d; opacity: 0.9; }
+  50% { transform: scale(1.05, 0.95) rotate(3deg); fill: #ffa34d; opacity: 1; }
+  100% { transform: scale(0.95, 1.1) rotate(-1deg); fill: #ff6b1a; opacity: 0.8; }
+}
+
+/* Внутреннее пламя (желтый язычок, мерцает быстрее) */
+.flame-inner {
+  transform-origin: 25px 38px;
+  animation: flickerInner 0.7s infinite alternate ease-in-out;
+}
+@keyframes flickerInner {
+  0% { transform: scale(1) translateY(0); }
+  100% { transform: scale(0.9, 1.1) translateY(-1px); }
 }
 
 @keyframes candleFlicker {
@@ -555,7 +600,28 @@ select option{background:#fffdf6;color:var(--ink);}
 <canvas id="dust-canvas"></canvas>
 <header>
   <div class="brand">
-    <span class="lantern">🕯</span>
+      <div class="candle-container" title="Таверна открыта">
+      <svg class="candle-svg" viewBox="0 0 50 80" xmlns="http://www.w3.org/2000/svg">
+        <!-- Свечение вокруг огня -->
+        <circle cx="25" cy="35" r="18" class="candle-halo" />
+        
+        <!-- Тело свечи (воск) -->
+        <rect x="17" y="45" width="16" height="35" rx="2" fill="#f5e1b9" />
+        <rect x="17" y="45" width="16" height="4" rx="2" fill="#e2cfa5" />
+        
+        <!-- Капля воска -->
+        <path d="M 17 48 Q 14 53 17 58 Q 19 51 17 48 Z" fill="#f5e1b9" />
+        
+        <!-- Фитиль -->
+        <path d="M 25 47 Q 27 42 26 38" stroke="#3a2a1a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        
+        <!-- Внешнее пламя -->
+        <path class="flame-outer" d="M 25 20 Q 34 30 25 40 Q 16 30 25 20 Z" fill="#ff8a3d" />
+        
+        <!-- Внутреннее пламя -->
+        <path class="flame-inner" d="M 25 26 Q 29 33 25 38 Q 21 33 25 26 Z" fill="#ffeb99" />
+      </svg>
+    </div>
     <h1>Закулисье ролевого клуба „Пьяный дварф“</h1>
   </div>
   <nav id="nav" style="display:none;">
