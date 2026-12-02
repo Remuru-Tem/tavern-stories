@@ -583,6 +583,50 @@ select option{background:#fffdf6;color:var(--ink);}
   .reader-page .r-actions button{flex:1;justify-content:center;font-size:.68rem;padding:10px 10px;}
 }
 </style>
+/* ... ваш старый код ... */
+@media(max-width:640px){
+  body{font-size:17px;}
+  header{flex-direction:column;align-items:stretch;gap:10px;}
+  .brand{justify-content:center;text-align:center;}
+  nav{justify-content:center;}
+  nav button{padding:8px 10px;font-size:.68rem;}
+  .row{grid-template-columns:1fr;}
+  .reader-page .r-actions button{flex:1;justify-content:center;font-size:.68rem;padding:10px 10px;}
+}
+
+/* ========================================= */
+/* ВСТАВЛЯЙТЕ НОВЫЙ КОД СЮДА */
+@media (max-width: 640px) {
+  header {
+    position: relative;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    padding: 10px 12px; 
+    gap: 8px;
+  }
+  nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+  }
+  nav button {
+    padding: 6px 8px;
+    font-size: 0.65rem; 
+  }
+  .brand h1 {
+    font-size: 1rem; 
+    transform: none; 
+  }
+  .user-chip .avatar {
+    width: 26px;
+    height: 26px;
+    font-size: 0.75rem;
+  }
+}
+/* ========================================= */
+
+</style>
+</head>
 </head>
 <body>
 <canvas id="dust-canvas"></canvas>
