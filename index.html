@@ -56,15 +56,6 @@ body{
   background-attachment:fixed;
   overflow-x:hidden;
 }
-body::before{
-  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
-  background:
-    repeating-linear-gradient(90deg, rgba(38,58,57,.035) 0 1px, transparent 1px 7px),
-    repeating-linear-gradient(0deg, rgba(38,58,57,.025) 0 1px, transparent 1px 6px),
-    radial-gradient(circle at 30% 20%, rgba(255,255,255,.22), transparent 40%);
-  mix-blend-mode:multiply;
-  opacity:.9;
-}
 
 /* ================= HEADER ================= */
 header{
