@@ -777,7 +777,20 @@ select option{background:#fffdf6;color:var(--ink);}
             <label for="f-author">Автор / псевдоним</label>
             <input id="f-author" type="text" maxlength="60" placeholder="По умолчанию — имя профиля">
           </div>
+                   <div class="row">
           <div class="field">
+            <label for="f-collection">Название сборника (необязательно)</label>
+            <input id="f-collection" type="text" maxlength="60" placeholder="Например: Хроники Севера">
+          </div>
+          <div class="field">
+            <label for="f-characters">Действующие лица (необязательно)</label>
+            <input id="f-characters" type="text" maxlength="150" placeholder="Арагорн, Леголас, Гимли...">
+          </div>
+        </div>
+          <div class="field">
+            <label for="f-genre">Жанр</label>
+            <select id="f-genre">
+                       <div class="field">
             <label for="f-genre">Жанр</label>
             <select id="f-genre">
               <option>Фэнтези</option>
@@ -788,7 +801,16 @@ select option{background:#fffdf6;color:var(--ink);}
               <option>Сказка</option>
               <option>Драма</option>
               <option>Юмор</option>
+              <option>Научная фантастика</option>
+              <option>Киберпанк</option>
+              <option>Стимпанк</option>
+              <option>Детектив</option>
+              <option>Романтика</option>
+              <option>Повседневность</option>
               <option>Другое</option>
+            </select>
+          </div>
+            </select>
             </select>
           </div>
         </div>
@@ -804,13 +826,19 @@ select option{background:#fffdf6;color:var(--ink);}
   </section>
 
   <!-- ============ БИБЛИОТЕКА ============ -->
+   <!-- ============ БИБЛИОТЕКА ============ -->
   <section id="view-library" class="view">
     <div class="section-head">
       <h3>📚 Библиотека историй</h3>
-      <div class="search-box">
+      
+      <div class="search-box" style="display: flex; gap: 10px; max-width: 500px; width: 100%;">
         <span>🔍</span>
-        <input id="searchInput" type="text" placeholder="Поиск по названию, автору, тексту...">
+        <input id="searchInput" type="text" placeholder="Поиск..." style="flex: 1;">
+        <select id="filterGenre" style="width: auto; padding: 8px 12px; background: rgba(255,255,255,0.5); border-radius: 10px; cursor: pointer; font-family: 'Spectral', serif; border: 1px solid var(--line);">
+          <option value="all">Все жанры</option>
+        </select>
       </div>
+      
     </div>
     <div id="grid" class="grid"></div>
   </section>
@@ -871,7 +899,13 @@ select option{background:#fffdf6;color:var(--ink);}
                      <div class="field" style="margin-bottom:10px;">
             <label>Иконка профиля</label>
             <div style="margin-top: 5px;">
-              <button type="button" class="btn" id="btnUploadAvatarTrigger" style="font-size: 0.75rem; padding: 9px 14px;">📸 Загрузить аватарку</button>
+                        <div class="field" style="margin-bottom:10px;">
+            <label>Иконка профиля</label>
+            <p style="font-size: 0.85rem; color: var(--ink-soft); margin-top: 5px; font-style: italic;">
+              💡 Чтобы изменить аватарку, нажми на неё правой кнопкой мыши (или зажми пальцем на телефоне).
+            </p>
+            <input type="file" id="avatarUploadInput" accept="image/*" style="display:none;">
+          </div>
               <input type="file" id="avatarUploadInput" accept="image/*" style="display:none;">
             </div>
           </div>
@@ -1010,7 +1044,7 @@ async function loadCloudData() {
     currentUser = null;
     currentUserProfile = null;
   }
-
+  populateGenreFilter();
   updateHeaderVisibility();
   switchView(currentUser ? 'home' : 'auth');
 }
@@ -1167,24 +1201,37 @@ function levelInfo(xp){
   return { level, xpInLevel: xp - acc, need, pct: Math.round(((xp - acc) / need) * 100) };
 }
 
+let currentFilterGenre = 'all';
+
 const ACHIEVEMENTS = [
   { id:'first',   icon:'🌱', title:'Первый росток',   desc:'Прочитайте первую историю', test:st => st.readCount >= 1,  reward:null },
   { id:'five',    icon:'🍃', title:'Лесной житель',   desc:'Прочитайте 5 историй',      test:st => st.readCount >= 5,  reward:'frame-moss' },
-  { id:'ten',     icon:'🌳', title:'Древо познания',  desc:'Прочитайте 10 историй',     test:st => st.readCount >= 10, reward:'theme-forest' }
+  { id:'ten',     icon:'🌳', title:'Древо познания',  desc:'Прочитайте 10 историй',     test:st => st.readCount >= 10, reward:'theme-forest' },
+  { id:'author',  icon:'✍️', title:'Летописец',       desc:'Напишите свою первую историю', test:st => st.writtenCount >= 1, reward:null },
+  { id:'author5', icon:'📚', title:'Мастер слова',    desc:'Напишите 5 историй',        test:st => st.writtenCount >= 5, reward:'frame-amber' },
+  { id:'explorer',icon:'🧭', title:'Путешественник',  desc:'Прочитайте истории 3 разных жанров', test:st => st.genresCount >= 3, reward:null }
 ];
 
 function getStats(){
   const xp = calcXP(); const li = levelInfo(xp);
   const u = currentUserProfile ? currentUserProfile.progress : {};
   let readCount = 0, chars = 0;
+  let genresRead = new Set();
+  
   Object.keys(u).forEach(sid => {
     if(u[sid].read){
       readCount++;
       const story = stories.find(s => s.id === sid);
-      if(story) chars += story.text.length;
+      if(story) {
+        chars += story.text.length;
+        genresRead.add(story.genre);
+      }
     }
   });
-  return { xp, level: li.level, readCount, chars, li };
+
+  const writtenCount = stories.filter(s => s.author === currentUser).length;
+
+  return { xp, level: li.level, readCount, chars, li, writtenCount, genresCount: genresRead.size };
 }
 
 function unlockedAchievements(){ return ACHIEVEMENTS.filter(a => a.test(getStats())); }
@@ -1250,7 +1297,13 @@ function openReader(story){
   const p = getProgress(story.id);
   document.getElementById('r-badge').textContent = story.genre;
   document.getElementById('r-title').textContent = story.title;
-  document.getElementById('r-meta').textContent = `✍ ${story.author} · ${story.date}`;
+  
+  let meta = `✍ ${story.author} · ${story.date}`;
+  if (story.collection) meta += ` · 📚 Сборник: ${story.collection}`;
+  
+  document.getElementById('r-meta').innerHTML = meta + 
+    (story.characters ? `<br><span style="color:var(--bark-amber); margin-top:5px; display:inline-block;">🎭 В ролях: ${escapeHtml(story.characters)}</span>` : '');
+    
   document.getElementById('r-text').textContent = story.text;
   switchView('reader');
   updateReaderButtons();
@@ -1266,6 +1319,8 @@ function openReader(story){
     if (document.getElementById('readerPos')) {
       document.getElementById('readerPos').textContent = 'Позиция: ' + (p.pct || 0) + '%';
     }
+  }, 100);
+}
   }, 100);
 }
 
@@ -1304,16 +1359,21 @@ function updateReaderButtons(){
 
 document.getElementById('f-text').addEventListener('input', (e) => { document.getElementById('charCount').textContent = e.target.value.length; });
 
-document.getElementById('storyForm').addEventListener('submit', async e => {
+ddocument.getElementById('storyForm').addEventListener('submit', async e => {
   e.preventDefault();
   const title = document.getElementById('f-title').value.trim();
   const text = document.getElementById('f-text').value.trim();
   const author = document.getElementById('f-author').value.trim() || currentUser;
   const genre = document.getElementById('f-genre').value;
+  const collection = document.getElementById('f-collection').value.trim();
+  const characters = document.getElementById('f-characters').value.trim();
 
   if(!title || !text) return showToast('Заполните поля');
 
-  const newStory = { id: 's-' + Date.now(), title, author, genre, text, ts: Date.now(), date: formatDate(Date.now()) };
+  const newStory = { 
+    id: 's-' + Date.now(), title, author, genre, text, collection, characters, 
+    ts: Date.now(), date: formatDate(Date.now()) 
+  };
   showToast('Отправка...');
   
   const { error } = await sb.from('stories').insert([newStory]);
@@ -1322,6 +1382,7 @@ document.getElementById('storyForm').addEventListener('submit', async e => {
   stories.unshift(newStory);
   document.getElementById('storyForm').reset();
   showToast('📜 История добавлена!');
+  populateGenreFilter();
   switchView('library');
 });
 
@@ -1525,19 +1586,60 @@ animateDust();
    // =========================================================
 // ЗАГРУЗКА АВАТАРКИ С УСТРОЙСТВА
 // =========================================================
-document.getElementById('btnUploadAvatarTrigger').addEventListener('click', () => {
-  document.getElementById('avatarUploadInput').click();
-});
+// --- КАСТОМНОЕ УПРАВЛЕНИЕ АВАТАРКОЙ (ПКМ / ЗАЖАТИЕ) ---
+function setupAvatarInteractions() {
+  const avatars = [document.getElementById('profileAvatar'), document.getElementById('userAvatar')];
+  const fileInput = document.getElementById('avatarUploadInput');
+  let pressTimer;
+
+  avatars.forEach(el => {
+    if(!el) return;
+    
+    el.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+      fileInput.click();
+    });
+
+    el.addEventListener('touchstart', (e) => {
+      pressTimer = setTimeout(() => {
+        fileInput.click();
+        e.preventDefault();
+      }, 600); 
+    }, { passive: false });
+
+    el.addEventListener('touchend', () => clearTimeout(pressTimer));
+    el.addEventListener('touchcancel', () => clearTimeout(pressTimer));
+    el.addEventListener('touchmove', () => clearTimeout(pressTimer));
+  });
+}
+setupAvatarInteractions();
 
 document.getElementById('avatarUploadInput').addEventListener('change', async e => {
   const file = e.target.files[0];
   if (!file || !currentUser) return;
 
-  // Проверка размера (не больше 2 МБ)
-  if (file.size > 2 * 1024 * 1024) {
-    showToast('⚠ Картинка слишком большая (макс. 2 МБ)');
-    return;
-  }
+  if (file.size > 2 * 1024 * 1024) return showToast('⚠ Картинка больше 2 МБ');
+
+  showToast('⏳ Загрузка...');
+  const fileExt = file.name.split('.').pop();
+  const fileName = `${currentUserProfile.id}-${Date.now()}.${fileExt}`;
+
+  const { data, error } = await sb.storage.from('avatars').upload(fileName, file, { cacheControl: '3600', upsert: false });
+
+  if (error) return showToast('Ошибка: ' + error.message);
+
+  const { data: urlData } = sb.storage.from('avatars').getPublicUrl(fileName);
+  
+  if(!currentUserProfile.cosmetic) currentUserProfile.cosmetic = {};
+  currentUserProfile.cosmetic.avatar_url = urlData.publicUrl;
+
+  await sb.from('profiles').update({ cosmetic: currentUserProfile.cosmetic }).eq('id', currentUserProfile.id);
+  
+  renderProfile();
+  updateHeaderVisibility();
+  showToast('📸 Аватарка обновлена!');
+  e.target.value = ''; // Очищаем инпут, чтобы можно было загрузить ту же картинку снова
+});
 
   showToast('⏳ Загрузка картинки...');
 
