@@ -77,14 +77,22 @@ header{
   box-shadow:0 6px 24px rgba(0,0,0,.4);
   backdrop-filter:blur(8px);
 }
-/* Контейнер для свечки */
+   .brand{
+  display:flex;
+  align-items:center; /* Центрируем свечку и текст по вертикали */
+  gap:12px;
+  min-width:0;
+  flex-wrap: nowrap; /* Запрещаем переносить текст */
+}
+
+/* Контейнер для свечки (уменьшили, чтобы была вровень с текстом) */
 .candle-container {
-  width: 32px;
-  height: 50px;
+  width: 24px;
+  height: 36px;
   flex: 0 0 auto;
-  /* Золотое свечение вокруг всей свечи */
   filter: drop-shadow(0 0 8px rgba(255, 180, 50, 0.6));
   animation: candleFloat 4s ease-in-out infinite alternate;
+  margin-top: 2px; 
 }
 
 .candle-svg {
@@ -93,13 +101,12 @@ header{
   overflow: visible;
 }
 
-/* Мягкое покачивание всей свечи */
 @keyframes candleFloat {
   0% { transform: translateY(0) rotate(-1deg); }
   100% { transform: translateY(-2px) rotate(1deg); }
 }
 
-/* Свечение вокруг огня (дышит) */
+/* Свечение вокруг огня */
 .candle-halo {
   fill: rgba(255, 150, 0, 0.15);
   animation: haloPulse 1.5s infinite alternate;
@@ -109,7 +116,7 @@ header{
   100% { r: 22px; opacity: 0.8; }
 }
 
-/* Внешнее пламя (мерцает и меняет форму) */
+/* Внешнее пламя */
 .flame-outer {
   transform-origin: 25px 40px;
   animation: flickerOuter 1s infinite alternate ease-in-out;
@@ -120,7 +127,7 @@ header{
   100% { transform: scale(0.95, 1.1) rotate(-1deg); fill: #ff6b1a; opacity: 0.8; }
 }
 
-/* Внутреннее пламя (желтый язычок, мерцает быстрее) */
+/* Внутреннее пламя */
 .flame-inner {
   transform-origin: 25px 38px;
   animation: flickerInner 0.7s infinite alternate ease-in-out;
@@ -130,43 +137,17 @@ header{
   100% { transform: scale(0.9, 1.1) translateY(-1px); }
 }
 
-@keyframes candleFlicker {
-  0% {
-    transform: scale(1) rotate(0deg);
-    /* Золотой цвет + слабое свечение */
-    filter: sepia(1) saturate(8) hue-rotate(5deg) drop-shadow(0 0 8px rgba(255, 215, 0, 0.5));
-  }
-  30% {
-    /* Свечка чуть наклоняется влево и становится больше */
-    transform: scale(1.08) rotate(-3deg);
-    /* Свечение становится ярче и уходит в оранжевый */
-    filter: sepia(1) saturate(8) hue-rotate(5deg) drop-shadow(0 0 18px rgba(255, 140, 0, 0.9));
-  }
-  60% {
-    /* Свечка наклоняется вправо и сжимается */
-    transform: scale(0.95) rotate(2deg);
-    filter: sepia(1) saturate(8) hue-rotate(5deg) drop-shadow(0 0 12px rgba(255, 200, 0, 0.7));
-  }
-  100% {
-    /* Возвращается в исходное положение */
-    transform: scale(1.05) rotate(0deg);
-    filter: sepia(1) saturate(8) hue-rotate(5deg) drop-shadow(0 0 20px rgba(255, 100, 0, 0.8));
-  }
-}
-@keyframes lantern{
-  0%,100%{opacity:.85;transform:scale(1);}
-  50%{opacity:1;transform:scale(1.06);}
-}
+/* Настройка заголовка */
 .brand h1{
   font-family:'Cinzel Decorative',serif;
   font-size:clamp(.95rem,2.2vw,1.3rem);
-  letter-spacing:.3px; line-height:1.2;
-  /* Оставляем перелив золота */
+  letter-spacing:.3px; 
+  line-height:1.1; /* Уменьшаем межстрочный интервал */
+  margin: 0; /* Убираем лишние отступы */
   background: linear-gradient(to bottom, #fff8b0 10%, #f6d573 50%, #bb8a44 90%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  /* Убрали всякое свечение */
   filter: none; 
   text-shadow: none;
 }
