@@ -766,7 +766,7 @@ select option{background:#fffdf6;color:var(--ink);}
   <section id="view-add" class="view">
     <div class="panel" style="margin-top:34px;">
       <h3>🖋 Оставить историю в таверне</h3>
-      <form id="storyForm">
+            <form id="storyForm">
         <div class="field">
           <label for="f-title">Название истории *</label>
           <input id="f-title" type="text" maxlength="120" required
@@ -777,20 +777,7 @@ select option{background:#fffdf6;color:var(--ink);}
             <label for="f-author">Автор / псевдоним</label>
             <input id="f-author" type="text" maxlength="60" placeholder="По умолчанию — имя профиля">
           </div>
-                   <div class="row">
           <div class="field">
-            <label for="f-collection">Название сборника (необязательно)</label>
-            <input id="f-collection" type="text" maxlength="60" placeholder="Например: Хроники Севера">
-          </div>
-          <div class="field">
-            <label for="f-characters">Действующие лица (необязательно)</label>
-            <input id="f-characters" type="text" maxlength="150" placeholder="Арагорн, Леголас, Гимли...">
-          </div>
-        </div>
-          <div class="field">
-            <label for="f-genre">Жанр</label>
-            <select id="f-genre">
-                       <div class="field">
             <label for="f-genre">Жанр</label>
             <select id="f-genre">
               <option>Фэнтези</option>
@@ -810,8 +797,15 @@ select option{background:#fffdf6;color:var(--ink);}
               <option>Другое</option>
             </select>
           </div>
-            </select>
-            </select>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="f-collection">Название сборника (необязательно)</label>
+            <input id="f-collection" type="text" maxlength="60" placeholder="Например: Хроники Севера">
+          </div>
+          <div class="field">
+            <label for="f-characters">Действующие лица (необязательно)</label>
+            <input id="f-characters" type="text" maxlength="150" placeholder="Арагорн, Леголас, Гимли...">
           </div>
         </div>
         <div class="field">
@@ -899,23 +893,19 @@ select option{background:#fffdf6;color:var(--ink);}
                      <div class="field" style="margin-bottom:10px;">
             <label>Иконка профиля</label>
             <div style="margin-top: 5px;">
-                        <div class="field" style="margin-bottom:10px;">
+                      <div class="field" style="margin-bottom:10px;">
             <label>Иконка профиля</label>
             <p style="font-size: 0.85rem; color: var(--ink-soft); margin-top: 5px; font-style: italic;">
               💡 Чтобы изменить аватарку, нажми на неё правой кнопкой мыши (или зажми пальцем на телефоне).
             </p>
             <input type="file" id="avatarUploadInput" accept="image/*" style="display:none;">
           </div>
-              <input type="file" id="avatarUploadInput" accept="image/*" style="display:none;">
-            </div>
-          </div>
           <div class="field">
             <label>Цвет кнопок профиля</label>
             <div class="cosmetic-grid" id="themePicker"></div>
           </div>
         </div>
-        <div>
-          <div class="toggle-row" style="margin-bottom:14px;">
+                        <div class="toggle-row" style="margin-bottom:14px;">
             <input type="checkbox" id="privacyToggle">
             <label for="privacyToggle" style="text-transform:none;letter-spacing:0;font-family:'Spectral',serif;font-size:.95rem;color:var(--ink-soft);">
               Скрывать прочитанное от друзей
@@ -1321,8 +1311,6 @@ function openReader(story){
     }
   }, 100);
 }
-  }, 100);
-}
 
 document.getElementById('readerBack').addEventListener('click', () => {
   if(currentStory && currentUser) {
@@ -1359,7 +1347,7 @@ function updateReaderButtons(){
 
 document.getElementById('f-text').addEventListener('input', (e) => { document.getElementById('charCount').textContent = e.target.value.length; });
 
-ddocument.getElementById('storyForm').addEventListener('submit', async e => {
+document.getElementById('storyForm').addEventListener('submit', async e => {
   e.preventDefault();
   const title = document.getElementById('f-title').value.trim();
   const text = document.getElementById('f-text').value.trim();
@@ -1640,37 +1628,7 @@ document.getElementById('avatarUploadInput').addEventListener('change', async e 
   showToast('📸 Аватарка обновлена!');
   e.target.value = ''; // Очищаем инпут, чтобы можно было загрузить ту же картинку снова
 });
-
-  showToast('⏳ Загрузка картинки...');
-
-  // Генерируем уникальное имя файла (чтобы не перезаписывать чужие)
-  const fileExt = file.name.split('.').pop();
-  const fileName = `${currentUserProfile.id}-${Date.now()}.${fileExt}`;
-
-  // 1. Загружаем файл в Supabase Storage (папка avatars)
-  const { data, error } = await sb.storage
-    .from('avatars')
-    .upload(fileName, file, { cacheControl: '3600', upsert: true });
-
-  if (error) {
-    showToast('Ошибка загрузки: ' + error.message);
-    return;
-  }
-
-  // 2. Получаем публичную ссылку на картинку
-  const { data: urlData } = sb.storage.from('avatars').getPublicUrl(fileName);
-  const publicUrl = urlData.publicUrl;
-
-  // 3. Сохраняем ссылку в ваш профиль
-  if(!currentUserProfile.cosmetic) currentUserProfile.cosmetic = {};
-  currentUserProfile.cosmetic.avatar_url = publicUrl;
-
-  await sb.from('profiles').update({ cosmetic: currentUserProfile.cosmetic }).eq('id', currentUserProfile.id);
-  
-  renderProfile();
-  updateHeaderVisibility();
-  showToast('📸 Аватарка обновлена!');
-});
+   
 loadCloudData();
 </script>
 </body>
