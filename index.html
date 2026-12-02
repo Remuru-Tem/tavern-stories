@@ -144,6 +144,7 @@ header{
   letter-spacing:.3px; 
   line-height:1.1; /* Уменьшаем межстрочный интервал */
   margin: 0; /* Убираем лишние отступы */
+   transform: translateY(5px);
   background: linear-gradient(to bottom, #fff8b0 10%, #f6d573 50%, #bb8a44 90%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -449,7 +450,13 @@ select option{background:#fffdf6;color:var(--ink);}
 .profile-avatar.frame-amber{border-color:var(--bark-amber);box-shadow:0 0 0 4px rgba(184,106,44,.35);}
 .profile-avatar.frame-leaf{border-color:var(--moss-light);box-shadow:0 0 0 4px rgba(147,183,155,.5);}
 .profile-avatar.frame-ink{border-color:var(--forest-deep);box-shadow:0 0 0 4px rgba(38,58,57,.3);}
-
+/* Стили для загруженных картинок аватара */
+.profile-avatar img, .user-chip .avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Обрезает картинку, чтобы она заполнила круг */
+  border-radius: 50%; /* Делает её круглой */
+}
 .profile-title-wrap{flex:1;min-width:180px;}
 .profile-title-wrap h2{font-family:'Cinzel Decorative',serif;color:var(--forest-deep);font-size:1.5rem;}
 .level-line{display:flex;align-items:center;gap:10px;margin-top:6px;flex-wrap:wrap;}
@@ -801,6 +808,13 @@ select option{background:#fffdf6;color:var(--ink);}
             <label>Рамка аватара</label>
             <div class="cosmetic-grid" id="framePicker"></div>
           </div>
+                     <div class="field" style="margin-bottom:10px;">
+            <label>Иконка профиля</label>
+            <div style="margin-top: 5px;">
+              <button type="button" class="btn" id="btnUploadAvatarTrigger" style="font-size: 0.75rem; padding: 9px 14px;">📸 Загрузить аватарку</button>
+              <input type="file" id="avatarUploadInput" accept="image/*" style="display:none;">
+            </div>
+          </div>
           <div class="field">
             <label>Цвет кнопок профиля</label>
             <div class="cosmetic-grid" id="themePicker"></div>
@@ -1025,8 +1039,21 @@ function updateHeaderVisibility(){
   const area = document.getElementById('userArea');
   if(currentUser){
     nav.style.display = 'flex'; area.style.display = 'flex';
+    
+    const cos = currentUserProfile?.cosmetic || {};
+    const avatarUrl = cos.avatar_url;
+    const avatarEl = document.getElementById('userAvatar');
+    
+    // Если есть загруженная картинка — показываем её
+    if (avatarUrl) {
+      avatarEl.innerHTML = `<img src="${avatarUrl}" alt="avatar">`;
+      avatarEl.style.padding = '0'; 
+    } else {
+      // Если нет — показываем первую букву имени
+      avatarEl.innerHTML = currentUser[0].toUpperCase();
+      avatarEl.style.padding = '';
+    }
     document.getElementById('userName').textContent = currentUser;
-    document.getElementById('userAvatar').textContent = currentUser[0].toUpperCase();
   } else {
     nav.style.display = 'none'; area.style.display = 'none';
   }
@@ -1253,7 +1280,22 @@ function renderProfile(){
   const cos = currentUserProfile.cosmetic;
 
   document.getElementById('profileName').textContent = currentUser;
-  document.getElementById('profileAvatar').textContent = currentUser[0].toUpperCase();
+  document.getElementById('profileName').textContent = currentUser;
+  
+  // Устанавливаем аватарку профиля (картинка или буква)
+  const cos = currentUserProfile.cosmetic || { frame: 'default', avatar_url: '', theme: 'moss' };
+  const avatarEl = document.getElementById('profileAvatar');
+  
+  if (cos.avatar_url) {
+    avatarEl.innerHTML = `<img src="${cos.avatar_url}" alt="avatar">`;
+    avatarEl.style.padding = '0';
+  } else {
+    avatarEl.innerHTML = currentUser[0].toUpperCase();
+    avatarEl.style.padding = '';
+  }
+  avatarEl.className = 'profile-avatar' + (cos.frame !== 'default' ? ' ' + cos.frame : '');
+  
+  // ... ОСТАЛЬНОЙ КОД ФУНКЦИИ ОСТАВЛЯЕМ БЕЗ ИЗМЕНЕНИЙ ...
   document.getElementById('profileAvatar').className = 'profile-avatar' + (cos.frame !== 'default' ? ' ' + cos.frame : '');
   document.getElementById('levelBadge').textContent = 'Уровень ' + st.li.level;
   document.getElementById('xpFill').style.width = st.li.pct + '%';
@@ -1419,6 +1461,53 @@ function animateDust() {
   requestAnimationFrame(animateDust);
 }
 animateDust();
+   // =========================================================
+// ЗАГРУЗКА АВАТАРКИ С УСТРОЙСТВА
+// =========================================================
+document.getElementById('btnUploadAvatarTrigger').addEventListener('click', () => {
+  document.getElementById('avatarUploadInput').click();
+});
+
+document.getElementById('avatarUploadInput').addEventListener('change', async e => {
+  const file = e.target.files[0];
+  if (!file || !currentUser) return;
+
+  // Проверка размера (не больше 2 МБ)
+  if (file.size > 2 * 1024 * 1024) {
+    showToast('⚠ Картинка слишком большая (макс. 2 МБ)');
+    return;
+  }
+
+  showToast('⏳ Загрузка картинки...');
+
+  // Генерируем уникальное имя файла (чтобы не перезаписывать чужие)
+  const fileExt = file.name.split('.').pop();
+  const fileName = `${currentUserProfile.id}-${Date.now()}.${fileExt}`;
+
+  // 1. Загружаем файл в Supabase Storage (папка avatars)
+  const { data, error } = await sb.storage
+    .from('avatars')
+    .upload(fileName, file, { cacheControl: '3600', upsert: true });
+
+  if (error) {
+    showToast('Ошибка загрузки: ' + error.message);
+    return;
+  }
+
+  // 2. Получаем публичную ссылку на картинку
+  const { data: urlData } = sb.storage.from('avatars').getPublicUrl(fileName);
+  const publicUrl = urlData.publicUrl;
+
+  // 3. Сохраняем ссылку в ваш профиль
+  if(!currentUserProfile.cosmetic) currentUserProfile.cosmetic = {};
+  currentUserProfile.cosmetic.avatar_url = publicUrl;
+
+  await sb.from('profiles').update({ cosmetic: currentUserProfile.cosmetic }).eq('id', currentUserProfile.id);
+  
+  renderProfile();
+  updateHeaderVisibility();
+  showToast('📸 Аватарка обновлена!');
+});
 loadCloudData();
 </script>
 </body>
