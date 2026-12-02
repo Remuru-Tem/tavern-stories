@@ -77,12 +77,36 @@ header{
   box-shadow:0 6px 24px rgba(0,0,0,.4);
   backdrop-filter:blur(8px);
 }
-.brand{display:flex;align-items:center;gap:12px;min-width:0;}
 .brand .lantern{
   font-size:1.6rem;
-  filter:drop-shadow(0 0 12px rgba(184,106,44,.8));
-  animation:lantern 4s ease-in-out infinite;
+  display: inline-block; /* Обязательно для правильной работы анимации движения */
   flex:0 0 auto;
+  /* Запускаем новую анимацию мерцания */
+  animation: candleFlicker 1.5s infinite alternate ease-in-out;
+}
+
+@keyframes candleFlicker {
+  0% {
+    transform: scale(1) rotate(0deg);
+    /* Золотой цвет + слабое свечение */
+    filter: sepia(1) saturate(8) hue-rotate(5deg) drop-shadow(0 0 8px rgba(255, 215, 0, 0.5));
+  }
+  30% {
+    /* Свечка чуть наклоняется влево и становится больше */
+    transform: scale(1.08) rotate(-3deg);
+    /* Свечение становится ярче и уходит в оранжевый */
+    filter: sepia(1) saturate(8) hue-rotate(5deg) drop-shadow(0 0 18px rgba(255, 140, 0, 0.9));
+  }
+  60% {
+    /* Свечка наклоняется вправо и сжимается */
+    transform: scale(0.95) rotate(2deg);
+    filter: sepia(1) saturate(8) hue-rotate(5deg) drop-shadow(0 0 12px rgba(255, 200, 0, 0.7));
+  }
+  100% {
+    /* Возвращается в исходное положение */
+    transform: scale(1.05) rotate(0deg);
+    filter: sepia(1) saturate(8) hue-rotate(5deg) drop-shadow(0 0 20px rgba(255, 100, 0, 0.8));
+  }
 }
 @keyframes lantern{
   0%,100%{opacity:.85;transform:scale(1);}
