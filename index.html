@@ -801,7 +801,8 @@ select option{background:#fffdf6;color:var(--ink);}
         <div class="row">
           <div class="field">
             <label for="f-collection">Название сборника (необязательно)</label>
-            <input id="f-collection" type="text" maxlength="60" placeholder="Например: Хроники Севера">
+ <input id="f-collection" type="text" maxlength="60" list="collectionsList" placeholder="Например: Хроники Севера">
+<datalist id="collectionsList"></datalist>
           </div>
           <div class="field">
             <label for="f-characters">Действующие лица (необязательно)</label>
@@ -831,6 +832,9 @@ select option{background:#fffdf6;color:var(--ink);}
         <select id="filterGenre" style="width: auto; padding: 8px 12px; background: rgba(255,255,255,0.5); border-radius: 10px; cursor: pointer; font-family: 'Spectral', serif; border: 1px solid var(--line);">
           <option value="all">Все жанры</option>
         </select>
+         <select id="filterCollection" style="width: auto; padding: 8px 12px; background: rgba(255,255,255,0.5); border-radius: 10px; cursor: pointer; font-family: 'Spectral', serif; border: 1px solid var(--line);">
+  <option value="all">Все сборники</option>
+</select>
       </div>
       
     </div>
@@ -838,6 +842,15 @@ select option{background:#fffdf6;color:var(--ink);}
   </section>
 
   <!-- ============ ЧИТАЛКА ============ -->
+   <!-- ============ СБОРНИК ============ -->
+<section id="view-collection" class="view">
+  <div class="section-head" style="margin-top:34px;">
+    <h3 id="collectionTitle">📚 Сборник</h3>
+    <button class="btn" id="collectionBack">← К библиотеке</button>
+  </div>
+  <p id="collectionCount" style="color:var(--ink-soft);font-style:italic;margin-bottom:18px;"></p>
+  <div id="collectionGrid" class="grid"></div>
+</section>
   <section id="view-reader" class="view">
     <div class="reader-page">
       <div class="reader-topbar">
@@ -847,6 +860,7 @@ select option{background:#fffdf6;color:var(--ink);}
       <span class="r-badge" id="r-badge"></span>
       <h2 id="r-title"></h2>
       <div class="r-meta" id="r-meta"></div>
+       <div id="readerCollectionNav"></div>
       <div class="r-text" id="r-text"></div>
       <div class="r-actions">
         <button class="primary" id="btnCopy">📋 Скопировать</button>
@@ -1035,6 +1049,7 @@ async function loadCloudData() {
     currentUserProfile = null;
   }
   populateGenreFilter();
+   populateCollectionsUI();
   updateHeaderVisibility();
   switchView(currentUser ? 'home' : 'auth');
 }
@@ -1115,7 +1130,8 @@ const views = {
   auth: document.getElementById('view-auth'), home: document.getElementById('view-home'),
   library: document.getElementById('view-library'), add: document.getElementById('view-add'),
   reader: document.getElementById('view-reader'), profile: document.getElementById('view-profile'),
-  friends: document.getElementById('view-friends'), about: document.getElementById('view-about')
+  friends: document.getElementById('view-friends'), about: document.getElementById('view-about'),
+  collection: document.getElementById('view-collection')
 };
 
 function updateHeaderVisibility(){
@@ -1192,6 +1208,8 @@ function levelInfo(xp){
 }
 
 let currentFilterGenre = 'all';
+let currentCollection = null;
+let readerReturnView = 'library';
 
 const ACHIEVEMENTS = [
   { id:'first',   icon:'🌱', title:'Первый росток',   desc:'Прочитайте первую историю', test:st => st.readCount >= 1,  reward:null },
@@ -1248,17 +1266,22 @@ document.getElementById('filterGenre').addEventListener('change', e => {
 function renderLibrary(){
   if(!grid) return;
   const q = (searchInput.value || '').trim().toLowerCase();
+  const colFilter = document.getElementById('filterCollection')?.value || 'all';
+
   const list = stories.filter(s => {
     if (currentFilterGenre !== 'all' && s.genre !== currentFilterGenre) return false;
+    if (colFilter === '__none__' && s.collection) return false;
+    if (colFilter !== 'all' && colFilter !== '__none__' && s.collection !== colFilter) return false;
     if (!q) return true;
-    return (s.title + ' ' + s.author + ' ' + s.genre + ' ' + s.text).toLowerCase().includes(q);
+    return ((s.title||'') + ' ' + (s.author||'') + ' ' + (s.genre||'') + ' ' + (s.collection||'') + ' ' + (s.text||'')).toLowerCase().includes(q);
   });
 
   if(!list.length){
     grid.innerHTML = `<div class="empty" style="grid-column:1/-1;"><span class="big">🕸</span>${stories.length ? 'Ничего не нашлось.' : 'Библиотека пуста.'}</div>`;
     return;
   }
-
+  grid.innerHTML = list.map(renderStoryCard).join('');
+}
   grid.innerHTML = list.map(s => {
     const p = getProgress(s.id);
     const preview = s.text.length > 180 ? s.text.slice(0,180).trim() + '…' : s.text;
@@ -1288,35 +1311,38 @@ function renderLibrary(){
   }).join('');
 }
 
-grid.addEventListener('click', e => {
-  const btn = e.target.closest('[data-act]');
-  if(!btn) return;
-  const story = stories.find(s => s.id === btn.closest('.card').dataset.id);
-  if(!story) return;
-  if(btn.dataset.act === 'read') openReader(story);
-  if(btn.dataset.act === 'copy') copyStory(story);
-  if(btn.dataset.act === 'download') downloadDoc(story);
-  if(btn.dataset.act === 'delete') deleteStory(story);
+grid.addEventListener('click', e => handleStoryCardClick(e, 'library'));
+document.getElementById('collectionGrid').addEventListener('click', e => handleStoryCardClick(e, 'collection'));
+
+document.getElementById('filterCollection').addEventListener('change', renderLibrary);
+document.getElementById('collectionBack').addEventListener('click', () => switchView('library'));
+
+// Делегирование кликов по ссылкам сборников
+document.addEventListener('click', e => {
+  const link = e.target.closest('[data-collection]');
+  if (link) { e.preventDefault(); openCollection(link.dataset.collection); }
 });
 
 searchInput.addEventListener('input', renderLibrary);
 
-function openReader(story){
+function openReader(story, returnView){
   currentStory = story;
+  if (returnView) readerReturnView = returnView;
   const p = getProgress(story.id);
+
   document.getElementById('r-badge').textContent = story.genre;
   document.getElementById('r-title').textContent = story.title;
-  
+
   let meta = `✍ ${story.author} · ${story.date}`;
   if (story.collection) meta += ` · 📚 Сборник: ${story.collection}`;
-  
-  document.getElementById('r-meta').innerHTML = meta + 
+  document.getElementById('r-meta').innerHTML = meta +
     (story.characters ? `<br><span style="color:var(--bark-amber); margin-top:5px; display:inline-block;">🎭 В ролях: ${escapeHtml(story.characters)}</span>` : '');
-    
+
   document.getElementById('r-text').textContent = story.text;
   switchView('reader');
   updateReaderButtons();
-  
+  updateReaderCollectionNav();
+
   setTimeout(() => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     if (p.pct > 0 && p.pct < 100 && !p.read) {
@@ -1325,9 +1351,8 @@ function openReader(story){
     } else {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
-    if (document.getElementById('readerPos')) {
-      document.getElementById('readerPos').textContent = 'Позиция: ' + (p.pct || 0) + '%';
-    }
+    const posEl = document.getElementById('readerPos');
+    if (posEl) posEl.textContent = 'Позиция: ' + (p.pct || 0) + '%';
   }, 100);
 }
 
@@ -1338,9 +1363,9 @@ document.getElementById('readerBack').addEventListener('click', () => {
     setProgress(currentStory.id, {pct: Math.round(pct)});
   }
   currentStory = null;
-  switchView('library');
+  switchView(readerReturnView);
+  readerReturnView = 'library';
 });
-
 document.getElementById('btnMarkRead').addEventListener('click', () => {
   if(!currentStory) return;
   const p = getProgress(currentStory.id);
@@ -1387,8 +1412,122 @@ document.getElementById('storyForm').addEventListener('submit', async e => {
   if(error) return showToast('Ошибка: ' + error.message);
 
   stories.unshift(newStory);
-  document.getElementById('storyForm').reset();
-  showToast('📜 История добавлена!');
+document.getElementById('storyForm').reset();
+showToast('📜 История добавлена!');
+populateGenreFilter();
+populateCollectionsUI();
+switchView('library');
+
+function getCollectionStories(name){
+  if (!name) return [];
+  return stories.filter(s => s.collection === name).sort((a,b) => a.ts - b.ts);
+}
+
+function getAllCollections(){
+  return [...new Set(stories.map(s => s.collection).filter(Boolean))]
+    .sort((a,b) => a.localeCompare(b, 'ru'));
+}
+
+function populateCollectionsUI(){
+  const names = getAllCollections();
+
+  const filter = document.getElementById('filterCollection');
+  if (filter){
+    const prev = filter.value;
+    filter.innerHTML = '<option value="all">Все сборники</option>' +
+      '<option value="__none__">Без сборника</option>' +
+      names.map(n => `<option value="${escapeHtml(n)}">📚 ${escapeHtml(n)}</option>`).join('');
+    filter.value = (prev === 'all' || prev === '__none__' || names.includes(prev)) ? prev : 'all';
+  }
+
+  const dl = document.getElementById('collectionsList');
+  if (dl) dl.innerHTML = names.map(n => `<option value="${escapeHtml(n)}">`).join('');
+}
+
+function openCollection(name){
+  const list = getCollectionStories(name);
+  if (!list.length){ showToast('Сборник пуст'); return; }
+  currentCollection = name;
+  document.getElementById('collectionTitle').textContent = '📚 ' + name;
+  document.getElementById('collectionCount').textContent =
+    list.length + ' ' + plural(list.length, ['история','истории','историй']) + ' в сборнике';
+  document.getElementById('collectionGrid').innerHTML = list.map(renderStoryCard).join('');
+  switchView('collection');
+}
+
+function renderStoryCard(s){
+  const p = getProgress(s.id);
+  const preview = s.text.length > 180 ? s.text.slice(0,180).trim() + '…' : s.text;
+  let cardClass = 'card', readMark = '', progressHtml = '', readLabel = 'Читать';
+
+  if (p.read){ cardClass += ' read-flag'; readMark = '<div class="read-mark">✓</div>'; readLabel = 'Читать снова'; }
+  else if (p.pct > 0 && p.pct < 100){
+    progressHtml = `<div class="progress-bar"><div class="fill" style="width:${p.pct}%"></div></div>`;
+    readLabel = `Продолжить (${p.pct}%)`;
+  }
+
+  const colLine = s.collection
+    ? `<div class="meta" style="margin-top:-4px;">📚 <a href="#" data-collection="${escapeHtml(s.collection)}" style="color:var(--bark-amber);text-decoration:underline;">${escapeHtml(s.collection)}</a></div>`
+    : '';
+
+  return `
+    <article class="${cardClass}" data-id="${s.id}">
+      ${readMark}
+      <span class="badge">${escapeHtml(s.genre)}</span>
+      <h4>${escapeHtml(s.title)}</h4>
+      <div class="meta">✍ ${escapeHtml(s.author)} · ${escapeHtml(s.date)}</div>
+      ${colLine}
+      ${progressHtml}
+      <div class="preview">${escapeHtml(preview)}</div>
+      <div class="card-actions">
+        <button class="icon-btn read" data-act="read">${readLabel}</button>
+        <button class="icon-btn" data-act="copy">📋</button>
+        <button class="icon-btn" data-act="download">💾</button>
+        ${currentUser === s.author ? `<button class="icon-btn del" data-act="delete">✕</button>` : ''}
+      </div>
+    </article>`;
+}
+
+function updateReaderCollectionNav(){
+  const el = document.getElementById('readerCollectionNav');
+  if (!el) return;
+  if (!currentStory || !currentStory.collection){
+    el.classList.remove('show'); el.innerHTML = ''; return;
+  }
+  const list = getCollectionStories(currentStory.collection);
+  const idx = list.findIndex(s => s.id === currentStory.id);
+  if (idx < 0){ el.classList.remove('show'); el.innerHTML = ''; return; }
+
+  const prev = list[idx - 1];
+  const next = list[idx + 1];
+
+  el.classList.add('show');
+  el.innerHTML = `
+    <div style="font-family:'Cinzel',serif;font-size:.78rem;color:var(--ink-soft);">
+      📚 <a href="#" data-collection="${escapeHtml(currentStory.collection)}" class="rcol-link">${escapeHtml(currentStory.collection)}</a>
+      · ${idx + 1} из ${list.length}
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      ${prev ? `<button class="icon-btn" id="prevInCollection" title="${escapeHtml(prev.title)}">← Пред.</button>` : ''}
+      ${next ? `<button class="icon-btn" id="nextInCollection" title="${escapeHtml(next.title)}">След. →</button>` : ''}
+    </div>`;
+  if (prev) document.getElementById('prevInCollection').addEventListener('click', () => openReader(prev, readerReturnView));
+  if (next) document.getElementById('nextInCollection').addEventListener('click', () => openReader(next, readerReturnView));
+}
+
+function handleStoryCardClick(e, returnView){
+  const btn = e.target.closest('[data-act]');
+  if (!btn) return;
+  const card = btn.closest('.card');
+  if (!card) return;
+  const story = stories.find(s => s.id === card.dataset.id);
+  if (!story) return;
+  const act = btn.dataset.act;
+  if (act === 'read') openReader(story, returnView);
+  else if (act === 'copy') copyStory(story);
+  else if (act === 'download') downloadDoc(story);
+  else if (act === 'delete') deleteStory(story);
+}
   populateGenreFilter();
   switchView('library');
 });
@@ -1398,7 +1537,19 @@ async function deleteStory(story){
   const { error } = await sb.from('stories').delete().eq('id', story.id);
   if(error) return showToast('Ошибка удаления: ' + error.message);
   stories = stories.filter(s => s.id !== story.id);
+  populateCollectionsUI();
   renderLibrary();
+
+  if (views.collection.classList.contains('active')) {
+    const remaining = getCollectionStories(currentCollection);
+    if (remaining.length){
+      document.getElementById('collectionGrid').innerHTML = remaining.map(renderStoryCard).join('');
+      document.getElementById('collectionCount').textContent =
+        remaining.length + ' ' + plural(remaining.length, ['история','истории','историй']) + ' в сборнике';
+    } else {
+      switchView('library');
+    }
+  }
   showToast('История удалена');
 }
 
