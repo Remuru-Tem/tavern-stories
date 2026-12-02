@@ -10,36 +10,30 @@
 <style>
 /* =========================================================
    ПАЛИТРА С КАРТИНКИ (горно-лесная)
-   #263a39  #4b6969  #93b79b  #b86a2c  #463933
    ========================================================= */
 :root{
-  --forest-deep:#464232; /* Темный эспрессо (текст, глубокие тени) */
-  --forest-mid:#5f6f3a;  /* Лесной зеленый (кнопки, акценты) */
-  --moss-light:#909f43;  /* Светлый мох (границы) */
-  --bark-amber:#bb8a44;  /* Теплое золото (главные кнопки) */
-  --earth:#80673b;       /* Оливково-коричневый (второстепенный) */
-
-  --bg:#f5e1b9;          /* Светлый пергамент (фон сайта) */
-  --bg-2:#d8af7f;        /* Песочный */
-  --bg-3:#8e7d69;        /* Серо-коричневый */
-  
-  --parchment:#f5e1b9;   /* Фон карточек */
-  --parchment-2:#f6d573; /* Светло-золотой (для градиентов карточек) */
+  --forest-deep:#464232; 
+  --forest-mid:#5f6f3a;  
+  --moss-light:#909f43;  
+  --bark-amber:#bb8a44;  
+  --earth:#80673b;       
+  --bg:#f5e1b9;          
+  --bg-2:#d8af7f;        
+  --bg-3:#8e7d69;        
+  --parchment:#f5e1b9;   
+  --parchment-2:#f6d573; 
   --parchment-3:#d8af7f;
-
-  --ink:#464232;         /* Основной текст */
-  --ink-soft:#80673b;    /* Второстепенный текст */
-
+  --ink:#464232;         
+  --ink-soft:#80673b;    
   --moss:var(--forest-mid);
   --moss-deep:var(--forest-deep);
   --leaf:var(--moss-light);
   --leaf-soft:#909f43;
   --amber:var(--bark-amber);
-  --amber-soft:#e2b553;  /* Яркий золотой (при наведении) */
+  --amber-soft:#e2b553;  
   --clay:var(--earth);
-
-  --line:rgba(70, 66, 50, .22); /* Цвет линий */
-  --shadow:0 12px 34px rgba(70, 66, 50, .16); /* Тени */
+  --line:rgba(70, 66, 50, .22); 
+  --shadow:0 12px 34px rgba(70, 66, 50, .16); 
   --radius:14px;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
@@ -56,36 +50,32 @@ body{
   background-attachment:fixed;
   overflow-x:hidden;
 }
-/* Стили для фоновой пыли */
 #dust-canvas {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
-  pointer-events: none; /* Чтобы не мешать кликам */
-  z-index: 0; /* Пыль позади контента */
+  pointer-events: none; 
+  z-index: 0; 
 }
 /* ================= HEADER ================= */
 header{
   position:sticky; top:0; z-index:50;
   display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
   gap:14px; padding:14px clamp(14px,3vw,32px);
-  /* Благородный темно-зеленый градиент */
   background:linear-gradient(180deg, #3a4a2b, #26301d);
   border-bottom:1px solid rgba(245, 225, 185, .15);
   box-shadow:0 6px 24px rgba(0,0,0,.4);
   backdrop-filter:blur(8px);
 }
-   .brand{
+.brand{
   display:flex;
-  align-items:center; /* Центрируем свечку и текст по вертикали */
+  align-items:center; 
   gap:12px;
   min-width:0;
-  flex-wrap: nowrap; /* Запрещаем переносить текст */
+  flex-wrap: nowrap; 
 }
-
-/* Контейнер для свечки (уменьшили, чтобы была вровень с текстом) */
 .candle-container {
   width: 24px;
   height: 36px;
@@ -94,87 +84,35 @@ header{
   animation: candleFloat 4s ease-in-out infinite alternate;
   margin-top: 2px; 
 }
+.candle-svg { width: 100%; height: 100%; overflow: visible; }
+@keyframes candleFloat { 0% { transform: translateY(0) rotate(-1deg); } 100% { transform: translateY(-2px) rotate(1deg); } }
+.candle-halo { fill: rgba(255, 150, 0, 0.15); animation: haloPulse 1.5s infinite alternate; }
+@keyframes haloPulse { 0% { r: 15px; opacity: 0.5; } 100% { r: 22px; opacity: 0.8; } }
+.flame-outer { transform-origin: 25px 40px; animation: flickerOuter 1s infinite alternate ease-in-out; }
+@keyframes flickerOuter { 0% { transform: scale(1) rotate(-2deg); fill: #ff8a3d; opacity: 0.9; } 50% { transform: scale(1.05, 0.95) rotate(3deg); fill: #ffa34d; opacity: 1; } 100% { transform: scale(0.95, 1.1) rotate(-1deg); fill: #ff6b1a; opacity: 0.8; } }
+.flame-inner { transform-origin: 25px 38px; animation: flickerInner 0.7s infinite alternate ease-in-out; }
+@keyframes flickerInner { 0% { transform: scale(1) translateY(0); } 100% { transform: scale(0.9, 1.1) translateY(-1px); } }
 
-.candle-svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-@keyframes candleFloat {
-  0% { transform: translateY(0) rotate(-1deg); }
-  100% { transform: translateY(-2px) rotate(1deg); }
-}
-
-/* Свечение вокруг огня */
-.candle-halo {
-  fill: rgba(255, 150, 0, 0.15);
-  animation: haloPulse 1.5s infinite alternate;
-}
-@keyframes haloPulse {
-  0% { r: 15px; opacity: 0.5; }
-  100% { r: 22px; opacity: 0.8; }
-}
-
-/* Внешнее пламя */
-.flame-outer {
-  transform-origin: 25px 40px;
-  animation: flickerOuter 1s infinite alternate ease-in-out;
-}
-@keyframes flickerOuter {
-  0% { transform: scale(1) rotate(-2deg); fill: #ff8a3d; opacity: 0.9; }
-  50% { transform: scale(1.05, 0.95) rotate(3deg); fill: #ffa34d; opacity: 1; }
-  100% { transform: scale(0.95, 1.1) rotate(-1deg); fill: #ff6b1a; opacity: 0.8; }
-}
-
-/* Внутреннее пламя */
-.flame-inner {
-  transform-origin: 25px 38px;
-  animation: flickerInner 0.7s infinite alternate ease-in-out;
-}
-@keyframes flickerInner {
-  0% { transform: scale(1) translateY(0); }
-  100% { transform: scale(0.9, 1.1) translateY(-1px); }
-}
-
-/* Настройка заголовка */
 .brand h1{
   font-family:'Cinzel Decorative',serif;
   font-size:clamp(.95rem,2.2vw,1.3rem);
   letter-spacing:.3px; 
-  line-height:1.1; /* Уменьшаем межстрочный интервал */
-  margin: 0; /* Убираем лишние отступы */
-   transform: translateY(10px);
+  line-height:1.1; 
+  margin: 0; 
+  transform: translateY(10px);
   background: linear-gradient(to bottom, #fff8b0 10%, #f6d573 50%, #bb8a44 90%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: none; 
-  text-shadow: none;
 }
 nav button{
   font-family:'Cinzel',serif; font-size:.76rem; letter-spacing:1.1px; text-transform:uppercase;
   color:#f6d573; 
-  /* Убрали свечение текста */
-  text-shadow: none; 
   background:transparent; border:1px solid transparent;
   padding:9px 14px; border-radius:9px; cursor:pointer; transition:.22s;
 }
-nav button:hover{
-  color:#ffffff; 
-  border-color:#f6d573; 
-  background:rgba(246, 213, 115, 0.15);
-  /* Тут тоже убрали */
-  text-shadow: none;
-}
-nav button.active{
-  color:#2a1810; 
-  border-color:#f6d573;
-  background:linear-gradient(180deg, #f6d573, #bb8a44); 
-  /* Убрали огромное свечение вокруг, оставили только легкую тень для объема */
-  box-shadow: 0 2px 5px rgba(0,0,0,0.2); 
-  text-shadow: none; 
-}
+nav button:hover{ color:#ffffff; border-color:#f6d573; background:rgba(246, 213, 115, 0.15); }
+nav button.active{ color:#2a1810; border-color:#f6d573; background:linear-gradient(180deg, #f6d573, #bb8a44); box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
 .user-area{display:flex;align-items:center;gap:10px;}
 .user-chip{
   display:flex;align-items:center;gap:8px; padding:5px 14px 5px 5px; border-radius:22px;
@@ -182,20 +120,14 @@ nav button.active{
   color:var(--parchment); font-family:'Cinzel',serif; font-size:.78rem;
   cursor:pointer; transition:.22s;
 }
-.user-chip:hover{
-  background:rgba(255,255,255,.15); 
-  border-color:var(--bark-amber);
-}
+.user-chip:hover{ background:rgba(255,255,255,.15); border-color:var(--bark-amber); }
 .btn-logout{
   padding:8px 14px; border-radius:9px; background:transparent;
   border:1px solid rgba(245,225,185,.3); color:#d8af7f;
   font-family:'Cinzel',serif; font-size:.72rem; cursor:pointer;
   transition:.22s; letter-spacing:1px; text-transform:uppercase;
 }
-.btn-logout:hover{
-  border-color:var(--bark-amber); 
-  color:#fff;
-}
+.btn-logout:hover{ border-color:var(--bark-amber); color:#fff; }
 
 /* ================= LAYOUT ================= */
 main{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 20px 90px;}
@@ -205,23 +137,10 @@ main{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 20px 9
 
 /* ================= HERO ================= */
 .hero{text-align:center;padding:clamp(36px,7vw,72px) 10px clamp(26px,4vw,44px);}
-.hero h2{
-  font-family:'Cinzel Decorative',serif; font-size:clamp(1.5rem,4.4vw,2.7rem);
-  line-height:1.22; color:var(--forest-deep); margin-bottom:16px;
-  text-shadow:0 2px 0 rgba(255,255,255,.4);
-}
-.hero p{
-  max-width:660px; margin:0 auto 12px; font-size:clamp(1rem,2.2vw,1.18rem);
-  color:var(--ink-soft); font-style:italic;
-}
-.ornament{
-  display:flex;align-items:center;justify-content:center;gap:14px;
-  margin:22px auto; max-width:420px; color:var(--forest-mid); opacity:.85;
-}
-.ornament::before,.ornament::after{
-  content:""; flex:1; height:1px;
-  background:linear-gradient(90deg,transparent,var(--forest-mid),transparent);
-}
+.hero h2{ font-family:'Cinzel Decorative',serif; font-size:clamp(1.5rem,4.4vw,2.7rem); line-height:1.22; color:var(--forest-deep); margin-bottom:16px; text-shadow:0 2px 0 rgba(255,255,255,.4); }
+.hero p{ max-width:660px; margin:0 auto 12px; font-size:clamp(1rem,2.2vw,1.18rem); color:var(--ink-soft); font-style:italic; }
+.ornament{ display:flex;align-items:center;justify-content:center;gap:14px; margin:22px auto; max-width:420px; color:var(--forest-mid); opacity:.85; }
+.ornament::before,.ornament::after{ content:""; flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--forest-mid),transparent); }
 .hero-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px;}
 
 /* ================= BUTTONS ================= */
@@ -232,262 +151,100 @@ main{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 20px 9
   color:var(--ink); display:inline-flex; align-items:center; gap:8px;
 }
 .btn:hover{border-color:var(--forest-mid); color:var(--forest-deep); box-shadow:var(--shadow); transform:translateY(-2px);}
-.btn-primary{
-    background:linear-gradient(180deg,var(--bark-amber),#80673b);
-  color:#fff; border-color:#8f4f1f;
-  box-shadow:0 6px 18px rgba(143,79,31,.28);
-}
+.btn-primary{ background:linear-gradient(180deg,var(--bark-amber),#80673b); color:#fff; border-color:#8f4f1f; box-shadow:0 6px 18px rgba(143,79,31,.28); }
 .btn-primary:hover{color:#fff; box-shadow:0 8px 26px rgba(143,79,31,.42);}
-.btn-ghost{background:transparent;}
 
 /* ================= AUTH ================= */
 .auth-wrap{display:flex;justify-content:center;padding:clamp(30px,6vw,64px) 10px;}
 .auth-panel{width:min(480px,100%);}
-.auth-tabs{
-  display:flex;gap:6px;margin-bottom:22px;
-  background:rgba(248,243,231,.8);padding:5px;border-radius:11px;
-  border:1px solid var(--line);
-}
-.auth-tab{
-  flex:1;font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:1.1px;
-  text-transform:uppercase;padding:10px;border-radius:8px;cursor:pointer;
-  background:transparent;border:none;color:var(--ink-soft);transition:.22s;
-}
+.auth-tabs{ display:flex;gap:6px;margin-bottom:22px; background:rgba(248,243,231,.8);padding:5px;border-radius:11px; border:1px solid var(--line); }
+.auth-tab{ flex:1;font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:1.1px; text-transform:uppercase;padding:10px;border-radius:8px;cursor:pointer; background:transparent;border:none;color:var(--ink-soft);transition:.22s; }
 .auth-tab.active{background:linear-gradient(180deg,var(--forest-mid),var(--forest-deep));color:#fff;font-weight:600;}
 .auth-form{display:flex;flex-direction:column;}
 .auth-form .btn{width:100%;justify-content:center;margin-top:8px;}
-.auth-note{
-  margin-top:20px;font-size:.88rem;color:var(--ink-soft);
-  font-style:italic;text-align:center;line-height:1.55;
-}
+.auth-note{ margin-top:20px;font-size:.88rem;color:var(--ink-soft); font-style:italic;text-align:center;line-height:1.55; }
 
 /* ================= PANEL / FORM ================= */
-.panel{
-   background:linear-gradient(180deg, #e2e8d5, #c7d4b3);
-  border:1px solid var(--line); border-radius:var(--radius);
-  padding:clamp(22px,4vw,40px);
-  box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.7);
-  position:relative;
-}
-.panel h3{
-  font-family:'Cinzel',serif; font-size:1.22rem; letter-spacing:.6px;
-   color: #3e4d33;
-  display:flex; align-items:center; gap:10px;
-}
+.panel{ background:linear-gradient(180deg, #e2e8d5, #c7d4b3); border:1px solid var(--line); border-radius:var(--radius); padding:clamp(22px,4vw,40px); box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.7); position:relative; }
+.panel h3{ font-family:'Cinzel',serif; font-size:1.22rem; letter-spacing:.6px; color: #3e4d33; display:flex; align-items:center; gap:10px; }
 .field{margin-bottom:18px; display:flex; flex-direction:column; gap:7px;}
-.field label{
-  font-family:'Cinzel',serif; font-size:.74rem; letter-spacing:1.4px;
-  text-transform:uppercase; color:var(--ink-soft);
-}
-input,select,textarea{
-  font-family:'Spectral',Georgia,serif; font-size:1.05rem; color:var(--ink);
- background:#fffdf6; border:1px solid var(--line);
-  border-radius:10px; padding:11px 14px; width:100%; transition:.22s; resize:vertical;
-}
+.field label{ font-family:'Cinzel',serif; font-size:.74rem; letter-spacing:1.4px; text-transform:uppercase; color:var(--ink-soft); }
+input,select,textarea{ font-family:'Spectral',Georgia,serif; font-size:1.05rem; color:var(--ink); background:#fffdf6; border:1px solid var(--line); border-radius:10px; padding:11px 14px; width:100%; transition:.22s; resize:vertical; }
 input::placeholder,textarea::placeholder{color:#a99f8a;font-style:italic;}
-input:focus,select:focus,textarea:focus{
-  outline:none; border-color:var(--forest-mid);
-  box-shadow:0 0 0 3px rgba(75,105,105,.25);
-}
+input:focus,select:focus,textarea:focus{ outline:none; border-color:var(--forest-mid); box-shadow:0 0 0 3px rgba(75,105,105,.25); }
 select option{background:#fffdf6;color:var(--ink);}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
 .hint{font-size:.84rem;color:var(--ink-soft);font-style:italic;text-align:right;}
 
 /* ================= LIBRARY ================= */
-.section-head{
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
-  gap:16px;margin:32px 0 22px;
-}
-.section-head h3{
-  font-family:'Cinzel Decorative',serif; font-size:clamp(1.3rem,3.2vw,1.8rem);
-  color:var(--forest-deep);
-}
+.section-head{ display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between; gap:16px;margin:32px 0 22px; }
+.section-head h3{ font-family:'Cinzel Decorative',serif; font-size:clamp(1.3rem,3.2vw,1.8rem); color:var(--forest-deep); }
 .search-box{position:relative;min-width:240px;flex:1;max-width:360px;}
 .search-box input{padding-left:40px;}
 .search-box span{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.55;}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px;}
-.card{
-  display:flex; flex-direction:column;
-    background:linear-gradient(165deg, #fef8e8, var(--parchment-2));
-  border:1px solid var(--line); border-radius:12px; padding:20px;
-  box-shadow:0 8px 24px rgba(38,58,57,.1); transition:.25s;
-  position:relative; overflow:hidden;
-}
-.card::before{
-  content:""; position:absolute; top:0; left:0; right:0; height:3px;
-  background:linear-gradient(90deg,transparent,var(--forest-mid),var(--moss-light),var(--forest-mid),transparent);
-  opacity:.55; transition:.3s;
-}
+.card{ display:flex; flex-direction:column; background:linear-gradient(165deg, #fef8e8, var(--parchment-2)); border:1px solid var(--line); border-radius:12px; padding:20px; box-shadow:0 8px 24px rgba(38,58,57,.1); transition:.25s; position:relative; overflow:hidden; }
+.card::before{ content:""; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,transparent,var(--forest-mid),var(--moss-light),var(--forest-mid),transparent); opacity:.55; transition:.3s; }
 .card:hover{transform:translateY(-4px);border-color:var(--forest-mid);box-shadow:0 16px 36px rgba(38,58,57,.2);}
 .card:hover::before{opacity:1;}
 .card.read-flag{border-color:var(--forest-mid);}
 .card.read-flag::before{opacity:1;}
-.read-mark{
-  position:absolute; top:14px; right:14px;
-  width:28px; height:28px; border-radius:50%;
-  background:linear-gradient(135deg,var(--moss-light),var(--forest-mid));
-  display:flex; align-items:center; justify-content:center;
-  color:#fff; font-size:.9rem; font-weight:bold;
-  box-shadow:0 2px 8px rgba(38,58,57,.45);
-}
-.badge{
-  align-self:flex-start; font-family:'Cinzel',serif;
-  font-size:.64rem; letter-spacing:1.2px; text-transform:uppercase;
-  padding:4px 10px; border-radius:20px; margin-bottom:10px;
-  color:var(--forest-deep); border:1px solid rgba(75,105,105,.35);
-  background:rgba(147,183,155,.28);
-}
-.card h4{
-  font-family:'Cinzel',serif; font-size:1.12rem; line-height:1.35;
-  color:var(--ink); margin-bottom:6px; padding-right:34px;
-}
+.read-mark{ position:absolute; top:14px; right:14px; width:28px; height:28px; border-radius:50%; background:linear-gradient(135deg,var(--moss-light),var(--forest-mid)); display:flex; align-items:center; justify-content:center; color:#fff; font-size:.9rem; font-weight:bold; box-shadow:0 2px 8px rgba(38,58,57,.45); }
+.badge{ align-self:flex-start; font-family:'Cinzel',serif; font-size:.64rem; letter-spacing:1.2px; text-transform:uppercase; padding:4px 10px; border-radius:20px; margin-bottom:10px; color:var(--forest-deep); border:1px solid rgba(75,105,105,.35); background:rgba(147,183,155,.28); }
+.card h4{ font-family:'Cinzel',serif; font-size:1.12rem; line-height:1.35; color:var(--ink); margin-bottom:6px; padding-right:34px; }
 .card .meta{font-size:.84rem;color:var(--ink-soft);font-style:italic;margin-bottom:10px;}
-.progress-bar{
-  height:5px; background:rgba(38,58,57,.12);
-  border-radius:3px; overflow:hidden; margin-bottom:10px;
-}
+.progress-bar{ height:5px; background:rgba(38,58,57,.12); border-radius:3px; overflow:hidden; margin-bottom:10px; }
 .progress-bar .fill{height:100%;background:linear-gradient(90deg,var(--forest-mid),var(--moss-light));transition:width .3s;}
-.card .preview{
-  font-size:.98rem; color:var(--ink-soft); flex:1; margin-bottom:16px;
-  display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden;
-  line-height:1.6;
-}
+.card .preview{ font-size:.98rem; color:var(--ink-soft); flex:1; margin-bottom:16px; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; line-height:1.6; }
 .card-actions{display:flex;gap:7px;flex-wrap:wrap;}
-.icon-btn{
-  font-family:'Cinzel',serif; font-size:.7rem; letter-spacing:.8px; text-transform:uppercase;
-  padding:8px 12px; border-radius:8px; cursor:pointer; transition:.2s;
-  background:rgba(147,183,155,.16); border:1px solid var(--line);
-  color:var(--ink-soft);
-}
+.icon-btn{ font-family:'Cinzel',serif; font-size:.7rem; letter-spacing:.8px; text-transform:uppercase; padding:8px 12px; border-radius:8px; cursor:pointer; transition:.2s; background:rgba(147,183,155,.16); border:1px solid var(--line); color:var(--ink-soft); }
 .icon-btn:hover{color:var(--forest-deep);border-color:var(--forest-mid);background:rgba(147,183,155,.3);}
-.icon-btn.read{
-  flex:1;background:linear-gradient(180deg,var(--forest-mid),var(--forest-deep));
-  color:#fff;border-color:var(--forest-deep);font-weight:600;
-}
+.icon-btn.read{ flex:1;background:linear-gradient(180deg,var(--forest-mid),var(--forest-deep)); color:#fff;border-color:var(--forest-deep);font-weight:600; }
 .icon-btn.read:hover{color:#fff;box-shadow:0 0 16px rgba(38,58,57,.4);}
 .icon-btn.del:hover{color:var(--earth);border-color:var(--earth);background:rgba(70,57,51,.14);}
-
-.empty{
-  text-align:center;padding:64px 20px;color:var(--ink-soft);
-  font-style:italic;font-size:1.08rem;
-}
+.empty{ text-align:center;padding:64px 20px;color:var(--ink-soft); font-style:italic;font-size:1.08rem; }
 .empty .big{display:block;font-size:3rem;margin-bottom:12px;opacity:.55;}
 
 /* ================= READER ================= */
 #view-reader{padding-top:26px;}
-.reader-page{
-  max-width:860px; margin:0 auto;
-  background:linear-gradient(180deg,#fffdf6,var(--parchment-2));
-  border:1px solid var(--line); border-radius:var(--radius);
-  box-shadow:var(--shadow);
-  padding:clamp(26px,5vw,56px);
-}
-.reader-topbar{
-  display:flex; justify-content:space-between; align-items:center; gap:12px;
-  flex-wrap:wrap; margin-bottom:22px;
-}
-.reader-topbar .back{
-  font-family:'Cinzel',serif; font-size:.76rem; letter-spacing:1px; text-transform:uppercase;
-  background:transparent; border:1px solid var(--line); color:var(--ink-soft);
-  padding:9px 16px; border-radius:9px; cursor:pointer; transition:.2s;
-}
+.reader-page{ max-width:860px; margin:0 auto; background:linear-gradient(180deg,#fffdf6,var(--parchment-2)); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:clamp(26px,5vw,56px); }
+.reader-topbar{ display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:22px; }
+.reader-topbar .back{ font-family:'Cinzel',serif; font-size:.76rem; letter-spacing:1px; text-transform:uppercase; background:transparent; border:1px solid var(--line); color:var(--ink-soft); padding:9px 16px; border-radius:9px; cursor:pointer; transition:.2s; }
 .reader-topbar .back:hover{border-color:var(--forest-mid);color:var(--forest-deep);}
-.reader-page .r-badge{
-  display:inline-block;font-family:'Cinzel',serif;font-size:.66rem;
-  letter-spacing:1.4px;text-transform:uppercase;
-  padding:4px 11px;border-radius:20px;margin-bottom:14px;
-  color:var(--forest-deep);border:1px solid rgba(75,105,105,.35);background:rgba(147,183,155,.28);
-}
-.reader-page h2{
-  font-family:'Cinzel Decorative',serif;font-size:clamp(1.4rem,3.6vw,2rem);
-  line-height:1.28;color:var(--forest-deep);margin-bottom:8px;
-}
-.reader-page .r-meta{
-  font-style:italic;font-size:.95rem;color:var(--ink-soft);
-  padding-bottom:16px;margin-bottom:22px;
-  border-bottom:1px solid var(--line);
-}
-.reader-page .r-text{
-  white-space:pre-wrap; word-wrap:break-word;
-  font-family:'Spectral',Georgia,serif;
-  font-size:clamp(1.12rem,2vw,1.26rem);
-  line-height:1.95;
-  color:var(--ink);
-  max-width:70ch;
-  margin:0 auto;
-}
-.reader-page .r-actions{
-  display:flex;gap:10px;flex-wrap:wrap;
-  margin-top:28px;padding-top:22px;
-  border-top:1px solid var(--line);
-  max-width:70ch; margin-left:auto; margin-right:auto;
-}
-.reader-page .r-actions button{
-  font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:1px;text-transform:uppercase;
-  padding:11px 16px;border-radius:9px;cursor:pointer;transition:.2s;
-  border:1px solid var(--line);background:rgba(147,183,155,.16);color:var(--ink-soft);
-  display:inline-flex;align-items:center;gap:7px;
-}
+.reader-page .r-badge{ display:inline-block;font-family:'Cinzel',serif;font-size:.66rem; letter-spacing:1.4px;text-transform:uppercase; padding:4px 11px;border-radius:20px;margin-bottom:14px; color:var(--forest-deep);border:1px solid rgba(75,105,105,.35);background:rgba(147,183,155,.28); }
+.reader-page h2{ font-family:'Cinzel Decorative',serif;font-size:clamp(1.4rem,3.6vw,2rem); line-height:1.28;color:var(--forest-deep);margin-bottom:8px; }
+.reader-page .r-meta{ font-style:italic;font-size:.95rem;color:var(--ink-soft); padding-bottom:16px;margin-bottom:22px; border-bottom:1px solid var(--line); }
+.reader-page .r-text{ white-space:pre-wrap; word-wrap:break-word; font-family:'Spectral',Georgia,serif; font-size:clamp(1.12rem,2vw,1.26rem); line-height:1.95; color:var(--ink); max-width:70ch; margin:0 auto; }
+.reader-page .r-actions{ display:flex;gap:10px;flex-wrap:wrap; margin-top:28px;padding-top:22px; border-top:1px solid var(--line); max-width:70ch; margin-left:auto; margin-right:auto; }
+.reader-page .r-actions button{ font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:1px;text-transform:uppercase; padding:11px 16px;border-radius:9px;cursor:pointer;transition:.2s; border:1px solid var(--line);background:rgba(147,183,155,.16);color:var(--ink-soft); display:inline-flex;align-items:center;gap:7px; }
 .reader-page .r-actions button:hover{background:var(--forest-mid);color:#fff;border-color:var(--forest-deep);}
-.reader-page .r-actions button.primary{
-  background:linear-gradient(180deg,var(--forest-mid),var(--forest-deep));color:#fff;border-color:var(--forest-deep);
-}
+.reader-page .r-actions button.primary{ background:linear-gradient(180deg,var(--forest-mid),var(--forest-deep));color:#fff;border-color:var(--forest-deep); }
 .reader-page .r-actions button.primary:hover{box-shadow:0 0 18px rgba(38,58,57,.45);}
 
 /* ================= PROFILE ================= */
-.profile-head{
-  display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-bottom:24px;
-}
-.profile-avatar{
-  width:74px;height:74px;border-radius:50%;
-  background:linear-gradient(135deg,var(--amber-soft),var(--bark-amber));
-  display:flex;align-items:center;justify-content:center;
-  color:#fff;font-family:'Cinzel Decorative',serif;font-size:1.7rem;
-  border:3px solid transparent;
-}
+.profile-head{ display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-bottom:24px; }
+.profile-avatar{ width:74px;height:74px;border-radius:50%; background:linear-gradient(135deg,var(--amber-soft),var(--bark-amber)); display:flex;align-items:center;justify-content:center; color:#fff;font-family:'Cinzel Decorative',serif;font-size:1.7rem; border:3px solid transparent; }
 .profile-avatar.frame-moss{border-color:var(--forest-mid);box-shadow:0 0 0 4px rgba(147,183,155,.4);}
 .profile-avatar.frame-amber{border-color:var(--bark-amber);box-shadow:0 0 0 4px rgba(184,106,44,.35);}
 .profile-avatar.frame-leaf{border-color:var(--moss-light);box-shadow:0 0 0 4px rgba(147,183,155,.5);}
 .profile-avatar.frame-ink{border-color:var(--forest-deep);box-shadow:0 0 0 4px rgba(38,58,57,.3);}
-/* Стили для загруженных картинок аватара */
-.profile-avatar img, .user-chip .avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover; /* Обрезает картинку, чтобы она заполнила круг */
-  border-radius: 50%; /* Делает её круглой */
-}
+.profile-avatar img, .user-chip .avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
 .profile-title-wrap{flex:1;min-width:180px;}
 .profile-title-wrap h2{font-family:'Cinzel Decorative',serif;color:var(--forest-deep);font-size:1.5rem;}
 .level-line{display:flex;align-items:center;gap:10px;margin-top:6px;flex-wrap:wrap;}
-.level-badge{
-  font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.6px;
-  padding:3px 11px;border-radius:20px;background:var(--forest-mid);color:#fff;
-}
+.level-badge{ font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:.6px; padding:3px 11px;border-radius:20px;background:var(--forest-mid);color:#fff; }
 .xp-bar{flex:1;min-width:140px;height:8px;background:rgba(38,58,57,.14);border-radius:5px;overflow:hidden;}
 .xp-bar .fill{height:100%;background:linear-gradient(90deg,var(--bark-amber),var(--moss-light));transition:width .4s;}
 .xp-text{font-size:.82rem;color:var(--ink-soft);font-style:italic;white-space:nowrap;}
 
-.profile-stats{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
-  gap:12px;margin-bottom:24px;
-}
-.stat{
-  background:rgba(255,253,246,.85);border:1px solid var(--line);
-  border-radius:11px;padding:16px;text-align:center;
-}
+.profile-stats{ display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px;margin-bottom:24px; }
+.stat{ background:rgba(255,253,246,.85);border:1px solid var(--line); border-radius:11px;padding:16px;text-align:center; }
 .stat-num{font-family:'Cinzel Decorative',serif;font-size:1.8rem;color:var(--forest-deep);line-height:1;}
 .stat-label{font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink-soft);margin-top:7px;}
 
-.profile-section-title{
-  font-family:'Cinzel',serif;font-size:.98rem;letter-spacing:.6px;
-  color:var(--forest-deep);margin:24px 0 11px;
-}
-.profile-item{
-  display:flex;justify-content:space-between;align-items:center;gap:14px;
-  padding:11px 15px;background:rgba(255,253,246,.75);
-  border:1px solid var(--line);border-radius:10px;margin-bottom:7px;
-}
+.profile-section-title{ font-family:'Cinzel',serif;font-size:.98rem;letter-spacing:.6px; color:var(--forest-deep);margin:24px 0 11px; }
+.profile-item{ display:flex;justify-content:space-between;align-items:center;gap:14px; padding:11px 15px;background:rgba(255,253,246,.75); border:1px solid var(--line);border-radius:10px;margin-bottom:7px; }
 .profile-item strong{color:var(--ink);font-family:'Cinzel',serif;font-size:.92rem;display:block;}
 .pi-meta{font-size:.8rem;color:var(--ink-soft);font-style:italic;}
 .empty-small{color:var(--ink-soft);font-style:italic;padding:6px 0;font-size:.94rem;}
@@ -498,78 +255,37 @@ select option{background:#fffdf6;color:var(--ink);}
 .toggle-row{display:flex;align-items:center;gap:10px;font-size:.95rem;color:var(--ink-soft);}
 .toggle-row input{width:auto;}
 .cosmetic-grid{display:flex;flex-wrap:wrap;gap:8px;}
-.cosmetic-chip{
-  font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.6px;
-  padding:7px 12px;border-radius:9px;cursor:pointer;
-  border:1px solid var(--line);background:rgba(147,183,155,.14);color:var(--ink-soft);
-  transition:.2s;
-}
+.cosmetic-chip{ font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.6px; padding:7px 12px;border-radius:9px;cursor:pointer; border:1px solid var(--line);background:rgba(147,183,155,.14);color:var(--ink-soft); transition:.2s; }
 .cosmetic-chip:hover{border-color:var(--forest-mid);}
 .cosmetic-chip.selected{background:var(--forest-mid);color:#fff;border-color:var(--forest-deep);}
 .cosmetic-chip.locked{opacity:.45;cursor:not-allowed;text-decoration:line-through;}
 
 /* ================= FRIENDS ================= */
 .friend-tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap;}
-.friend-tab{
-  font-family:'Cinzel',serif;font-size:.74rem;letter-spacing:.8px;text-transform:uppercase;
-  padding:8px 14px;border-radius:9px;cursor:pointer;border:1px solid var(--line);
-  background:transparent;color:var(--ink-soft);transition:.2s;
-}
+.friend-tab{ font-family:'Cinzel',serif;font-size:.74rem;letter-spacing:.8px;text-transform:uppercase; padding:8px 14px;border-radius:9px;cursor:pointer;border:1px solid var(--line); background:transparent;color:var(--ink-soft);transition:.2s; }
 .friend-tab.active{background:var(--forest-mid);color:#fff;border-color:var(--forest-deep);}
-.friend-row{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:12px 15px;background:rgba(255,253,246,.75);
-  border:1px solid var(--line);border-radius:10px;margin-bottom:8px;flex-wrap:wrap;
-}
+.friend-row{ display:flex;align-items:center;justify-content:space-between;gap:12px; padding:12px 15px;background:rgba(255,253,246,.75); border:1px solid var(--line);border-radius:10px;margin-bottom:8px;flex-wrap:wrap; }
 .friend-row .who{display:flex;align-items:center;gap:10px;min-width:0;}
-.mini-avatar{
-  width:34px;height:34px;border-radius:50%;
-  background:linear-gradient(135deg,var(--amber-soft),var(--bark-amber));
-  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.85rem;
-  flex:0 0 auto;
-}
+.mini-avatar{ width:34px;height:34px;border-radius:50%; background:linear-gradient(135deg,var(--amber-soft),var(--bark-amber)); display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.85rem; flex:0 0 auto; }
 .friend-name{font-family:'Cinzel',serif;font-size:.92rem;color:var(--ink);}
 .friend-sub{font-size:.78rem;color:var(--ink-soft);font-style:italic;}
 
 /* ================= ACHIEVEMENTS ================= */
-.achievements-grid{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;
-}
-.ach{
-  display:flex;gap:12px;align-items:flex-start;
-  padding:14px;border-radius:11px;border:1px solid var(--line);
-  background:rgba(255,253,246,.75);
-}
+.achievements-grid{ display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px; }
+.ach{ display:flex;gap:12px;align-items:flex-start; padding:14px;border-radius:11px;border:1px solid var(--line); background:rgba(255,253,246,.75); }
 .ach.locked{opacity:.5;filter:grayscale(.6);}
 .ach-icon{font-size:1.6rem;flex:0 0 auto;line-height:1;}
 .ach-body strong{font-family:'Cinzel',serif;font-size:.9rem;color:var(--ink);display:block;margin-bottom:2px;}
 .ach-body span{font-size:.82rem;color:var(--ink-soft);font-style:italic;}
-.ach-reward{
-  display:inline-block;margin-top:5px;font-size:.72rem;font-family:'Cinzel',serif;
-  padding:2px 8px;border-radius:20px;background:rgba(184,106,44,.2);color:#7a4a1e;
-}
+.ach-reward{ display:inline-block;margin-top:5px;font-size:.72rem;font-family:'Cinzel',serif; padding:2px 8px;border-radius:20px;background:rgba(184,106,44,.2);color:#7a4a1e; }
 
 /* ================= ABOUT ================= */
 .about-text p{margin-bottom:14px;color:var(--ink-soft);}
 .about-text strong{color:var(--forest-deep);font-weight:600;}
-.note{
-  margin-top:20px;padding:15px 18px;border-radius:10px;
-  border-left:3px solid var(--bark-amber);
-  background:rgba(184,106,44,.12);
-  font-size:.95rem;color:var(--ink-soft);font-style:italic;
-}
+.note{ margin-top:20px;padding:15px 18px;border-radius:10px; border-left:3px solid var(--bark-amber); background:rgba(184,106,44,.12); font-size:.95rem;color:var(--ink-soft);font-style:italic; }
 
 /* ================= TOAST ================= */
-#toast{
-  position:fixed;left:50%;bottom:28px;transform:translate(-50%,120%);
-  z-index:200;padding:13px 24px;border-radius:11px;
-  font-family:'Cinzel',serif;font-size:.82rem;letter-spacing:.6px;
-  background:linear-gradient(180deg,var(--forest-mid),var(--forest-deep));
-  color:#fff;border:1px solid var(--forest-deep);
-  box-shadow:0 12px 36px rgba(38,58,57,.42);
-  transition:transform .4s cubic-bezier(.2,1.2,.4,1);
-  pointer-events:none;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis;
-}
+#toast{ position:fixed;left:50%;bottom:28px;transform:translate(-50%,120%); z-index:200;padding:13px 24px;border-radius:11px; font-family:'Cinzel',serif;font-size:.82rem;letter-spacing:.6px; background:linear-gradient(180deg,var(--forest-mid),var(--forest-deep)); color:#fff;border:1px solid var(--forest-deep); box-shadow:0 12px 36px rgba(38,58,57,.42); transition:transform .4s cubic-bezier(.2,1.2,.4,1); pointer-events:none;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis; }
 #toast.show{transform:translate(-50%,0);}
 
 /* ================= RESPONSIVE ================= */
@@ -583,66 +299,17 @@ select option{background:#fffdf6;color:var(--ink);}
   .reader-page .r-actions button{flex:1;justify-content:center;font-size:.68rem;padding:10px 10px;}
 }
 @media (max-width: 640px) {
-  /* 1. Отключаем "липкую" шапку и убираем размытие */
-  header {
-    position: relative;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    padding: 10px 12px; /* Уменьшаем отступы */
-    gap: 8px;
-  }
-
-  /* 2. Разрешаем кнопкам меню переноситься на новую строку */
-  nav {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 4px;
-  }
-
-  /* 3. Уменьшаем размеры кнопок и шрифтов */
-  nav button {
-    padding: 6px 8px;
-    font-size: 0.65rem; /* Чуть меньше шрифт */
-  }
-
-  .brand h1 {
-    font-size: 1rem; /* Уменьшаем заголовок */
-    transform: none; /* Убираем смещение, которое было в оригинале */
-  }
-
-  /* Делаем аватарку в шапке компактной, чтобы она не растягивалась */
-  .user-chip .avatar {
-    width: 26px;
-    height: 26px;
-    font-size: 0.75rem;
-  }
+  header { position: relative; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 10px 12px; gap: 8px; }
+  nav { flex-wrap: wrap; justify-content: center; gap: 4px; }
+  nav button { padding: 6px 8px; font-size: 0.65rem; }
+  .brand h1 { font-size: 1rem; transform: none; }
+  .user-chip .avatar { width: 26px; height: 26px; font-size: 0.75rem; }
 }
-   /* --- ФИКС АВАТАРКИ В ШАПКЕ --- */
 .user-chip .avatar {
-  width: 32px !important;   /* Задаем жесткую ширину */
-  height: 32px !important;  /* Задаем жесткую высоту */
-  flex: 0 0 auto;           /* Запрещаем сжиматься */
-  border-radius: 50%;       /* Делаем круглой */
-  overflow: hidden;         /* Прячем всё, что выходит за края круга */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Cinzel', serif;
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: #2a1810;
-  background: linear-gradient(135deg, var(--amber-soft), var(--bark-amber));
+  width: 32px !important; height: 32px !important; flex: 0 0 auto; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; font-family: 'Cinzel', serif; font-weight: 600; font-size: 0.9rem; color: #2a1810; background: linear-gradient(135deg, var(--amber-soft), var(--bark-amber));
 }
-
-/* Убеждаемся, что сама картинка заполняет круг, не искажаясь */
-.user-chip .avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover; 
-  border-radius: 50%;
-}
+.user-chip .avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
 </style>
-
 </head>
 <body>
 <canvas id="dust-canvas"></canvas>
@@ -650,23 +317,12 @@ select option{background:#fffdf6;color:var(--ink);}
   <div class="brand">
       <div class="candle-container" title="Таверна открыта">
       <svg class="candle-svg" viewBox="0 0 50 80" xmlns="http://www.w3.org/2000/svg">
-        <!-- Свечение вокруг огня -->
         <circle cx="25" cy="35" r="18" class="candle-halo" />
-        
-        <!-- Тело свечи (воск) -->
         <rect x="17" y="45" width="16" height="35" rx="2" fill="#f5e1b9" />
         <rect x="17" y="45" width="16" height="4" rx="2" fill="#e2cfa5" />
-        
-        <!-- Капля воска -->
         <path d="M 17 48 Q 14 53 17 58 Q 19 51 17 48 Z" fill="#f5e1b9" />
-        
-        <!-- Фитиль -->
         <path d="M 25 47 Q 27 42 26 38" stroke="#3a2a1a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-        
-        <!-- Внешнее пламя -->
         <path class="flame-outer" d="M 25 20 Q 34 30 25 40 Q 16 30 25 20 Z" fill="#ff8a3d" />
-        
-        <!-- Внутреннее пламя -->
         <path class="flame-inner" d="M 25 26 Q 29 33 25 38 Q 21 33 25 26 Z" fill="#ffeb99" />
       </svg>
     </div>
@@ -690,7 +346,6 @@ select option{background:#fffdf6;color:var(--ink);}
 </header>
 
 <main>
-
   <!-- ============ АВТОРИЗАЦИЯ ============ -->
   <section id="view-auth" class="view active">
     <div class="auth-wrap">
@@ -766,11 +421,10 @@ select option{background:#fffdf6;color:var(--ink);}
   <section id="view-add" class="view">
     <div class="panel" style="margin-top:34px;">
       <h3>🖋 Оставить историю в таверне</h3>
-            <form id="storyForm">
+      <form id="storyForm">
         <div class="field">
           <label for="f-title">Название истории *</label>
-          <input id="f-title" type="text" maxlength="120" required
-                 placeholder="Например: Пламя над Драконьим перевалом">
+          <input id="f-title" type="text" maxlength="120" required placeholder="Например: Пламя над Драконьим перевалом">
         </div>
         <div class="row">
           <div class="field">
@@ -810,8 +464,7 @@ select option{background:#fffdf6;color:var(--ink);}
         </div>
         <div class="field">
           <label for="f-text">Текст истории *</label>
-          <textarea id="f-text" rows="15" required
-                    placeholder="Однажды, в таверне на краю мира..."></textarea>
+          <textarea id="f-text" rows="15" required placeholder="Однажды, в таверне на краю мира..."></textarea>
           <div class="hint"><span id="charCount">0</span> символов</div>
         </div>
         <button type="submit" class="btn btn-primary">📜 Опубликовать</button>
@@ -820,11 +473,9 @@ select option{background:#fffdf6;color:var(--ink);}
   </section>
 
   <!-- ============ БИБЛИОТЕКА ============ -->
-   <!-- ============ БИБЛИОТЕКА ============ -->
   <section id="view-library" class="view">
     <div class="section-head">
       <h3>📚 Библиотека историй</h3>
-      
       <div class="search-box" style="display: flex; gap: 10px; max-width: 500px; width: 100%;">
         <span>🔍</span>
         <input id="searchInput" type="text" placeholder="Поиск..." style="flex: 1;">
@@ -832,7 +483,6 @@ select option{background:#fffdf6;color:var(--ink);}
           <option value="all">Все жанры</option>
         </select>
       </div>
-      
     </div>
     <div id="grid" class="grid"></div>
   </section>
@@ -890,10 +540,7 @@ select option{background:#fffdf6;color:var(--ink);}
             <label>Рамка аватара</label>
             <div class="cosmetic-grid" id="framePicker"></div>
           </div>
-                     <div class="field" style="margin-bottom:10px;">
-            <label>Иконка профиля</label>
-            <div style="margin-top: 5px;">
-                      <div class="field" style="margin-bottom:10px;">
+          <div class="field" style="margin-bottom:10px;">
             <label>Иконка профиля</label>
             <p style="font-size: 0.85rem; color: var(--ink-soft); margin-top: 5px; font-style: italic;">
               💡 Чтобы изменить аватарку, нажми на неё правой кнопкой мыши (или зажми пальцем на телефоне).
@@ -905,7 +552,8 @@ select option{background:#fffdf6;color:var(--ink);}
             <div class="cosmetic-grid" id="themePicker"></div>
           </div>
         </div>
-                        <div class="toggle-row" style="margin-bottom:14px;">
+        <div>
+          <div class="toggle-row" style="margin-bottom:14px;">
             <input type="checkbox" id="privacyToggle">
             <label for="privacyToggle" style="text-transform:none;letter-spacing:0;font-family:'Spectral',serif;font-size:.95rem;color:var(--ink-soft);">
               Скрывать прочитанное от друзей
@@ -936,17 +584,14 @@ select option{background:#fffdf6;color:var(--ink);}
   <section id="view-friends" class="view">
     <div class="panel" style="margin-top:34px;">
       <h3>🤝 Друзья</h3>
-
       <div class="friend-tabs">
         <button class="friend-tab active" data-ftab="all">Все профили</button>
         <button class="friend-tab" data-ftab="requests">Заявки</button>
         <button class="friend-tab" data-ftab="friends">Мои друзья</button>
       </div>
-
       <div class="field" style="margin-bottom:18px;">
         <input id="friendSearch" type="text" placeholder="Поиск профиля по имени...">
       </div>
-
       <div id="friendsList"></div>
     </div>
   </section>
@@ -955,33 +600,21 @@ select option{background:#fffdf6;color:var(--ink);}
   <section id="view-about" class="view">
     <div class="panel about-text" style="margin-top:34px;">
       <h3>🏮 О таверне ролевого клуба «Пьяный дварф»</h3>
-      <p>Это место для тех, кто пишет и для тех, кто читает. Здесь можно <strong>загрузить свой рассказ</strong>,
-         чтобы его увидели другие гости, <strong>скопировать любой текст одним нажатием</strong>
-         и <strong>сохранить историю в документ</strong> — на память или для чтения офлайн.</p>
-      <p>У каждого профиля свой прогресс: какие истории прочитаны, на каком месте вы остановились.
-         Всё это сохраняется в вашем браузере и не пропадает при обновлении страницы.</p>
+      <p>Это место для тех, кто пишет и для тех, кто читает. Здесь можно <strong>загрузить свой рассказ</strong>, чтобы его увидели другие гости, <strong>скопировать любой текст одним нажатием</strong> и <strong>сохранить историю в документ</strong> — на память или для чтения офлайн.</p>
+      <p>У каждого профиля свой прогресс: какие истории прочитаны, на каком месте вы остановились. Всё это сохраняется в вашем браузере и не пропадает при обновлении страницы.</p>
       <div class="note">
-        ⚠️ Данные хранятся в <strong>localStorage</strong> конкретного браузера. Чтобы истории видели
-        все посетители по ссылке, а профили работали на любом устройстве, понадобится серверная часть
-        (база данных + API) — этот макет легко к ней подключить. А пока для переноса используйте
-        экспорт/импорт резервной копии в разделе «Профиль».
+        ⚠️ Данные хранятся в <strong>localStorage</strong> конкретного браузера. Чтобы истории видели все посетители по ссылке, а профили работали на любом устройстве, понадобится серверная часть (база данных + API) — этот макет легко к ней подключить. А пока для переноса используйте экспорт/импорт резервной копии в разделе «Профиль».
       </div>
       <div class="ornament" style="margin:30px auto;">✦</div>
-      <p style="text-align:center;font-style:italic;color:var(--ink-soft);">
-        «Заходи гостем — уходи рассказчиком».
-      </p>
+      <p style="text-align:center;font-style:italic;color:var(--ink-soft);">«Заходи гостем — уходи рассказчиком».</p>
     </div>
   </section>
-
 </main>
 
 <div id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* =========================================================
-   ПОДКЛЮЧЕНИЕ К SUPABASE (ИСПРАВЛЕННАЯ ВЕРСИЯ)
-   ========================================================= */
 const sb = supabase.createClient(
   'https://ldilaffbxanbotnebpgt.supabase.co', 
   'sb_publishable_3ajJcko2h4Ds59QBYKL4-A_eunFAp8P'
@@ -992,6 +625,7 @@ let stories = [];
 let currentUser = null;
 let currentStory = null;
 let currentUserProfile = null; 
+let currentFilterGenre = 'all';
 
 function showToast(msg){
   const t = document.getElementById('toast');
@@ -1017,9 +651,7 @@ async function loadCloudData() {
   users = {};
   if (profilesData) {
     profilesData.forEach(p => {
-      users[p.username] = {
-        id: p.id, hash: 'cloud', createdAt: Date.now(), privacy: p.privacy, cosmetic: p.cosmetic
-      };
+      users[p.username] = { id: p.id, hash: 'cloud', createdAt: Date.now(), privacy: p.privacy, cosmetic: p.cosmetic };
     });
   }
 
@@ -1034,6 +666,7 @@ async function loadCloudData() {
     currentUser = null;
     currentUserProfile = null;
   }
+  
   populateGenreFilter();
   updateHeaderVisibility();
   switchView(currentUser ? 'home' : 'auth');
@@ -1085,9 +718,7 @@ document.getElementById('registerForm').addEventListener('submit', async e => {
   const fakeEmail = `user_${randomString}@gmail.com`;
 
   const { data: authData, error: authErr } = await sb.auth.signUp({ 
-    email: fakeEmail, 
-    password: p1,
-    options: { data: { username: name } }
+    email: fakeEmail, password: p1, options: { data: { username: name } }
   });
   
   if (authErr) { showToast('⚠ ' + authErr.message); return; }
@@ -1123,17 +754,14 @@ function updateHeaderVisibility(){
   const area = document.getElementById('userArea');
   if(currentUser){
     nav.style.display = 'flex'; area.style.display = 'flex';
-    
     const cos = currentUserProfile?.cosmetic || {};
     const avatarUrl = cos.avatar_url;
     const avatarEl = document.getElementById('userAvatar');
     
-    // Если есть загруженная картинка — показываем её
     if (avatarUrl) {
       avatarEl.innerHTML = `<img src="${avatarUrl}" alt="avatar">`;
       avatarEl.style.padding = '0'; 
     } else {
-      // Если нет — показываем первую букву имени
       avatarEl.innerHTML = currentUser[0].toUpperCase();
       avatarEl.style.padding = '';
     }
@@ -1163,11 +791,12 @@ document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click'
 
 function getProgress(storyId){
   if(!currentUserProfile) return {pct:0, read:false, ts:0};
-  return currentUserProfile.progress[storyId] || {pct:0, read:false, ts:0};
+  return currentUserProfile.progress?.[storyId] || {pct:0, read:false, ts:0};
 }
 
 async function setProgress(storyId, patch){
   if(!currentUserProfile) return;
+  if (!currentUserProfile.progress) currentUserProfile.progress = {};
   const cur = getProgress(storyId);
   currentUserProfile.progress[storyId] = Object.assign({}, cur, patch, {ts: Date.now()});
   await sb.from('profiles').update({ progress: currentUserProfile.progress }).eq('id', currentUserProfile.id);
@@ -1190,8 +819,6 @@ function levelInfo(xp){
   while(xp >= acc + need){ acc += need; level++; need = level * 100; }
   return { level, xpInLevel: xp - acc, need, pct: Math.round(((xp - acc) / need) * 100) };
 }
-
-let currentFilterGenre = 'all';
 
 const ACHIEVEMENTS = [
   { id:'first',   icon:'🌱', title:'Первый росток',   desc:'Прочитайте первую историю', test:st => st.readCount >= 1,  reward:null },
@@ -1220,7 +847,6 @@ function getStats(){
   });
 
   const writtenCount = stories.filter(s => s.author === currentUser).length;
-
   return { xp, level: li.level, readCount, chars, li, writtenCount, genresCount: genresRead.size };
 }
 
@@ -1230,10 +856,23 @@ function hasReward(rewardId){ if(!rewardId) return true; return unlockedAchievem
 const grid = document.getElementById('grid');
 const searchInput = document.getElementById('searchInput');
 
+function populateGenreFilter() {
+  const select = document.getElementById('filterGenre');
+  if (!select) return;
+  const genres = [...new Set(stories.map(s => s.genre))].sort();
+  select.innerHTML = '<option value="all">Все жанры</option>' + 
+    genres.map(g => `<option value="${g}">${g}</option>`).join('');
+}
+
 function renderLibrary(){
   if(!grid) return;
   const q = (searchInput.value || '').trim().toLowerCase();
-  const list = stories.filter(s => !q || (s.title + ' ' + s.author + ' ' + s.genre + ' ' + s.text).toLowerCase().includes(q));
+  
+  let list = stories;
+  if (currentFilterGenre !== 'all') {
+    list = list.filter(s => s.genre === currentFilterGenre);
+  }
+  list = list.filter(s => !q || (s.title + ' ' + s.author + ' ' + s.genre + ' ' + s.text + ' ' + (s.collection||'')).toLowerCase().includes(q));
 
   if(!list.length){
     grid.innerHTML = `<div class="empty" style="grid-column:1/-1;"><span class="big">🕸</span>${stories.length ? 'Ничего не нашлось.' : 'Библиотека пуста.'}</div>`;
@@ -1251,11 +890,14 @@ function renderLibrary(){
       readLabel = `Продолжить (${p.pct}%)`;
     }
 
+    const collectionBadge = s.collection ? `<div class="meta" style="margin-bottom:5px; color:var(--bark-amber);">📚 Сборник: ${escapeHtml(s.collection)}</div>` : '';
+    
     return `
       <article class="${cardClass}" data-id="${s.id}">
         ${readMark}
         <span class="badge">${escapeHtml(s.genre)}</span>
         <h4>${escapeHtml(s.title)}</h4>
+        ${collectionBadge}
         <div class="meta">✍ ${escapeHtml(s.author)} · ${escapeHtml(s.date)}</div>
         ${progressHtml}
         <div class="preview">${escapeHtml(preview)}</div>
@@ -1268,6 +910,11 @@ function renderLibrary(){
       </article>`;
   }).join('');
 }
+
+document.getElementById('filterGenre')?.addEventListener('change', (e) => {
+  currentFilterGenre = e.target.value;
+  renderLibrary();
+});
 
 grid.addEventListener('click', e => {
   const btn = e.target.closest('[data-act]');
@@ -1387,12 +1034,10 @@ function renderProfile(){
   if(!currentUser || !currentUserProfile) return;
   const st = getStats();
   
-  // Берем косметику (если её нет, ставим значения по умолчанию)
   const cos = currentUserProfile.cosmetic || { frame: 'default', avatar_url: '', theme: 'moss' };
 
   document.getElementById('profileName').textContent = currentUser;
   
-  // Устанавливаем аватарку профиля (картинка или буква)
   const avatarEl = document.getElementById('profileAvatar');
   
   if (cos.avatar_url) {
@@ -1404,31 +1049,28 @@ function renderProfile(){
   }
   avatarEl.className = 'profile-avatar' + (cos.frame !== 'default' ? ' ' + cos.frame : '');
   
-  // Обновляем уровни и XP
   document.getElementById('levelBadge').textContent = 'Уровень ' + st.li.level;
   document.getElementById('xpFill').style.width = st.li.pct + '%';
   document.getElementById('xpText').textContent = st.li.xpInLevel + ' / ' + st.li.need + ' XP';
 
-  // Статистика
   document.getElementById('profileStats').innerHTML = `
     <div class="stat"><div class="stat-num">${st.readCount}</div><div class="stat-label">Прочитано</div></div>
     <div class="stat"><div class="stat-num">${st.xp}</div><div class="stat-label">Всего XP</div></div>
     <div class="stat"><div class="stat-num">${st.chars.toLocaleString('ru-RU')}</div><div class="stat-label">Символов</div></div>
   `;
 
-  // Достижения
   const unlocked = unlockedAchievements().map(a => a.id);
   document.getElementById('achievementsGrid').innerHTML = ACHIEVEMENTS.map(a => {
     const on = unlocked.includes(a.id);
     return `<div class="ach ${on ? '' : 'locked'}"><div class="ach-icon">${a.icon}</div><div class="ach-body"><strong>${a.title}</strong><span>${a.desc}</span></div></div>`;
   }).join('');
 
-  // Рамки
   document.getElementById('framePicker').innerHTML = ['default', 'frame-moss', 'frame-amber', 'frame-leaf', 'frame-ink'].map(f => {
     const ok = f === 'default' || hasReward(f);
     return `<button class="cosmetic-chip ${cos.frame === f ? 'selected' : ''} ${ok ? '' : 'locked'}" data-frame="${f}" ${ok ? '' : 'disabled'}>${f === 'default' ? 'Стандарт' : f.replace('frame-', '')}</button>`;
   }).join('');
 }
+
 document.getElementById('framePicker').addEventListener('click', async e => {
   const chip = e.target.closest('[data-frame]');
   if(!chip || chip.disabled) return;
@@ -1471,7 +1113,6 @@ function downloadDoc(story){
 }
 document.getElementById('btnDownload').addEventListener('click', () => { if(currentStory) downloadDoc(currentStory); });
 
-// Отслеживание прогресса скролла
 let scrollTimer = null;
 window.addEventListener('scroll', () => {
   if (!currentStory || !currentUser || !views.reader.classList.contains('active')) return;
@@ -1483,98 +1124,52 @@ window.addEventListener('scroll', () => {
     const prev = getProgress(currentStory.id);
     const nearBottom = window.scrollY >= max - 50;
     const patch = { pct: pct };
-    if (nearBottom && !prev.read) {
-      patch.read = true;
-      showToast('✓ История прочитана!');
-    }
+    if (nearBottom && !prev.read) { patch.read = true; showToast('✓ История прочитана!'); }
     setProgress(currentStory.id, patch);
     if (document.getElementById('readerPos')) {
       document.getElementById('readerPos').textContent = 'Позиция: ' + pct + '%';
     }
   }, 500);
 });
-// =========================================================
-// ЭФФЕКТ ЛЕТАЮЩЕЙ ПЫЛИ (ХАОТИЧНАЯ И СВЕТЛАЯ)
-// =========================================================
+
 const canvas = document.getElementById('dust-canvas');
 const ctx = canvas.getContext('2d');
 let width, height;
 let particles = [];
 
-function resizeCanvas() {
-  width = canvas.width = window.innerWidth;
-  height = canvas.height = window.innerHeight;
-}
+function resizeCanvas() { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; }
 window.addEventListener('resize', resizeCanvas);
 resizeCanvas();
 
 class DustParticle {
-  constructor() {
-    this.reset();
-  }
-  
+  constructor() { this.reset(); }
   reset() {
-    // Появляемся в случайном месте экрана
-    this.x = Math.random() * width;
-    this.y = Math.random() * height;
-    
-    // Размер
+    this.x = Math.random() * width; this.y = Math.random() * height;
     this.size = Math.random() * 2.5 + 1; 
-    
-    // Хаотичное движение: скорость по X и Y может быть отрицательной и положительной
-    this.speedX = (Math.random() - 0.5) * 0.5; 
-    this.speedY = (Math.random() - 0.5) * 0.5; 
-    
-    // Прозрачность и скорость исчезновения
-    this.opacity = Math.random() * 0.6 + 0.4;
-    this.fadeSpeed = Math.random() * 0.005 + 0.002;
-    
-    // Добавляем фазу для плавного покачивания (чтобы летали как в воде)
-    this.angle = Math.random() * Math.PI * 2;
-    this.angleSpeed = Math.random() * 0.02 + 0.01;
+    this.speedX = (Math.random() - 0.5) * 0.5; this.speedY = (Math.random() - 0.5) * 0.5; 
+    this.opacity = Math.random() * 0.6 + 0.4; this.fadeSpeed = Math.random() * 0.005 + 0.002;
+    this.angle = Math.random() * Math.PI * 2; this.angleSpeed = Math.random() * 0.02 + 0.01;
   }
-  
   update() {
-    // Движение по X и Y с добавлением легкого синусоидального покачивания
     this.angle += this.angleSpeed;
-    this.x += this.speedX + Math.sin(this.angle) * 0.5;
-    this.y += this.speedY + Math.cos(this.angle) * 0.5;
-    
+    this.x += this.speedX + Math.sin(this.angle) * 0.5; this.y += this.speedY + Math.cos(this.angle) * 0.5;
     this.opacity -= this.fadeSpeed;
-    
-    // Если пылинка улетела за край или исчезла - перерождаем её в случайном месте
-    if (this.opacity <= 0 || this.x < -10 || this.x > width + 10 || this.y < -10 || this.y > height + 10) {
-      this.reset();
-    }
+    if (this.opacity <= 0 || this.x < -10 || this.x > width + 10 || this.y < -10 || this.y > height + 10) { this.reset(); }
   }
-  
   draw() {
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-    // Светло-золотистый / кремовый цвет, чтобы смотрелось как пыль в солнечном свете
-    ctx.fillStyle = `rgba(255, 250, 220, ${this.opacity})`; 
-    ctx.fill();
+    ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255, 250, 220, ${this.opacity})`; ctx.fill();
   }
 }
-
-// Создаем 120 пылинок
-for (let i = 0; i < 120; i++) {
-  particles.push(new DustParticle());
-}
-
+for (let i = 0; i < 120; i++) { particles.push(new DustParticle()); }
 function animateDust() {
   ctx.clearRect(0, 0, width, height);
-  particles.forEach(p => {
-    p.update();
-    p.draw();
-  });
+  particles.forEach(p => { p.update(); p.draw(); });
   requestAnimationFrame(animateDust);
 }
 animateDust();
-   // =========================================================
-// ЗАГРУЗКА АВАТАРКИ С УСТРОЙСТВА
-// =========================================================
-// --- КАСТОМНОЕ УПРАВЛЕНИЕ АВАТАРКОЙ (ПКМ / ЗАЖАТИЕ) ---
+
+// --- КАСТОМНОЕ УПРАВЛЕНИЕ АВАТАРКОЙ ---
 function setupAvatarInteractions() {
   const avatars = [document.getElementById('profileAvatar'), document.getElementById('userAvatar')];
   const fileInput = document.getElementById('avatarUploadInput');
@@ -1583,16 +1178,10 @@ function setupAvatarInteractions() {
   avatars.forEach(el => {
     if(!el) return;
     
-    el.addEventListener('contextmenu', (e) => {
-      e.preventDefault();
-      fileInput.click();
-    });
+    el.addEventListener('contextmenu', (e) => { e.preventDefault(); fileInput.click(); });
 
     el.addEventListener('touchstart', (e) => {
-      pressTimer = setTimeout(() => {
-        fileInput.click();
-        e.preventDefault();
-      }, 600); 
+      pressTimer = setTimeout(() => { fileInput.click(); e.preventDefault(); }, 600); 
     }, { passive: false });
 
     el.addEventListener('touchend', () => clearTimeout(pressTimer));
@@ -1605,7 +1194,6 @@ setupAvatarInteractions();
 document.getElementById('avatarUploadInput').addEventListener('change', async e => {
   const file = e.target.files[0];
   if (!file || !currentUser) return;
-
   if (file.size > 2 * 1024 * 1024) return showToast('⚠ Картинка больше 2 МБ');
 
   showToast('⏳ Загрузка...');
@@ -1613,11 +1201,9 @@ document.getElementById('avatarUploadInput').addEventListener('change', async e 
   const fileName = `${currentUserProfile.id}-${Date.now()}.${fileExt}`;
 
   const { data, error } = await sb.storage.from('avatars').upload(fileName, file, { cacheControl: '3600', upsert: false });
-
   if (error) return showToast('Ошибка: ' + error.message);
 
   const { data: urlData } = sb.storage.from('avatars').getPublicUrl(fileName);
-  
   if(!currentUserProfile.cosmetic) currentUserProfile.cosmetic = {};
   currentUserProfile.cosmetic.avatar_url = urlData.publicUrl;
 
@@ -1626,9 +1212,9 @@ document.getElementById('avatarUploadInput').addEventListener('change', async e 
   renderProfile();
   updateHeaderVisibility();
   showToast('📸 Аватарка обновлена!');
-  e.target.value = ''; // Очищаем инпут, чтобы можно было загрузить ту же картинку снова
+  e.target.value = ''; 
 });
-   
+
 loadCloudData();
 </script>
 </body>
