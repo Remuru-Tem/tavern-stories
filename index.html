@@ -1684,41 +1684,7 @@ function updateReaderButtons(){
   document.getElementById('btnResetPos').style.display = (p.pct > 0 || p.read) ? 'inline-flex' : 'none';
 }
 
-/* =========================================================
-   ДОБАВЛЕНИЕ ИСТОРИИ
-   ========================================================= */
-document.getElementById('f-text').addEventListener('input', (e) => {
-  document.getElementById('charCount').textContent = e.target.value.length;
-});
 
-document.getElementById('storyForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const title = document.getElementById('f-title').value.trim();
-  const text = document.getElementById('f-text').value.trim();
-  const author = document.getElementById('f-author').value.trim() || currentUser;
-  const genre = document.getElementById('f-genre').value;
-  const collection = document.getElementById('f-collection').value.trim();
-  const characters = document.getElementById('f-characters').value.trim();
-
-  if (!title || !text) return showToast('Заполните поля');
-
-  const newStory = {
-    id: 's-' + Date.now(), title, author, genre, text, collection, characters,
-    ts: Date.now(), date: formatDate(Date.now())
-  };
-  showToast('Отправка...');
-
-  const { error } = await sb.from('stories').insert([newStory]);
-  if (error) return showToast('Ошибка: ' + error.message);
-
-  stories.unshift(newStory);
-  document.getElementById('storyForm').reset();
-  document.getElementById('charCount').textContent = '0';
-  showToast('📜 История добавлена!');
-  populateGenreFilter();
-  populateCollectionsUI();
-  switchView('library');
-});
 
 /* =========================================================
    УДАЛЕНИЕ ИСТОРИИ
