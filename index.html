@@ -1068,6 +1068,7 @@ let currentUser = null;
 let currentStory = null;
 let currentUserProfile = null;
    let editingStoryId = null; // Переменная для редактирования
+   let editorReturnView = 'library'; // Запоминаем, откуда пришли (библиотека или сборник)
 let currentFilterGenre = 'all';
 let currentCollection = null;
 let readerReturnView = 'library';
@@ -1458,7 +1459,7 @@ function handleStoryCardClick(e, returnView){
   if (act === 'read') openReader(story, returnView);
   else if (act === 'copy') copyStory(story);
   else if (act === 'download') downloadDoc(story);
-     if(btn.dataset.act === 'edit') openEditor(story);
+if(btn.dataset.act === 'edit') openEditor(story, returnView);
   else if (act === 'delete') deleteStory(story);
 }
 
@@ -1481,20 +1482,24 @@ function openCollection(name){
 
 document.getElementById('collectionBack').addEventListener('click', () => switchView('library'));
 
-function openEditor(story) {
+function openEditor(story, returnView = 'library') {
   editingStoryId = story.id;
+  editorReturnView = returnView; // Запоминаем, где мы были
+  
   document.getElementById('f-title').value = story.title;
   document.getElementById('f-author').value = story.author;
   document.getElementById('f-genre').value = story.genre;
+  document.getElementById('f-collection').value = story.collection || '';
+  document.getElementById('f-characters').value = story.characters || '';
   document.getElementById('f-text').value = story.text;
   document.getElementById('charCount').textContent = story.text.length;
 
   document.getElementById('storyFormTitle').textContent = '✏️ Редактировать историю';
-  document.getElementById('btnSubmitStory').textContent = '💾 Сохранить';
+  document.getElementById('btnSubmitStory').textContent = '💾 Сохранить изменения';
   document.getElementById('btnCancelEdit').style.display = 'inline-flex';
+
   switchView('add');
 }
-
 document.getElementById('btnCancelEdit').addEventListener('click', () => {
   editingStoryId = null;
   document.getElementById('storyForm').reset();
@@ -1502,7 +1507,7 @@ document.getElementById('btnCancelEdit').addEventListener('click', () => {
   document.getElementById('storyFormTitle').textContent = '🖋 Оставить историю в таверне';
   document.getElementById('btnSubmitStory').textContent = '📜 Опубликовать';
   document.getElementById('btnCancelEdit').style.display = 'none';
-  switchView('library');
+  switchView(editorReturnView);
 });
 
 document.getElementById('storyForm').addEventListener('submit', async e => {
@@ -1559,7 +1564,7 @@ document.getElementById('storyForm').addEventListener('submit', async e => {
   
   populateGenreFilter();
   populateCollectionsUI();
-  switchView('library');
+  switchView(editorReturnView);
 });
 /* =========================================================
    ЧИТАЛКА
