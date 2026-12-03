@@ -820,8 +820,8 @@ select option{background:#fffdf6;color:var(--ink);}
   <!-- ============ ДОБАВИТЬ ============ -->
   <section id="view-add" class="view">
     <div class="panel" style="margin-top:34px;">
-      <h3>🖋 Оставить историю в таверне</h3>
-            <form id="storyForm">
+     <h3 id="storyFormTitle">🖋 Оставить историю в таверне</h3>
+      <form id="storyForm">
         <div class="field">
           <label for="f-title">Название истории *</label>
           <input id="f-title" type="text" maxlength="120" required
@@ -870,7 +870,11 @@ select option{background:#fffdf6;color:var(--ink);}
                     placeholder="Однажды, в таверне на краю мира..."></textarea>
           <div class="hint"><span id="charCount">0</span> символов</div>
         </div>
-        <button type="submit" class="btn btn-primary">📜 Опубликовать</button>
+      
+       <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+          <button type="submit" id="btnSubmitStory" class="btn btn-primary">📜 Опубликовать</button>
+          <button type="button" id="btnCancelEdit" class="btn" style="display:none; border-color:#a8402a; color:#a8402a;">Отмена</button>
+        </div>
       </form>
     </div>
   </section>
@@ -1063,6 +1067,7 @@ let stories = [];
 let currentUser = null;
 let currentStory = null;
 let currentUserProfile = null;
+   let editingStoryId = null; // Переменная для редактирования
 let currentFilterGenre = 'all';
 let currentCollection = null;
 let readerReturnView = 'library';
@@ -1403,7 +1408,10 @@ function renderStoryCard(s){
         <button class="icon-btn read" data-act="read">${readLabel}</button>
         <button class="icon-btn" data-act="copy">📋</button>
         <button class="icon-btn" data-act="download">💾</button>
-        ${currentUser === s.author ? `<button class="icon-btn del" data-act="delete">✕</button>` : ''}
+       ${currentUserProfile && currentUserProfile.id === s.user_id ? `
+  <button class="icon-btn" data-act="edit" title="Редактировать">✏️</button>
+  <button class="icon-btn del" data-act="delete" title="Удалить">✕</button>
+` : ''}
       </div>
     </article>`;
 }
@@ -1450,6 +1458,7 @@ function handleStoryCardClick(e, returnView){
   if (act === 'read') openReader(story, returnView);
   else if (act === 'copy') copyStory(story);
   else if (act === 'download') downloadDoc(story);
+     if(btn.dataset.act === 'edit') openEditor(story);
   else if (act === 'delete') deleteStory(story);
 }
 
@@ -1472,11 +1481,68 @@ function openCollection(name){
 
 document.getElementById('collectionBack').addEventListener('click', () => switchView('library'));
 
-document.addEventListener('click', e => {
-  const link = e.target.closest('[data-collection]');
-  if (link) { e.preventDefault(); openCollection(link.dataset.collection); }
+function openEditor(story) {
+  editingStoryId = story.id;
+  document.getElementById('f-title').value = story.title;
+  document.getElementById('f-author').value = story.author;
+  document.getElementById('f-genre').value = story.genre;
+  document.getElementById('f-text').value = story.text;
+  document.getElementById('charCount').textContent = story.text.length;
+
+  document.getElementById('storyFormTitle').textContent = '✏️ Редактировать историю';
+  document.getElementById('btnSubmitStory').textContent = '💾 Сохранить';
+  document.getElementById('btnCancelEdit').style.display = 'inline-flex';
+  switchView('add');
+}
+
+document.getElementById('btnCancelEdit').addEventListener('click', () => {
+  editingStoryId = null;
+  document.getElementById('storyForm').reset();
+  document.getElementById('charCount').textContent = '0';
+  document.getElementById('storyFormTitle').textContent = '🖋 Оставить историю в таверне';
+  document.getElementById('btnSubmitStory').textContent = '📜 Опубликовать';
+  document.getElementById('btnCancelEdit').style.display = 'none';
+  switchView('library');
 });
 
+document.getElementById('storyForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const title = document.getElementById('f-title').value.trim();
+  const text = document.getElementById('f-text').value.trim();
+  const author = document.getElementById('f-author').value.trim() || currentUser;
+  const genre = document.getElementById('f-genre').value;
+
+  if(!title || !text) return showToast('Заполните поля');
+
+  if (editingStoryId) {
+    showToast('Сохранение...');
+    const { error } = await sb.from('stories').update({ title, text, author, genre }).eq('id', editingStoryId);
+    if(error) return showToast('Ошибка: ' + error.message);
+
+    const idx = stories.findIndex(s => s.id === editingStoryId);
+    if (idx !== -1) {
+      stories[idx].title = title; stories[idx].text = text; stories[idx].genre = genre; stories[idx].author = author;
+    }
+    editingStoryId = null; 
+    showToast('💾 Изменения сохранены!');
+  } else {
+    const newStory = { 
+      id: 's-' + Date.now(), title, author, genre, text, ts: Date.now(), date: formatDate(Date.now()), user_id: currentUserProfile.id
+    };
+    showToast('Отправка...');
+    const { error } = await sb.from('stories').insert([newStory]);
+    if(error) return showToast('Ошибка: ' + error.message);
+    stories.unshift(newStory);
+    showToast('📜 История добавлена!');
+  }
+
+  document.getElementById('storyForm').reset();
+  document.getElementById('charCount').textContent = '0';
+  document.getElementById('storyFormTitle').textContent = '🖋 Оставить историю в таверне';
+  document.getElementById('btnSubmitStory').textContent = '📜 Опубликовать';
+  document.getElementById('btnCancelEdit').style.display = 'none';
+  switchView('library');
+});
 /* =========================================================
    ЧИТАЛКА
    ========================================================= */
