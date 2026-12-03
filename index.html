@@ -1511,27 +1511,42 @@ document.getElementById('storyForm').addEventListener('submit', async e => {
   const text = document.getElementById('f-text').value.trim();
   const author = document.getElementById('f-author').value.trim() || currentUser;
   const genre = document.getElementById('f-genre').value;
+  const collection = document.getElementById('f-collection').value.trim();
+  const characters = document.getElementById('f-characters').value.trim();
 
   if(!title || !text) return showToast('Заполните поля');
 
   if (editingStoryId) {
     showToast('Сохранение...');
-    const { error } = await sb.from('stories').update({ title, text, author, genre }).eq('id', editingStoryId);
+    const { error } = await sb.from('stories').update({ 
+      title, text, author, genre, collection, characters 
+    }).eq('id', editingStoryId);
+    
     if(error) return showToast('Ошибка: ' + error.message);
 
     const idx = stories.findIndex(s => s.id === editingStoryId);
     if (idx !== -1) {
-      stories[idx].title = title; stories[idx].text = text; stories[idx].genre = genre; stories[idx].author = author;
+      stories[idx].title = title; 
+      stories[idx].text = text; 
+      stories[idx].genre = genre; 
+      stories[idx].author = author;
+      stories[idx].collection = collection;
+      stories[idx].characters = characters;
     }
     editingStoryId = null; 
     showToast('💾 Изменения сохранены!');
   } else {
     const newStory = { 
-      id: 's-' + Date.now(), title, author, genre, text, ts: Date.now(), date: formatDate(Date.now()), user_id: currentUserProfile.id
+      id: 's-' + Date.now(), 
+      title, author, genre, text, collection, characters,
+      ts: Date.now(), date: formatDate(Date.now()), 
+      user_id: currentUserProfile.id // <--- ВОТ ОНА, ПРИВЯЗКА К АВТОРУ
     };
+    
     showToast('Отправка...');
     const { error } = await sb.from('stories').insert([newStory]);
     if(error) return showToast('Ошибка: ' + error.message);
+    
     stories.unshift(newStory);
     showToast('📜 История добавлена!');
   }
@@ -1541,6 +1556,9 @@ document.getElementById('storyForm').addEventListener('submit', async e => {
   document.getElementById('storyFormTitle').textContent = '🖋 Оставить историю в таверне';
   document.getElementById('btnSubmitStory').textContent = '📜 Опубликовать';
   document.getElementById('btnCancelEdit').style.display = 'none';
+  
+  populateGenreFilter();
+  populateCollectionsUI();
   switchView('library');
 });
 /* =========================================================
