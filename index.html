@@ -1150,29 +1150,6 @@ async function loadCloudData() {
   switchView(currentUser ? 'home' : 'auth');
 }
 
-    const { data: { session } } = await sb.auth.getSession();
-    if (session) {
-      const profile = profilesData?.find(p => p.id === session.user.id);
-      if (profile) {
-        currentUser = profile.username;
-        currentUserProfile = profile;
-        if (!currentUserProfile.progress) currentUserProfile.progress = {};
-      }
-    } else {
-      currentUser = null;
-      currentUserProfile = null;
-    }
-
-    populateGenreFilter();
-    populateCollectionsUI();
-  } catch (err) {
-    console.error('loadCloudData:', err);
-  }
-
-  updateHeaderVisibility();
-  switchView(currentUser ? 'home' : 'auth');
-}
-
 /* =========================================================
    АВТОРИЗАЦИЯ
    ========================================================= */
