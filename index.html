@@ -934,25 +934,25 @@ select option{background:#fffdf6;color:var(--ink);}
 }
 
 /* Сидит: пушистый хвост обёрнут вокруг лап, слегка подрагивает кончик */
-.pose-sit .tail-root { animation: tsRoot 4.2s ease-in-out infinite; }
-.pose-sit .tail-mid  { animation: tsMid  4.2s ease-in-out -0.7s infinite; }
-.pose-sit .tail-tip  { animation: tsTip  3.2s ease-in-out infinite; }
+.pose-sit .tail-root { animation: tsRoot 3s ease-in-out infinite; }
+.pose-sit .tail-mid  { animation: tsMid  3s ease-in-out -0.5s infinite; }
+.pose-sit .tail-tip  { animation: tsTip  2.3s ease-in-out infinite; }
 @keyframes tsRoot { 0%,100% { transform: rotate(-1deg); } 50% { transform: rotate(1.4deg); } }
 @keyframes tsMid  { 0%,100% { transform: rotate(-1.5deg); } 50% { transform: rotate(2.2deg); } }
 @keyframes tsTip  { 0%,75%,100% { transform: rotate(0deg); } 82% { transform: rotate(-8deg); } 90% { transform: rotate(5deg); } }
 
 /* Ходьба: хвост трубой мягко колышется, без дёрганья */
-.pose-walk .tail-root { animation: twRoot 3.4s ease-in-out infinite; }
-.pose-walk .tail-mid  { animation: twMid  3.4s ease-in-out -0.9s infinite; }
-.pose-walk .tail-tip  { animation: twTip  3.4s ease-in-out -1.8s infinite; }
+.pose-walk .tail-root { animation: twRoot 2.4s ease-in-out infinite; }
+.pose-walk .tail-mid  { animation: twMid  2.4s ease-in-out -0.6s infinite; }
+.pose-walk .tail-tip  { animation: twTip  2.4s ease-in-out -1.2s infinite; }
 @keyframes twRoot { 0%,100% { transform: rotate(-2.5deg); } 50% { transform: rotate(3deg); } }
 @keyframes twMid  { 0%,100% { transform: rotate(-3.5deg); } 50% { transform: rotate(4.5deg); } }
 @keyframes twTip  { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(6.5deg); } }
 
 /* Клубочек: медленное сонное дыхание хвоста */
-.pose-curl .tail-root { animation: tcRoot 4.4s ease-in-out infinite; }
-.pose-curl .tail-mid  { animation: tcMid  4.4s ease-in-out -0.6s infinite; }
-.pose-curl .tail-tip  { animation: tcTip  4.4s ease-in-out -1.2s infinite; }
+.pose-curl .tail-root { animation: tcRoot 3.2s ease-in-out infinite; }
+.pose-curl .tail-mid  { animation: tcMid  3.2s ease-in-out -0.45s infinite; }
+.pose-curl .tail-tip  { animation: tcTip  3.2s ease-in-out -0.9s infinite; }
 @keyframes tcRoot { 0%,100% { transform: rotate(-1deg); } 50% { transform: rotate(1.4deg); } }
 @keyframes tcMid  { 0%,100% { transform: rotate(-1.4deg); } 50% { transform: rotate(2deg); } }
 @keyframes tcTip  { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2.5deg); } }
@@ -990,7 +990,7 @@ select option{background:#fffdf6;color:var(--ink);}
 /* Фазы охоты и прыжка */
 .tavern-cat.is-crouching .cat-jumper {
   transform: translateY(7%) scale(1.05, 0.88);
-  transition: transform .34s cubic-bezier(.3,.9,.4,1);
+  transition: transform .18s cubic-bezier(.3,.9,.4,1);
 }
 .tavern-cat.is-windup .cat-jumper {
   animation: catWindupWiggle .15s ease-in-out infinite alternate;
@@ -1001,7 +1001,7 @@ select option{background:#fffdf6;color:var(--ink);}
   100% { transform: translate(1.5%, 8%) scale(1.07, 0.84) rotate(1.2deg); }
 }
 .tavern-cat.is-pouncing .cat-jumper {
-  animation: catPounceArc .54s cubic-bezier(.22,.85,.32,1) forwards;
+  animation: catPounceArc .36s cubic-bezier(.22,.85,.32,1) forwards;
 }
 @keyframes catPounceArc {
   0% { transform: translateY(7%) scale(1.06, 0.85) rotate(-2deg); }
@@ -1010,7 +1010,7 @@ select option{background:#fffdf6;color:var(--ink);}
   100% { transform: translateY(0) scale(1.04, 0.94) rotate(0deg); }
 }
 .tavern-cat.is-landing .cat-jumper {
-  animation: catLandSquash .24s ease-out forwards;
+  animation: catLandSquash .15s ease-out forwards;
 }
 @keyframes catLandSquash {
   0% { transform: translateY(2%) scale(1.08, 0.86); }
@@ -1018,7 +1018,7 @@ select option{background:#fffdf6;color:var(--ink);}
   100% { transform: translateY(0) scale(1, 1); }
 }
 .tavern-cat.is-recovering .cat-jumper {
-  animation: catRecoverBounce .42s ease-in-out forwards;
+  animation: catRecoverBounce .24s ease-in-out forwards;
 }
 @keyframes catRecoverBounce {
   0% { transform: scale(0.97, 1.03); }
@@ -1042,6 +1042,32 @@ select option{background:#fffdf6;color:var(--ink);}
   0% { opacity: 0; transform: translate(0,0) scale(.8); }
   30% { opacity: .9; }
   100% { opacity: 0; transform: translate(12px,-22px) scale(1.1); }
+}
+
+/* Умывание: кот поднимает лапу к мордочке и вылизывает её */
+.cat-tongue { display: none; }
+.tavern-cat.is-grooming .cat-tongue {
+  display: block;
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: tongueFlick .46s ease-in-out infinite;
+}
+@keyframes tongueFlick {
+  0%, 100% { transform: scaleY(.28) translateY(-.5px); }
+  45%      { transform: scaleY(1.08); }
+  72%      { transform: scaleY(.45); }
+}
+.cat-paw-groom { transform-box: fill-box; transform-origin: 50% 0%; will-change: transform; }
+.tavern-cat.is-grooming .cat-paw-groom { animation: groomPaw 1.6s ease-in-out infinite; }
+@keyframes groomPaw {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  35%, 74% { transform: translateY(-55px) rotate(-9deg); }
+}
+.cat-head { transform-box: fill-box; transform-origin: 50% 96%; will-change: transform; }
+.tavern-cat.is-grooming .cat-head { animation: groomHead 1.6s ease-in-out infinite; }
+@keyframes groomHead {
+  0%, 100% { transform: translate(0,0) rotate(0deg); }
+  35%, 74% { transform: translate(-2.5px,6px) rotate(-8deg); }
 }
 
 /* Курсор-трава тимофеевка */
@@ -3149,11 +3175,14 @@ function buildCatSvgMarkup() {
 
       <!-- ПЕРЕДНИЕ ЛАПЫ (тонкие, с белыми носочками) -->
       <g>
-        <path d="M104 166 C101 178 102 190 107 196 C112 199 120 199 122 195 C118 188 117 176 119 166 Z" fill="url(#furGrad)"/>
+        <g class="cat-paw-groom">
+          <path d="M104 166 C101 178 102 190 107 196 C112 199 120 199 122 195 C118 188 117 176 119 166 Z" fill="url(#furGrad)"/>
+          <ellipse cx="113" cy="196" rx="11.5" ry="6.5" fill="url(#maneGrad)"/>
+          <path d="M109 199 L109 202 M117 199 L117 202" stroke="rgba(55,30,12,.4)" stroke-width="1.1" stroke-linecap="round"/>
+        </g>
         <path d="M156 166 C159 178 158 190 153 196 C148 199 140 199 138 195 C142 188 143 176 141 166 Z" fill="url(#furGrad)"/>
-        <ellipse cx="113" cy="196" rx="11.5" ry="6.5" fill="url(#maneGrad)"/>
         <ellipse cx="147" cy="196" rx="11.5" ry="6.5" fill="url(#maneGrad)"/>
-        <path d="M109 199 L109 202 M117 199 L117 202 M143 199 L143 202 M151 199 L151 202" stroke="rgba(55,30,12,.4)" stroke-width="1.1" stroke-linecap="round"/>
+        <path d="M143 199 L143 202 M151 199 L151 202" stroke="rgba(55,30,12,.4)" stroke-width="1.1" stroke-linecap="round"/>
       </g>
 
       <!-- ОШЕЙНИК -->
@@ -3161,6 +3190,7 @@ function buildCatSvgMarkup() {
 
       <!-- ГОЛОВА -->
       <g transform="translate(130 76)">
+        <g class="cat-head">
         ${ears}
         ${cheeks}
         <ellipse cx="0" cy="0" rx="26" ry="23" fill="url(#furGrad)"/>
@@ -3187,9 +3217,14 @@ function buildCatSvgMarkup() {
         </g>
         ${eyeOpen}
         ${muzzle}
+        <g class="cat-tongue">
+          <path d="M-3 11.5 Q0 12.6 3 11.5 L2.6 16.5 Q0 19.5 -2.6 16.5 Z" fill="#e57f88"/>
+          <path d="M0 13 L0 17.2" stroke="#d3677194" stroke-width="0.7" stroke-linecap="round"/>
+        </g>
         ${whiskers}
         ${faceGroup}
         ${hatsAt(0, 0)}
+        </g>
       </g>
     </g>
 
@@ -3496,7 +3531,7 @@ function setCatPose(poseClass) {
 }
 function clearCatActionClasses() {
   const { cat } = getCatEls(); if (!cat) return;
-  cat.classList.remove('is-crouching', 'is-windup', 'is-pouncing', 'is-landing', 'is-recovering', 'is-hunting');
+  cat.classList.remove('is-crouching', 'is-windup', 'is-pouncing', 'is-landing', 'is-recovering', 'is-hunting', 'is-grooming');
 }
 function showCatGrass(show) {
   const { grass } = getCatEls(); if (!grass || catGrassVisible === show) return;
@@ -3537,7 +3572,7 @@ function startCatHunt(targetX) {
   const { cat } = getCatEls(); if (!cat) return;
   const { w } = getCatSize();
   clearCatActionClasses();
-  catState = 'crouch'; catPhaseTimer = 0.42; catTargetMouseX = targetX;
+  catState = 'crouch'; catPhaseTimer = 0.18; catTargetMouseX = targetX;
   cat.classList.add('is-crouching');
   setCatPose('pose-walk');
   setCatDirection(targetX >= catX + w / 2 ? 1 : -1);
@@ -3588,7 +3623,7 @@ function catTick(now) {
     requestAnimationFrame(catTick); return;
   }
 
-  if (nearMouse && catCooldown <= 0 && (catState === 'walk' || catState === 'idle' || catState === 'read')) {
+  if (nearMouse && catCooldown <= 0 && (catState === 'walk' || catState === 'idle' || catState === 'read' || catState === 'groom')) {
     showCatGrass(true); startCatHunt(catMouseX);
   } else if (!nearMouse && (catState === 'crouch' || catState === 'windup') && distToMouse > cancelRadius) {
     cancelCatHunt();
@@ -3598,7 +3633,7 @@ function catTick(now) {
     showCatGrass(true); setCatDirection(catMouseX >= catCenterX ? 1 : -1);
     catPhaseTimer -= dt;
     if (catPhaseTimer <= 0) {
-      catState = 'windup'; catPhaseTimer = 0.36;
+      catState = 'windup'; catPhaseTimer = 0.15;
       cat.classList.remove('is-crouching'); cat.classList.add('is-windup');
     }
   } else if (catState === 'windup') {
@@ -3612,11 +3647,11 @@ function catTick(now) {
       setCatDirection(catPounceToX >= catPounceFromX ? 1 : -1);
     }
   } else if (catState === 'pounce') {
-    catPounceProgress += dt / 0.5;
+    catPounceProgress += dt / 0.34;
     if (catPounceProgress >= 1) {
       catX = catPounceToX;
       cat.classList.remove('is-pouncing'); cat.classList.add('is-landing');
-      catState = 'land'; catPhaseTimer = 0.24; setCatPose('pose-sit');
+      catState = 'land'; catPhaseTimer = 0.14; setCatPose('pose-sit');
     } else {
       const t = catPounceProgress, eased = t * t * (3 - 2 * t);
       catX = catPounceFromX + (catPounceToX - catPounceFromX) * eased;
@@ -3625,12 +3660,12 @@ function catTick(now) {
     catPhaseTimer -= dt;
     if (catPhaseTimer <= 0) {
       cat.classList.remove('is-landing'); cat.classList.add('is-recovering');
-      catState = 'recover'; catPhaseTimer = 0.42; showCatGrass(false);
+      catState = 'recover'; catPhaseTimer = 0.22; showCatGrass(false);
     }
   } else if (catState === 'recover') {
     catPhaseTimer -= dt;
     if (catPhaseTimer <= 0) {
-      cat.classList.remove('is-recovering'); catCooldown = 1.7;
+      cat.classList.remove('is-recovering'); catCooldown = 0.8;
       if (catLastView === 'reader') { catState = 'read'; setCatPose('pose-curl'); }
       else { catState = 'idle'; catStateTimer = 2.2; setCatPose('pose-sit'); }
     }
@@ -3650,11 +3685,24 @@ function catTick(now) {
       if (Math.random() < 0.55) { catState = 'idle'; catStateTimer = 2.5 + Math.random() * 3.5; setCatPose('pose-sit'); }
       else catStateTimer = 4 + Math.random() * 5;
     }
+  } else if (catState === 'groom') {
+    catStateTimer -= dt;
+    if (catStateTimer <= 0) {
+      cat.classList.remove('is-grooming');
+      catState = 'walk'; catStateTimer = 3 + Math.random() * 4; setCatPose('pose-walk');
+    }
   } else if (catState === 'idle') {
     catStateTimer -= dt;
     if (catStateTimer <= 0) {
-      if (Math.random() < 0.4) setCatDirection(catDir * -1);
-      catState = 'walk'; catStateTimer = 4 + Math.random() * 5; setCatPose('pose-walk');
+      const roll = Math.random();
+      if (roll < 0.3) {
+        cat.classList.add('is-grooming');
+        catState = 'groom'; catStateTimer = 3 + Math.random() * 2.5;
+        setCatPose('pose-sit');
+      } else {
+        if (roll > 0.78) setCatDirection(catDir * -1);
+        catState = 'walk'; catStateTimer = 4 + Math.random() * 5; setCatPose('pose-walk');
+      }
     }
   }
 
