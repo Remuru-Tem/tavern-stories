@@ -529,6 +529,7 @@ select option{background:#fffdf6;color:var(--ink);}
   display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.85rem;
   flex:0 0 auto;
 }
+  .mini-avatar img { width:100%; height:100%; object-fit:cover; border-radius:50%; }
 .friend-name{font-family:'Cinzel',serif;font-size:.92rem;color:var(--ink);}
 .friend-sub{font-size:.78rem;color:var(--ink-soft);font-style:italic;}
 
@@ -1065,6 +1066,9 @@ const sb = supabase.createClient(
 
 let users = {};
 let stories = [];
+let friendships = [];
+let profilesById = {};
+let friendsTab = 'all';
 let currentUser = null;
 let currentStory = null;
 let currentUserProfile = null;
@@ -1110,13 +1114,41 @@ async function loadCloudData() {
 
     const { data: profilesData } = await sb.from('profiles').select('*');
     users = {};
+    profilesById = {};
     if (profilesData) {
       profilesData.forEach(p => {
         users[p.username] = {
-          id: p.id, hash: 'cloud', createdAt: Date.now(), privacy: p.privacy, cosmetic: p.cosmetic
+          id: p.id, hash: 'cloud', createdAt: Date.now(),
+          privacy: p.privacy, cosmetic: p.cosmetic
         };
+        profilesById[p.id] = p;
       });
     }
+
+    const { data: { session } } = await sb.auth.getSession();
+    if (session) {
+      const profile = profilesData?.find(p => p.id === session.user.id);
+      if (profile) {
+        currentUser = profile.username;
+        currentUserProfile = profile;
+        if (!currentUserProfile.progress) currentUserProfile.progress = {};
+      }
+      await loadFriendships();
+    } else {
+      currentUser = null;
+      currentUserProfile = null;
+      friendships = [];
+    }
+
+    populateGenreFilter();
+    populateCollectionsUI();
+  } catch (err) {
+    console.error('loadCloudData:', err);
+  }
+
+  updateHeaderVisibility();
+  switchView(currentUser ? 'home' : 'auth');
+}
 
     const { data: { session } } = await sb.auth.getSession();
     if (session) {
@@ -1716,6 +1748,7 @@ async function deleteStory(story){
    ========================================================= */
 function renderProfile(){
   if (!currentUser || !currentUserProfile) return;
+    document.getElementById('privacyToggle').checked = !!currentUserProfile.privacy;
   const st = getStats();
   const cos = currentUserProfile.cosmetic || { frame: 'default', avatar_url: '', theme: 'moss' };
 
@@ -1757,25 +1790,176 @@ document.getElementById('framePicker').addEventListener('click', async e => {
   await sb.from('profiles').update({ cosmetic: currentUserProfile.cosmetic }).eq('id', currentUserProfile.id);
   showToast('Рамка обновлена');
 });
+  document.getElementById('privacyToggle').addEventListener('change', async e => {
+  if (!currentUserProfile) return;
+  const val = e.target.checked;
+  const { error } = await sb.from('profiles').update({ privacy: val }).eq('id', currentUserProfile.id);
+  if (error) return showToast('Ошибка: ' + error.message);
+  currentUserProfile.privacy = val;
+  if (users[currentUser]) users[currentUser].privacy = val;
+  if (profilesById[currentUserProfile.id]) profilesById[currentUserProfile.id].privacy = val;
+  showToast(val ? '🔒 Прогресс скрыт от друзей' : '👁 Прогресс виден друзьям');
+});
 
 /* =========================================================
    ДРУЗЬЯ
    ========================================================= */
-function renderFriends(){
-  if (!currentUser) return;
-  const listEl = document.getElementById('friendsList');
-  const allNames = Object.keys(users).filter(n => n !== currentUser);
-  if (!allNames.length) { listEl.innerHTML = '<p class="empty-small">Пока нет других пользователей.</p>'; return; }
-  listEl.innerHTML = allNames.map(n => `
+async function loadFriendships() {
+  const { data, error } = await sb.from('friendships').select('*');
+  if (error) { console.warn('loadFriendships:', error); return; }
+  friendships = data || [];
+}
+
+function friendshipWith(targetId) {
+  if (!currentUserProfile) return null;
+  const me = currentUserProfile.id;
+  return friendships.find(f =>
+    (f.requester_id === me && f.addressee_id === targetId) ||
+    (f.requester_id === targetId && f.addressee_id === me)
+  ) || null;
+}
+
+function otherProfile(f) {
+  const me = currentUserProfile.id;
+  const otherId = f.requester_id === me ? f.addressee_id : f.requester_id;
+  return profilesById[otherId] || null;
+}
+
+async function sendFriendRequest(targetId) {
+  const me = currentUserProfile.id;
+  if (me === targetId) return;
+  const existing = friendshipWith(targetId);
+  if (existing) {
+    if (existing.status === 'accepted') return showToast('Уже в друзьях');
+    if (existing.requester_id === targetId) return acceptFriendRequest(existing.id);
+    return showToast('Заявка уже отправлена');
+  }
+  const { error } = await sb.from('friendships').insert({
+    requester_id: me, addressee_id: targetId, status: 'pending'
+  });
+  if (error) throw error;
+  showToast('Заявка отправлена');
+}
+
+async function acceptFriendRequest(id) {
+  const { error } = await sb.from('friendships')
+    .update({ status: 'accepted', responded_at: new Date().toISOString() })
+    .eq('id', id);
+  if (error) throw error;
+  showToast('✓ Теперь вы друзья');
+}
+
+async function deleteFriendship(id) {
+  const { error } = await sb.from('friendships').delete().eq('id', id);
+  if (error) throw error;
+}
+
+function renderFriendRow({ profile, friendship }) {
+  const me = currentUserProfile.id;
+  const cos = profile.cosmetic || {};
+  const avatar = cos.avatar_url
+    ? `<img src="${escapeHtml(cos.avatar_url)}" alt="">`
+    : escapeHtml((profile.username || '?')[0].toUpperCase());
+
+  let actions = '';
+  if (!friendship) {
+    actions = `<button class="icon-btn read" data-fact="add" data-id="${profile.id}">➕ Добавить</button>`;
+  } else if (friendship.status === 'pending') {
+    if (friendship.requester_id === me) {
+      actions = `<span class="friend-sub">Заявка отправлена</span>
+                 <button class="icon-btn" data-fact="cancel" data-id="${friendship.id}">✕ Отменить</button>`;
+    } else {
+      actions = `<button class="icon-btn read" data-fact="accept" data-id="${friendship.id}">✓ Принять</button>
+                 <button class="icon-btn del" data-fact="decline" data-id="${friendship.id}">✕ Отклонить</button>`;
+    }
+  } else if (friendship.status === 'accepted') {
+    let info = '';
+    if (profile.privacy) {
+      info = `<div class="friend-sub">🔒 Скрыл прогресс</div>`;
+    } else if (profile.progress) {
+      const rc = Object.values(profile.progress).filter(p => p && p.read).length;
+      info = `<div class="friend-sub">📖 ${rc} ${plural(rc, ['история','истории','историй'])}</div>`;
+    }
+    actions = `${info}
+               <button class="icon-btn del" data-fact="remove" data-id="${friendship.id}">🗑 Удалить</button>`;
+  }
+
+  return `
     <div class="friend-row">
       <div class="who">
-        <div class="mini-avatar">${n[0].toUpperCase()}</div>
-        <div><span class="friend-name">${escapeHtml(n)}</span></div>
+        <div class="mini-avatar">${avatar}</div>
+        <div><span class="friend-name">${escapeHtml(profile.username || '—')}</span></div>
       </div>
-      <div class="card-actions"><button class="icon-btn" disabled>В разработке</button></div>
-    </div>
-  `).join('');
+      <div class="card-actions">${actions}</div>
+    </div>`;
 }
+
+function renderFriends() {
+  if (!currentUser || !currentUserProfile) return;
+  const listEl = document.getElementById('friendsList');
+  if (!listEl) return;
+
+  const me = currentUserProfile.id;
+  const q = (document.getElementById('friendSearch')?.value || '').trim().toLowerCase();
+
+  document.querySelectorAll('.friend-tab').forEach(t =>
+    t.classList.toggle('active', t.dataset.ftab === friendsTab));
+
+  let rows = [];
+  if (friendsTab === 'all') {
+    rows = Object.values(profilesById)
+      .filter(p => p.id !== me)
+      .map(p => ({ profile: p, friendship: friendshipWith(p.id) }));
+  } else if (friendsTab === 'requests') {
+    rows = friendships
+      .filter(f => f.addressee_id === me && f.status === 'pending')
+      .map(f => ({ profile: profilesById[f.requester_id], friendship: f }))
+      .filter(r => r.profile);
+  } else {
+    rows = friendships
+      .filter(f => f.status === 'accepted' && (f.requester_id === me || f.addressee_id === me))
+      .map(f => ({ profile: otherProfile(f), friendship: f }))
+      .filter(r => r.profile);
+  }
+
+  if (q) rows = rows.filter(r => (r.profile.username || '').toLowerCase().includes(q));
+  rows.sort((a, b) => (a.profile.username || '').localeCompare(b.profile.username || '', 'ru'));
+
+  if (!rows.length) {
+    const msg = {
+      all: 'Пока нет других пользователей.',
+      requests: 'Нет входящих заявок.',
+      friends: 'Пока нет друзей.'
+    }[friendsTab];
+    listEl.innerHTML = `<p class="empty-small">${msg}</p>`;
+    return;
+  }
+  listEl.innerHTML = rows.map(renderFriendRow).join('');
+}
+
+document.querySelectorAll('.friend-tab').forEach(t => {
+  t.addEventListener('click', () => { friendsTab = t.dataset.ftab; renderFriends(); });
+});
+
+document.getElementById('friendSearch')?.addEventListener('input', renderFriends);
+
+document.getElementById('friendsList').addEventListener('click', async e => {
+  const btn = e.target.closest('[data-fact]');
+  if (!btn) return;
+  const { fact, id } = btn.dataset;
+  btn.disabled = true;
+  try {
+    if (fact === 'add')         await sendFriendRequest(id);
+    else if (fact === 'accept') await acceptFriendRequest(id);
+    else if (fact === 'decline') await deleteFriendship(id);
+    else if (fact === 'cancel')  await deleteFriendship(id);
+    else if (fact === 'remove')  await deleteFriendship(id);
+  } catch (err) {
+    showToast('Ошибка: ' + err.message);
+  }
+  await loadFriendships();
+  renderFriends();
+});
 
 /* =========================================================
    СЧЁТЧИК НА ГЛАВНОЙ
