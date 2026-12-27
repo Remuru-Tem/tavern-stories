@@ -830,6 +830,8 @@ select option{background:#fffdf6;color:var(--ink);}
   --cat-spot-dark: #2e1709;
   --cat-belly: #fff6e6;
   --collar-color: #9e2a22;
+  --cat-eye-1: #7ed9a0; --cat-eye-2: #3f9e68; --cat-eye-3: #1d4d33;
+  --cat-eye-1r: #7ed9a0; --cat-eye-2r: #3f9e68; --cat-eye-3r: #1d4d33;
 }
 .tavern-cat .cat-flip {
   position: absolute;
@@ -1050,25 +1052,58 @@ select option{background:#fffdf6;color:var(--ink);}
   display: block;
   transform-box: fill-box;
   transform-origin: center top;
-  animation: tongueFlick .46s ease-in-out infinite;
+  animation: tongueFlick 1.9s ease-in-out infinite;
 }
 @keyframes tongueFlick {
-  0%, 100% { transform: scaleY(.28) translateY(-.5px); }
-  45%      { transform: scaleY(1.08); }
-  72%      { transform: scaleY(.45); }
+  0%, 17%  { transform: scaleY(.2) translateY(-.5px); }
+  20%, 22% { transform: scaleY(1.12); }
+  25%      { transform: scaleY(.35); }
+  34%, 36% { transform: scaleY(1.12); }
+  39%      { transform: scaleY(.35); }
+  48%, 50% { transform: scaleY(1.12); }
+  53%      { transform: scaleY(.35); }
+  58%, 100% { transform: scaleY(.2) translateY(-.5px); }
 }
 .cat-paw-groom { transform-box: fill-box; transform-origin: 50% 0%; will-change: transform; }
-.tavern-cat.is-grooming .cat-paw-groom { animation: groomPaw 1.6s ease-in-out infinite; }
+.tavern-cat.is-grooming .cat-paw-groom { animation: groomPaw 1.9s ease-in-out infinite; }
 @keyframes groomPaw {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  35%, 74% { transform: translateY(-55px) rotate(-9deg); }
+  0%   { transform: translateY(0) rotate(0deg); }
+  12%  { transform: translateY(-58px) rotate(-9deg); }
+  16%  { transform: translateY(-55px) rotate(-8deg); }
+  22%  { transform: translateY(-47px) rotate(-6.5deg); }
+  28%  { transform: translateY(-55px) rotate(-8.5deg); }
+  36%  { transform: translateY(-47px) rotate(-6.5deg); }
+  42%  { transform: translateY(-55px) rotate(-8.5deg); }
+  50%  { transform: translateY(-47px) rotate(-6deg); }
+  56%  { transform: translateY(-54px) rotate(-8deg); }
+  72%  { transform: translateY(-56px) rotate(-8.5deg); }
+  88%  { transform: translateY(-6px) rotate(-1deg); }
+  100% { transform: translateY(0) rotate(0deg); }
 }
 .cat-head { transform-box: fill-box; transform-origin: 50% 96%; will-change: transform; }
-.tavern-cat.is-grooming .cat-head { animation: groomHead 1.6s ease-in-out infinite; }
+.tavern-cat.is-grooming .cat-head { animation: groomHead 1.9s ease-in-out infinite; }
 @keyframes groomHead {
-  0%, 100% { transform: translate(0,0) rotate(0deg); }
-  35%, 74% { transform: translate(-2.5px,6px) rotate(-8deg); }
+  0%   { transform: translate(0,0) rotate(0deg); }
+  12%  { transform: translate(-2px,5.5px) rotate(-7deg); }
+  22%  { transform: translate(-2.5px,7px) rotate(-9.5deg); }
+  28%  { transform: translate(-2px,5.5px) rotate(-7deg); }
+  36%  { transform: translate(-2.5px,7px) rotate(-9.5deg); }
+  42%  { transform: translate(-2px,5.5px) rotate(-7deg); }
+  50%  { transform: translate(-2.5px,7px) rotate(-9.5deg); }
+  56%  { transform: translate(-2px,5.5px) rotate(-7deg); }
+  72%  { transform: translate(-2.2px,6px) rotate(-8deg); }
+  92%  { transform: translate(0,0) rotate(-.5deg); }
+  100% { transform: translate(0,0) rotate(0deg); }
 }
+
+/* Формы зрачков: вертикальный / круглый / ночной */
+.cat-pupil-round, .cat-pupil-night { display: none; }
+.tavern-cat[data-pupil="round"] .cat-pupil-slit,
+.tavern-cat[data-pupil="night"] .cat-pupil-slit { display: none; }
+.tavern-cat[data-pupil="round"] .cat-pupil-round { display: block; }
+.tavern-cat[data-pupil="night"] .cat-pupil-night { display: block; }
+.cat-eyes { transition: opacity .4s ease; }
+.tavern-cat.is-grooming .cat-eyes { opacity: .32; }
 
 /* Курсор-трава тимофеевка */
 .cat-grass-cursor {
@@ -1416,6 +1451,11 @@ body.cat-grass-active, body.cat-grass-active * { cursor: none !important; }
    <div class="cat-option-line">
     <span class="cat-option-label">Шляпка / аксессуар</span>
     <div id="catHatChips" class="cosmetic-grid"></div>
+  </div>
+
+  <div class="cat-option-line">
+    <span class="cat-option-label">Глаза</span>
+    <div id="catEyeChips" class="cosmetic-grid"></div>
   </div>
 
   <div class="cat-option-line" style="margin-bottom:0;">
@@ -2764,7 +2804,9 @@ const DEFAULT_CAT_CONFIG = {
   spotColor: '#5c3216',
   collar: 'none',
   hat: 'none',
-  face: 'none'
+  face: 'none',
+  eyes: 'green',
+  pupil: 'slit'
 };
 
 let catConfig = { ...DEFAULT_CAT_CONFIG };
@@ -2786,18 +2828,18 @@ let catGrassVisible = false;
 let catLastFrame = performance.now();
 
 const CAT_FUR_PRESETS = [
-  '#d98a4a', /* золотисто-рыжий (как на фото) */
-  '#f3ead8', /* белоснежный/кремовый */
-  '#8b6f52', /* табби-коричневый */
-  '#c45a27', /* яркий рыжий мейн-кун */
-  '#b9bcc2', /* серебристый */
-  '#8d99ae', /* дымчато-серо-голубой */
-  '#3a322d', /* тёмный шоколад/чёрный */
-  '#e6c594'  /* кремовый биколор */
+  '#b5713b', /* рыжий (имбирный) */
+  '#c9662b', /* насыщенный рыжий */
+  '#8a6f4d', /* коричневый табби */
+  '#5d4a38', /* тёмно-коричневый */
+  '#2f2a26', /* чёрный */
+  '#efe9df', /* белый */
+  '#dcbf97', /* кремовый */
+  '#8d8d93'  /* серый британский */
 ];
 const CAT_SPOT_PRESETS = [
-  '#5c3216', '#2e211a', '#fff6e6', '#8a3a12',
-  '#c88f52', '#6b7280'
+  '#4d2c13', '#241b14', '#f7efe0', '#7a3a12',
+  '#b9a389', '#5c5c62'
 ];
 const CAT_PATTERNS = [
   { id: 'none', label: 'Однотонный' },
@@ -2834,6 +2876,15 @@ const CAT_FACES = [
   { id: 'eyepatch', label: 'Повязка' },
   { id: 'sunglasses', label: 'Тёмные очки' }
 ];
+const CAT_EYES = [
+  { id: 'green',  label: 'Зелёные',   c1: '#7ed9a0', c2: '#3f9e68', c3: '#1d4d33' },
+  { id: 'amber',  label: 'Янтарные',  c1: '#f5c542', c2: '#d98a1f', c3: '#7a4a0a' },
+  { id: 'blue',   label: 'Голубые',   c1: '#9ecbf2', c2: '#5f9bd0', c3: '#2b5a86' },
+  { id: 'copper', label: 'Медные',    c1: '#e8a06c', c2: '#b85c2a', c3: '#6e2f10' },
+  { id: 'yellow', label: 'Жёлтые',    c1: '#f0dd6a', c2: '#c9a520', c3: '#6e5a08' },
+  { id: 'odd',    label: 'Гетерохромия', c1: '#7ed9a0', c2: '#3f9e68', c3: '#1d4d33',
+                  c1r: '#9ecbf2', c2r: '#5f9bd0', c3r: '#2b5a86' }
+];
 
 function shadeHex(hex, percent) {
   let c = (hex || '#d98a4a').replace('#', '');
@@ -2865,14 +2916,14 @@ function buildCatSvgMarkup() {
       <!-- Левый глаз -->
       <path d="M-17 -4 Q-10 -9 -3 -3.5 Q-10 4.5 -17 -4 Z" fill="#1c110a"/>
       <ellipse cx="-10" cy="-1.5" rx="4.6" ry="5.4" fill="url(#irisGrad)"/>
-      <ellipse cx="-10" cy="-1.5" rx="1.5" ry="4.6" fill="#0d0704"/>
+      <g class="cat-pupil cat-pupil-slit"><ellipse cx="-10" cy="-1.5" rx="1.5" ry="4.6" fill="#0d0704"/></g><g class="cat-pupil cat-pupil-round"><circle cx="-10" cy="-1.5" r="2.9" fill="#0d0704"/></g><g class="cat-pupil cat-pupil-night"><ellipse cx="-10" cy="-1.5" rx="3.1" ry="4.9" fill="#0d0704"/></g>
       <circle cx="-12" cy="-4.2" r="1.4" fill="#fffdf8"/>
       <circle cx="-7.4" cy="1.4" r="0.7" fill="#fffdf8" opacity="0.85"/>
       <path d="M-17.5 -4.5 Q-10 -10 -2.5 -4" stroke="#1f1107" stroke-width="1.7" fill="none" stroke-linecap="round"/>
       <!-- Правый глаз -->
       <path d="M17 -4 Q10 -9 3 -3.5 Q10 4.5 17 -4 Z" fill="#1c110a"/>
-      <ellipse cx="10" cy="-1.5" rx="4.6" ry="5.4" fill="url(#irisGrad)"/>
-      <ellipse cx="10" cy="-1.5" rx="1.5" ry="4.6" fill="#0d0704"/>
+      <ellipse cx="10" cy="-1.5" rx="4.6" ry="5.4" fill="url(#irisGradR)"/>
+      <g class="cat-pupil cat-pupil-slit"><ellipse cx="10" cy="-1.5" rx="1.5" ry="4.6" fill="#0d0704"/></g><g class="cat-pupil cat-pupil-round"><circle cx="10" cy="-1.5" r="2.9" fill="#0d0704"/></g><g class="cat-pupil cat-pupil-night"><ellipse cx="10" cy="-1.5" rx="3.1" ry="4.9" fill="#0d0704"/></g>
       <circle cx="8" cy="-4.2" r="1.4" fill="#fffdf8"/>
       <circle cx="12.6" cy="1.4" r="0.7" fill="#fffdf8" opacity="0.85"/>
       <path d="M17.5 -4.5 Q10 -10 2.5 -4" stroke="#1f1107" stroke-width="1.7" fill="none" stroke-linecap="round"/>
@@ -3072,9 +3123,14 @@ function buildCatSvgMarkup() {
         <stop offset="100%" stop-color="#e7d3b3"/>
       </radialGradient>
       <radialGradient id="irisGrad" cx="50%" cy="35%" r="65%">
-        <stop offset="0%" stop-color="#7ed9a0"/>
-        <stop offset="55%" stop-color="#3f9e68"/>
-        <stop offset="100%" stop-color="#1d4d33"/>
+        <stop offset="0%" style="stop-color:var(--cat-eye-1,#7ed9a0)"/>
+        <stop offset="55%" style="stop-color:var(--cat-eye-2,#3f9e68)"/>
+        <stop offset="100%" style="stop-color:var(--cat-eye-3,#1d4d33)"/>
+      </radialGradient>
+      <radialGradient id="irisGradR" cx="50%" cy="35%" r="65%">
+        <stop offset="0%" style="stop-color:var(--cat-eye-1r,#9ecbf2)"/>
+        <stop offset="55%" style="stop-color:var(--cat-eye-2r,#5f9bd0)"/>
+        <stop offset="100%" style="stop-color:var(--cat-eye-3r,#2b5a86)"/>
       </radialGradient>
       <linearGradient id="earInner" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#c97875"/>
@@ -3124,6 +3180,11 @@ function buildCatSvgMarkup() {
       </g>
       <path d="M84 198 C76 172 79 140 94 118 C103 105 116 99 130 99 C144 99 157 105 166 118 C181 140 184 172 176 198 C158 206 102 206 84 198 Z" fill="url(#furBackShade)"/>
 
+      <!-- ШЕЯ: плавный переход от корпуса к голове -->
+      <path d="M108 132 C105 112 108 94 114 84 C120 78 140 78 146 84 C152 94 155 112 152 132 C137 139 123 139 108 132 Z" fill="url(#furGrad)"/>
+      <path d="M108 132 C106 114 109 98 116 88 C114 108 112 122 113 133 Z" fill="rgba(24,10,2,.16)"/>
+      <path d="M152 132 C154 114 151 98 144 88 C146 108 148 122 147 133 Z" fill="rgba(255,250,240,.14)"/>
+
       <!-- Окрас тела (привязан к клипу) -->
       <g clip-path="url(#clipSitBody)">
         <g class="pat-group pat-tabby" stroke="var(--cat-spot, #5c3216)" stroke-width="5.5" fill="none" stroke-linecap="round" opacity="0.6">
@@ -3154,18 +3215,18 @@ function buildCatSvgMarkup() {
       <!-- ПЛАВНЫЙ ХВОСТ, ОБЁРНУТЫЙ ВОКРУГ ЛАП (шарниры от 172,188) -->
       <g transform="translate(172 188)">
         <g class="tail-root">
-          <path d="M2 -4 C -2 6 -14 12 -34 14 C -52 15.5 -66 13 -74 9" fill="none" stroke="url(#furGrad)" stroke-width="10" stroke-linecap="round"/>
+          <path d="M2 -4 C -2 6 -14 12 -34 14 C -52 15.5 -66 13 -74 9" fill="none" stroke="rgba(28,14,4,.28)" stroke-width="21.0" stroke-linecap="round"/><path d="M2 -4 C -2 6 -14 12 -34 14 C -52 15.5 -66 13 -74 9" fill="none" stroke="url(#furGrad)" stroke-width="15.0" stroke-linecap="round"/>
           <g transform="translate(-74 9)">
             <g class="tail-mid">
-              <path d="M0 0 C -10 3 -20 3 -28 1 C -33 0 -36 -2 -37 -5" fill="none" stroke="url(#furGrad)" stroke-width="8.5" stroke-linecap="round"/>
+              <path d="M0 0 C -10 3 -20 3 -28 1 C -33 0 -36 -2 -37 -5" fill="none" stroke="rgba(28,14,4,.28)" stroke-width="19.0" stroke-linecap="round"/><path d="M0 0 C -10 3 -20 3 -28 1 C -33 0 -36 -2 -37 -5" fill="none" stroke="url(#furGrad)" stroke-width="13.0" stroke-linecap="round"/>
               <g class="pat-group pat-tabby" stroke="var(--cat-spot, #5c3216)" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.6">
                 <path d="M-10 0 Q-12 4 -10 7"/>
                 <path d="M-24 -1 Q-26 3 -24 6"/>
               </g>
               <g transform="translate(-37 -5)">
                 <g class="tail-tip">
-                  <path d="M0 0 C -4 2 -8 1 -10 -4 C -12 -10 -9 -15 -4 -16" fill="none" stroke="url(#furGrad)" stroke-width="7" stroke-linecap="round"/>
-                  <path d="M-8 -2.5 C -10.5 -7 -9.5 -12 -5.5 -14.5" fill="none" stroke="#fffdf6" stroke-width="6.2" stroke-linecap="round" opacity="0.95"/>
+                  <path d="M0 0 C -4 2 -8 1 -10 -4 C -12 -10 -9 -15 -4 -16" fill="none" stroke="rgba(28,14,4,.28)" stroke-width="16.5" stroke-linecap="round"/><path d="M0 0 C -4 2 -8 1 -10 -4 C -12 -10 -9 -15 -4 -16" fill="none" stroke="url(#furGrad)" stroke-width="10.5" stroke-linecap="round"/>
+                  <path d="M-8 -2.5 C -10.5 -7 -9.5 -12 -5.5 -14.5" fill="none" stroke="#fffdf6" stroke-width="9.2" stroke-linecap="round" opacity="0.95"/>
                 </g>
               </g>
             </g>
@@ -3237,18 +3298,18 @@ function buildCatSvgMarkup() {
       <!-- ХВОСТ: поднят дугой от крупа (шарниры от 64,130) -->
       <g transform="translate(64 130)">
         <g class="tail-root">
-          <path d="M2 4 C -8 6 -16 0 -20 -8 C -23 -15 -23 -24 -20 -32" fill="none" stroke="url(#furGrad)" stroke-width="10" stroke-linecap="round"/>
+          <path d="M2 4 C -8 6 -16 0 -20 -8 C -23 -15 -23 -24 -20 -32" fill="none" stroke="rgba(28,14,4,.28)" stroke-width="21.0" stroke-linecap="round"/><path d="M2 4 C -8 6 -16 0 -20 -8 C -23 -15 -23 -24 -20 -32" fill="none" stroke="url(#furGrad)" stroke-width="15.0" stroke-linecap="round"/>
           <g transform="translate(-20 -32)">
             <g class="tail-mid">
-              <path d="M0 0 C -1 -8 0 -14 3 -20 C 4.5 -22.5 6 -24 7 -25" fill="none" stroke="url(#furGrad)" stroke-width="8.5" stroke-linecap="round"/>
+              <path d="M0 0 C -1 -8 0 -14 3 -20 C 4.5 -22.5 6 -24 7 -25" fill="none" stroke="rgba(28,14,4,.28)" stroke-width="19.0" stroke-linecap="round"/><path d="M0 0 C -1 -8 0 -14 3 -20 C 4.5 -22.5 6 -24 7 -25" fill="none" stroke="url(#furGrad)" stroke-width="13.0" stroke-linecap="round"/>
               <g class="pat-group pat-tabby" stroke="var(--cat-spot, #5c3216)" stroke-width="3.6" stroke-linecap="round" fill="none" opacity="0.6">
                 <path d="M-1 -7 Q-4.5 -8 -6 -11"/>
                 <path d="M0 -14 Q-3.5 -15 -5 -18"/>
               </g>
               <g transform="translate(7 -25)">
                 <g class="tail-tip">
-                  <path d="M0 0 C 3 -3 5 -8 4 -13 C 3.3 -16 1.5 -18 0 -19" fill="none" stroke="url(#furGrad)" stroke-width="7" stroke-linecap="round"/>
-                  <path d="M2 -10 C 3.4 -13.5 3 -16 1.6 -18" fill="none" stroke="#fffdf6" stroke-width="6.2" stroke-linecap="round" opacity="0.95"/>
+                  <path d="M0 0 C 3 -3 5 -8 4 -13 C 3.3 -16 1.5 -18 0 -19" fill="none" stroke="rgba(28,14,4,.28)" stroke-width="16.5" stroke-linecap="round"/><path d="M0 0 C 3 -3 5 -8 4 -13 C 3.3 -16 1.5 -18 0 -19" fill="none" stroke="url(#furGrad)" stroke-width="10.5" stroke-linecap="round"/>
+                  <path d="M2 -10 C 3.4 -13.5 3 -16 1.6 -18" fill="none" stroke="#fffdf6" stroke-width="9.2" stroke-linecap="round" opacity="0.95"/>
                 </g>
               </g>
             </g>
@@ -3260,17 +3321,21 @@ function buildCatSvgMarkup() {
       <g class="cat-leg-bl">
         <path d="M70 138 C64 152 64 170 68 186 C71 191 79 191 81 187 C78 172 80 156 86 144 Z" fill="url(#furGrad)" opacity="0.78"/>
         <path d="M66 183 C64 188 67 191 74 191 C79 191 82 188 80 183 Z" fill="url(#maneGrad)" opacity="0.78"/>
-      </g>
+      <path d="M68 168 Q75 164 83 168" stroke="rgba(35,16,4,.25)" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>
       <g class="cat-leg-fl">
         <path d="M152 142 C148 158 148 174 152 186 C154 191 161 191 163 187 C160 172 161 156 165 144 Z" fill="url(#furGrad)" opacity="0.78"/>
         <path d="M148 183 C146 188 149 191 156 191 C161 191 164 188 162 183 Z" fill="url(#maneGrad)" opacity="0.78"/>
-      </g>
+      <path d="M68 168 Q75 164 83 168" stroke="rgba(35,16,4,.25)" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>
 
       <!-- КОРПУС -->
       <g filter="url(#furSoft)">
         <path d="M62 152 C56 130 64 114 86 109 C114 104 144 108 162 117 C174 123 178 136 173 148 C167 159 146 164 118 164 C94 164 70 162 62 152 Z" fill="url(#furGrad)"/>
       </g>
       <path d="M62 152 C56 130 64 114 86 109 C114 104 144 108 162 117 C174 123 178 136 173 148 C167 159 146 164 118 164 C94 164 70 162 62 152 Z" fill="url(#furBackShade)"/>
+
+      <!-- ШЕЯ: соединяет грудь с головой -->
+      <path d="M144 124 C148 112 154 101 164 94 C176 90 186 91 194 96 C200 101 202 110 200 119 C196 129 184 134 170 134 C159 134 147 131 144 124 Z" fill="url(#furGrad)"/>
+      <path d="M148 122 C152 113 158 104 166 98 C159 108 154 116 152 124 Z" fill="rgba(24,10,2,.16)"/>
       <path d="M74 156 C96 165 138 166 164 152 C150 162 120 166 96 162 C84 160 76 158 74 156 Z" fill="url(#maneGrad)" opacity="0.55"/>
 
       <!-- Окрас тела -->
@@ -3303,12 +3368,12 @@ function buildCatSvgMarkup() {
         <path d="M76 140 C68 152 68 170 74 186 C77 191 86 192 89 188 C85 172 87 154 94 142 Z" fill="url(#furGrad)"/>
         <path d="M72 184 C70 190 74 193 82 193 C88 193 91 189 89 184 Z" fill="url(#maneGrad)"/>
         <path d="M79 192 L79 188 M86 192 L86 189" stroke="rgba(55,30,12,.4)" stroke-width="1.1" stroke-linecap="round"/>
-      </g>
+      <path d="M68 168 Q75 164 83 168" stroke="rgba(35,16,4,.25)" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>
       <g class="cat-leg-fr">
         <path d="M164 144 C160 158 160 174 164 186 C166 191 173 191 175 187 C172 172 173 156 177 146 Z" fill="url(#furGrad)"/>
         <path d="M160 184 C158 190 162 193 170 193 C176 193 179 189 177 184 Z" fill="url(#maneGrad)"/>
         <path d="M167 192 L167 188 M174 192 L174 189" stroke="rgba(55,30,12,.4)" stroke-width="1.1" stroke-linecap="round"/>
-      </g>
+      <path d="M68 168 Q75 164 83 168" stroke="rgba(35,16,4,.25)" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>
 
       ${allCollarsAt(170, 116, -8)}
 
@@ -3373,18 +3438,18 @@ function buildCatSvgMarkup() {
       <!-- Хвост, обвивающий тело (шарниры от 168,156) -->
       <g transform="translate(168 156)">
         <g class="tail-root">
-          <path d="M4 -6 C 8 8 -6 20 -26 24 C -46 27 -62 22 -70 12" fill="none" stroke="url(#furGrad)" stroke-width="10" stroke-linecap="round"/>
+          <path d="M4 -6 C 8 8 -6 20 -26 24 C -46 27 -62 22 -70 12" fill="none" stroke="rgba(28,14,4,.28)" stroke-width="21.0" stroke-linecap="round"/><path d="M4 -6 C 8 8 -6 20 -26 24 C -46 27 -62 22 -70 12" fill="none" stroke="url(#furGrad)" stroke-width="15.0" stroke-linecap="round"/>
           <g transform="translate(-70 12)">
             <g class="tail-mid">
-              <path d="M0 0 C -10 6 -22 8 -32 6 C -38 5 -42 2 -43 -2" fill="none" stroke="url(#furGrad)" stroke-width="8.5" stroke-linecap="round"/>
+              <path d="M0 0 C -10 6 -22 8 -32 6 C -38 5 -42 2 -43 -2" fill="none" stroke="rgba(28,14,4,.28)" stroke-width="19.0" stroke-linecap="round"/><path d="M0 0 C -10 6 -22 8 -32 6 C -38 5 -42 2 -43 -2" fill="none" stroke="url(#furGrad)" stroke-width="13.0" stroke-linecap="round"/>
               <g class="pat-group pat-tabby" stroke="var(--cat-spot, #5c3216)" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.6">
                 <path d="M-12 4 Q-14 8 -12 11"/>
                 <path d="M-27 4 Q-29 8 -27 10"/>
               </g>
               <g transform="translate(-43 -2)">
                 <g class="tail-tip">
-                  <path d="M0 0 C -5 0 -9 -3 -10 -8 C -11 -14 -8 -18 -3 -18" fill="none" stroke="url(#furGrad)" stroke-width="7" stroke-linecap="round"/>
-                  <path d="M-8.5 -4 C -10 -8.5 -8.5 -13.5 -5 -15.5" fill="none" stroke="#fffdf6" stroke-width="6.2" stroke-linecap="round" opacity="0.95"/>
+                  <path d="M0 0 C -5 0 -9 -3 -10 -8 C -11 -14 -8 -18 -3 -18" fill="none" stroke="rgba(28,14,4,.28)" stroke-width="16.5" stroke-linecap="round"/><path d="M0 0 C -5 0 -9 -3 -10 -8 C -11 -14 -8 -18 -3 -18" fill="none" stroke="url(#furGrad)" stroke-width="10.5" stroke-linecap="round"/>
+                  <path d="M-8.5 -4 C -10 -8.5 -8.5 -13.5 -5 -15.5" fill="none" stroke="#fffdf6" stroke-width="9.2" stroke-linecap="round" opacity="0.95"/>
                 </g>
               </g>
             </g>
@@ -3445,10 +3510,19 @@ function applyCatAppearance() {
   cat.style.setProperty('--cat-spot-dark', shadeHex(spot, -38));
   cat.style.setProperty('--cat-belly', belly);
   cat.style.setProperty('--collar-color', collar?.color || '#9e2a22');
+  const eyes = CAT_EYES.find(e => e.id === (catConfig.eyes || 'green')) || CAT_EYES[0];
+  cat.style.setProperty('--cat-eye-1', eyes.c1);
+  cat.style.setProperty('--cat-eye-2', eyes.c2);
+  cat.style.setProperty('--cat-eye-3', eyes.c3);
+  cat.style.setProperty('--cat-eye-1r', eyes.c1r || eyes.c1);
+  cat.style.setProperty('--cat-eye-2r', eyes.c2r || eyes.c2);
+  cat.style.setProperty('--cat-eye-3r', eyes.c3r || eyes.c3);
   cat.dataset.pattern = catConfig.pattern || 'tabby';
   cat.dataset.collar = catConfig.collar || 'none';
   cat.dataset.hat = catConfig.hat || 'none';
   cat.dataset.face = catConfig.face || 'none';
+  cat.dataset.eyes = eyes.id;
+  cat.dataset.pupil = catConfig.pupil || 'slit';
 }
 
 function mountCatIfNeeded() {
@@ -3515,6 +3589,12 @@ function syncCatCustomizationUI() {
       <button type="button" class="cosmetic-chip ${catConfig.face === f.id ? 'selected' : ''}" data-cat-face="${f.id}">${f.label}</button>
     `).join('');
   }
+  const eyeBox = document.getElementById('catEyeChips');
+  if (eyeBox) {
+    eyeBox.innerHTML = CAT_EYES.map(e => `
+      <button type="button" class="cosmetic-chip ${catConfig.eyes === e.id ? 'selected' : ''}" data-cat-eyes="${e.id}">${e.label}</button>
+    `).join('');
+  }
 }
 
 document.addEventListener('click', e => {
@@ -3523,7 +3603,8 @@ document.addEventListener('click', e => {
   const pat = e.target.closest('[data-cat-pattern]'); if (pat) { catConfig.pattern = pat.dataset.catPattern; syncCatCustomizationUI(); saveCatConfig(); return; }
   const col = e.target.closest('[data-cat-collar]'); if (col) { catConfig.collar = col.dataset.catCollar; syncCatCustomizationUI(); saveCatConfig(); return; }
   const hat = e.target.closest('[data-cat-hat]'); if (hat) { catConfig.hat = hat.dataset.catHat; syncCatCustomizationUI(); saveCatConfig(); return; }
-  const face = e.target.closest('[data-cat-face]'); if (face) { catConfig.face = face.dataset.catFace; syncCatCustomizationUI(); saveCatConfig(); }
+  const face = e.target.closest('[data-cat-face]'); if (face) { catConfig.face = face.dataset.catFace; syncCatCustomizationUI(); saveCatConfig(); return; }
+  const eye = e.target.closest('[data-cat-eyes]'); if (eye) { catConfig.eyes = eye.dataset.catEyes; syncCatCustomizationUI(); saveCatConfig(); }
 });
 document.addEventListener('input', e => {
   if (e.target.id === 'catFurPicker') { catConfig.fur = e.target.value; syncCatCustomizationUI(); applyCatAppearance(); }
