@@ -12,7 +12,6 @@ jobs:
       - name: Query Supabase database
         run: |
           curl -sS -w "\nHTTP Status: %{http_code}\n" \
-          "https://ldilaffbxanbotnebpgt.supabase.co/rest/v1/friendships?select=id&limit=1" \
+          "https://idilaffbxanbotnebpgt.supabase.co/rest/v1/friendships?select=id&limit=1" \
           -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
           -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}"
-
