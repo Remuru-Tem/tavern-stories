@@ -1064,6 +1064,24 @@ select option{background:#fffdf6;color:var(--ink);}
   53%      { transform: scaleY(.35); }
   58%, 100% { transform: scaleY(.2) translateY(-.5px); }
 }
+/* Согнутая лапа для умывания: предплечье вверх, подушечка к морде */
+.cat-paw-groom-bent { opacity: 0; transform-box: fill-box; transform-origin: 62% 100%; will-change: transform; transition: opacity .25s ease; }
+.tavern-cat.is-grooming .cat-paw-groom { opacity: 0; }
+.tavern-cat.is-grooming .cat-paw-groom-bent { opacity: 1; animation: groomPawBent 1.9s ease-in-out infinite; }
+@keyframes groomPawBent {
+  0%   { transform: translate(0,6px) rotate(5deg); }
+  12%  { transform: translate(12px,-46px) rotate(2deg); }
+  20%  { transform: translate(15px,-48px) rotate(0.5deg); }
+  26%  { transform: translate(10px,-44px) rotate(3deg); }
+  34%  { transform: translate(15px,-48px) rotate(0.5deg); }
+  42%  { transform: translate(10px,-44px) rotate(3deg); }
+  48%  { transform: translate(15px,-48px) rotate(0.5deg); }
+  58%  { transform: translate(11px,-45px) rotate(2.5deg); }
+  76%  { transform: translate(5px,-10px) rotate(4deg); }
+  100% { transform: translate(0,6px) rotate(5deg); }
+}
+/* Суставные линии: прописаны анатомически, визуально не видны */
+.cat-joint { opacity: 0; }
 .cat-paw-groom { transform-box: fill-box; transform-origin: 50% 0%; will-change: transform; }
 .tavern-cat.is-grooming .cat-paw-groom { animation: groomPaw 1.9s ease-in-out infinite; }
 @keyframes groomPaw {
@@ -1138,6 +1156,27 @@ body.cat-grass-active, body.cat-grass-active * { cursor: none !important; }
 
 
   
+
+/* ==== БИБЛИОТЕКА-СТЕЛАЖ ==== */
+.grid.shelves { display: block; }
+.book-shelf { margin: 14px 0 8px; }
+.shelf-label { font-family:'Cinzel',serif; font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--bark-amber); margin:0 4px 10px; display:flex; align-items:center; gap:10px; }
+.shelf-label::after { content:''; flex:1; height:1px; background:linear-gradient(90deg, rgba(122,84,48,.55), transparent); }
+.shelf-label i { font-style:normal; font-size:11px; color:var(--ink-soft); letter-spacing:0; }
+.shelf-books { display:flex; align-items:flex-end; gap:7px; padding:0 16px 2px 20px; min-height:160px; overflow-x:auto; scrollbar-width:thin; }
+.book-spine { position:relative; flex:0 0 auto; border-radius:4px 4px 2px 2px; cursor:pointer; padding:11px 0 9px; display:flex; justify-content:center; box-shadow: inset 3px 0 5px rgba(255,244,214,.28), inset -4px -2px 8px rgba(24,8,0,.5), inset 2px 0 0 rgba(0,0,0,.22), 0 3px 7px rgba(24,10,0,.35); transition: transform .18s ease, box-shadow .18s ease; }
+.book-spine span { writing-mode: vertical-rl; text-orientation: mixed; font-family:'Spectral',serif; font-size:12.5px; line-height:1.25; color:#f8ecd7; max-height:100%; overflow:hidden; text-shadow:0 1px 2px rgba(0,0,0,.4); }
+.book-spine:hover { transform: translateY(-9px); box-shadow: inset 3px 0 5px rgba(255,244,214,.34), inset -4px -2px 8px rgba(24,8,0,.5), 0 10px 16px rgba(24,10,0,.4); }
+.book-spine::before { content:''; position:absolute; left:5px; right:5px; top:7px; bottom:10px; border-top:2px solid rgba(255,240,200,.55); border-bottom:2px solid rgba(255,240,200,.45); border-radius:2px; pointer-events:none; }
+.book-collection { border-top:3px solid #d9b45c; }
+.book-collection span { color:#ffe9b8; font-family:'Cinzel',serif; }
+.spine-read { position:absolute; right:3px; bottom:4px; font-style:normal; font-size:10px; color:#ffe9b8; background:rgba(60,90,40,.9); border-radius:50%; width:15px; height:15px; line-height:15px; text-align:center; }
+.shelf-plank { height:13px; border-radius:3px 3px 6px 6px; background:linear-gradient(180deg,#8a5f36 0%,#6b4523 45%,#472c11 100%); box-shadow:0 7px 12px rgba(0,0,0,.4), inset 0 2px 0 rgba(255,220,170,.3); margin:0 -4px; }
+.book-modal { position:fixed; inset:0; z-index:120; display:flex; align-items:center; justify-content:center; }
+.book-modal[hidden] { display:none; }
+.book-modal-backdrop { position:absolute; inset:0; background:rgba(14,8,2,.55); }
+.book-modal-card { position:relative; max-width:470px; width:calc(100% - 32px); max-height:86vh; overflow:auto; }
+.book-modal-close { position:absolute; top:10px; right:12px; z-index:2; width:30px; height:30px; border-radius:50%; border:1px solid rgba(60,40,10,.4); background:rgba(255,250,240,.85); color:#4a3a24; cursor:pointer; font-size:14px; }
 </style>
 </head>
 <body>
@@ -1351,6 +1390,14 @@ body.cat-grass-active, body.cat-grass-active * { cursor: none !important; }
   <p id="collectionCount" style="color:var(--ink-soft);font-style:italic;margin-bottom:18px;"></p>
   <div id="collectionGrid" class="grid"></div>
 </section>
+  <!-- ============ ОТКРЫТАЯ КНИЖКА ============ -->
+  <div id="bookModal" class="book-modal" hidden>
+    <div class="book-modal-backdrop" data-close-modal="1"></div>
+    <div class="book-modal-card">
+      <button class="book-modal-close" data-close-modal="1" title="Закрыть">✕</button>
+      <div id="bookModalBody"></div>
+    </div>
+  </div>
   <section id="view-reader" class="view">
     <div class="reader-page">
       <div class="reader-topbar">
@@ -1915,6 +1962,60 @@ function renderStoryCard(s){
 const grid = document.getElementById('grid');
 const searchInput = document.getElementById('searchInput');
 
+/* ==== СТЕЛАЖИ: книги вместо карточек ==== */
+const BOOK_PALETTES = [
+  ['#8c3b2e','#5e2418'], ['#3f5d43','#27402b'], ['#7a5430','#4e3215'],
+  ['#4a5d7e','#2c3a52'], ['#7d6234','#503d1c'], ['#5e4a6e','#3b2d47'],
+  ['#355e5c','#1f3b39'], ['#8a6d3b','#5a4420']
+];
+function pairKey(s){
+  const names = (s.characters || '').split(',').map(t => t.trim()).filter(Boolean);
+  if (names.length >= 2){
+    const a = names[0], b = names[1];
+    return (a.toLowerCase() <= b.toLowerCase()) ? a + ' × ' + b : b + ' × ' + a;
+  }
+  return null;
+}
+function hashIdx(str, n){
+  let h = 0;
+  for (const ch of String(str)) h = (h * 31 + ch.codePointAt(0)) % 100000;
+  return h % n;
+}
+function storySpine(s){
+  const p = BOOK_PALETTES[hashIdx(s.id, BOOK_PALETTES.length)];
+  const h = 112 + hashIdx(s.id, 5) * 9;
+  const w = 34 + hashIdx(s.title, 3) * 3;
+  const mark = getProgress(s.id).read ? '<i class="spine-read">✓</i>' : '';
+  return `<div class="book-spine" data-story="${s.id}" style="background:linear-gradient(105deg,${p[0]} 0%,${p[1]} 100%);height:${h}px;width:${w}px;"><span>${escapeHtml(s.title)}</span>${mark}</div>`;
+}
+function collectionSpine(name){
+  return `<div class="book-spine book-collection" data-collection="${escapeHtml(name)}" style="background:linear-gradient(105deg,#8a6a2f,#5b4216);height:150px;width:48px;"><span>${escapeHtml(name)}</span></div>`;
+}
+function shelfBlock(label, books){
+  if (!books.length) return '';
+  return `<div class="book-shelf"><div class="shelf-label">${escapeHtml(label)}<i>${books.length}</i></div><div class="shelf-books">${books.join('')}</div><div class="shelf-plank"></div></div>`;
+}
+function renderShelves(list){
+  const cols = new Map(), singles = [];
+  list.forEach(s => {
+    if (s.collection){ if (!cols.has(s.collection)) cols.set(s.collection, []); cols.get(s.collection).push(s); }
+    else singles.push(s);
+  });
+  const pairs = new Map(), solo = [];
+  singles.forEach(s => {
+    const k = pairKey(s);
+    if (k){ if (!pairs.has(k)) pairs.set(k, []); pairs.get(k).push(s); }
+    else solo.push(s);
+  });
+  let html = '';
+  if (cols.size) html += shelfBlock('Сборники', [...cols.keys()].map(collectionSpine));
+  [...pairs.keys()].sort((a, b) => a.localeCompare(b, 'ru')).forEach(k => {
+    html += shelfBlock(k, pairs.get(k).map(storySpine));
+  });
+  html += shelfBlock('Авторские персонажи', solo.map(storySpine));
+  return html;
+}
+
 function renderLibrary(){
   if (!grid) return;
   const q = (searchInput.value || '').trim().toLowerCase();
@@ -1932,7 +2033,8 @@ function renderLibrary(){
     grid.innerHTML = `<div class="empty" style="grid-column:1/-1;"><span class="big">🕸</span>${stories.length ? 'Ничего не нашлось.' : 'Библиотека пуста.'}</div>`;
     return;
   }
-  grid.innerHTML = list.map(renderStoryCard).join('');
+  grid.classList.add('shelves');
+  grid.innerHTML = renderShelves(list);
 }
 
 searchInput.addEventListener('input', renderLibrary);
@@ -1956,6 +2058,31 @@ if(btn.dataset.act === 'edit') openEditor(story, returnView);
 }
 
 grid.addEventListener('click', e => handleStoryCardClick(e, 'library'));
+
+/* Клик по книжке на стелаже: открываем карточку-страницу */
+grid.addEventListener('click', e => {
+  const spine = e.target.closest('.book-spine');
+  if (!spine) return;
+  if (spine.dataset.collection){ openCollection(spine.dataset.collection); return; }
+  const story = stories.find(s => s.id === spine.dataset.story);
+  if (!story) return;
+  document.getElementById('bookModalBody').innerHTML = renderStoryCard(story);
+  document.getElementById('bookModal').hidden = false;
+  document.body.style.overflow = 'hidden';
+});
+const bookModalBody = document.getElementById('bookModalBody');
+bookModalBody.addEventListener('click', e => {
+  const colLink = e.target.closest('[data-collection]');
+  if (colLink){ e.preventDefault(); closeBookModal(); openCollection(colLink.dataset.collection); return; }
+  if (e.target.closest('[data-act]')){ handleStoryCardClick(e, 'library'); closeBookModal(); }
+});
+function closeBookModal(){
+  document.getElementById('bookModal').hidden = true;
+  document.body.style.overflow = '';
+}
+document.getElementById('bookModal').addEventListener('click', e => {
+  if (e.target.closest('[data-close-modal]')) closeBookModal();
+});
 document.getElementById('collectionGrid').addEventListener('click', e => handleStoryCardClick(e, 'collection'));
 
 /* =========================================================
@@ -3209,8 +3336,8 @@ function buildCatSvgMarkup() {
       <!-- Круглые бёдра -->
       <ellipse cx="98" cy="174" rx="21" ry="25" fill="url(#furGrad)" opacity="0.95"/>
       <ellipse cx="162" cy="174" rx="21" ry="25" fill="url(#furGrad)" opacity="0.95"/>
-      <path d="M92 156 Q98 172 96 190 M108 152 Q112 168 110 186" stroke="rgba(35,16,4,.18)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-      <path d="M168 156 Q162 172 164 190 M152 152 Q148 168 150 186" stroke="rgba(35,16,4,.18)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M92 156 Q98 172 96 190 M108 152 Q112 168 110 186" class="cat-joint" stroke="rgba(35,16,4,.18)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M168 156 Q162 172 164 190 M152 152 Q148 168 150 186" class="cat-joint" stroke="rgba(35,16,4,.18)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 
       <!-- ПЛАВНЫЙ ХВОСТ, ОБЁРНУТЫЙ ВОКРУГ ЛАП (шарниры от 172,188) -->
       <g transform="translate(172 188)">
@@ -3240,6 +3367,16 @@ function buildCatSvgMarkup() {
           <path d="M104 166 C101 178 102 190 107 196 C112 199 120 199 122 195 C118 188 117 176 119 166 Z" fill="url(#furGrad)"/>
           <ellipse cx="113" cy="196" rx="11.5" ry="6.5" fill="url(#maneGrad)"/>
           <path d="M109 199 L109 202 M117 199 L117 202" stroke="rgba(55,30,12,.4)" stroke-width="1.1" stroke-linecap="round"/>
+        </g>
+        <g class="cat-paw-groom-bent">
+          <path d="M109 170 C102 175 97 180 95 185" fill="none" stroke="rgba(28,14,4,.24)" stroke-width="13.5" stroke-linecap="round"/>
+          <path d="M109 170 C102 175 97 180 95 185" fill="none" stroke="url(#furGrad)" stroke-width="11.5" stroke-linecap="round"/>
+          <path d="M95 185 C99 172 105 159 112 149" fill="none" stroke="rgba(28,14,4,.24)" stroke-width="13" stroke-linecap="round"/>
+          <path d="M95 185 C99 172 105 159 112 149" fill="none" stroke="url(#furGrad)" stroke-width="11" stroke-linecap="round"/>
+          <path d="M99 181 Q102 183 105 181" class="cat-joint" fill="none" stroke="rgba(35,16,4,.18)" stroke-width="1.2" stroke-linecap="round"/>
+          <ellipse cx="114" cy="145" rx="8" ry="6.5" fill="url(#furGrad)" transform="rotate(32 114 145)"/>
+          <ellipse cx="115.5" cy="142.5" rx="4.6" ry="3.4" fill="rgba(219,142,138,.7)" transform="rotate(32 115.5 142.5)"/>
+          <path d="M109 149 L110.5 151.5 M114 150.5 L114.5 153" stroke="rgba(55,30,12,.35)" stroke-width="1" stroke-linecap="round"/>
         </g>
         <path d="M156 166 C159 178 158 190 153 196 C148 199 140 199 138 195 C142 188 143 176 141 166 Z" fill="url(#furGrad)"/>
         <ellipse cx="147" cy="196" rx="11.5" ry="6.5" fill="url(#maneGrad)"/>
@@ -3321,11 +3458,11 @@ function buildCatSvgMarkup() {
       <g class="cat-leg-bl">
         <path d="M70 138 C64 152 64 170 68 186 C71 191 79 191 81 187 C78 172 80 156 86 144 Z" fill="url(#furGrad)" opacity="0.78"/>
         <path d="M66 183 C64 188 67 191 74 191 C79 191 82 188 80 183 Z" fill="url(#maneGrad)" opacity="0.78"/>
-      <path d="M68 168 Q75 164 83 168" stroke="rgba(35,16,4,.25)" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>
+      <path d="M66 160 Q75 155 84 160" class="cat-joint" stroke="rgba(35,16,4,.25)" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>
       <g class="cat-leg-fl">
         <path d="M152 142 C148 158 148 174 152 186 C154 191 161 191 163 187 C160 172 161 156 165 144 Z" fill="url(#furGrad)" opacity="0.78"/>
         <path d="M148 183 C146 188 149 191 156 191 C161 191 164 188 162 183 Z" fill="url(#maneGrad)" opacity="0.78"/>
-      <path d="M68 168 Q75 164 83 168" stroke="rgba(35,16,4,.25)" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>
+      <path d="M148 160 Q157 155 166 160" class="cat-joint" stroke="rgba(35,16,4,.25)" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>
 
       <!-- КОРПУС -->
       <g filter="url(#furSoft)">
@@ -3361,19 +3498,19 @@ function buildCatSvgMarkup() {
 
       <!-- БЕДРО задней ближней лапы -->
       <ellipse cx="80" cy="138" rx="18" ry="21" fill="url(#furGrad)" opacity="0.95"/>
-      <path d="M72 126 Q82 138 82 154" stroke="rgba(35,16,4,.18)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M72 126 Q82 138 82 154" class="cat-joint" stroke="rgba(35,16,4,.18)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 
       <!-- БЛИЖНИЕ ЛАПЫ -->
       <g class="cat-leg-br">
         <path d="M76 140 C68 152 68 170 74 186 C77 191 86 192 89 188 C85 172 87 154 94 142 Z" fill="url(#furGrad)"/>
         <path d="M72 184 C70 190 74 193 82 193 C88 193 91 189 89 184 Z" fill="url(#maneGrad)"/>
         <path d="M79 192 L79 188 M86 192 L86 189" stroke="rgba(55,30,12,.4)" stroke-width="1.1" stroke-linecap="round"/>
-      <path d="M68 168 Q75 164 83 168" stroke="rgba(35,16,4,.25)" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>
+      <path d="M72 158 Q82 153 92 158" class="cat-joint" stroke="rgba(35,16,4,.25)" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>
       <g class="cat-leg-fr">
         <path d="M164 144 C160 158 160 174 164 186 C166 191 173 191 175 187 C172 172 173 156 177 146 Z" fill="url(#furGrad)"/>
         <path d="M160 184 C158 190 162 193 170 193 C176 193 179 189 177 184 Z" fill="url(#maneGrad)"/>
         <path d="M167 192 L167 188 M174 192 L174 189" stroke="rgba(55,30,12,.4)" stroke-width="1.1" stroke-linecap="round"/>
-      <path d="M68 168 Q75 164 83 168" stroke="rgba(35,16,4,.25)" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>
+      <path d="M159 158 Q169 153 179 158" class="cat-joint" stroke="rgba(35,16,4,.25)" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>
 
       ${allCollarsAt(170, 116, -8)}
 
