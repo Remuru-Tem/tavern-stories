@@ -2946,31 +2946,31 @@ function buildCatSvgMarkup() {
 
   /* Шляпы (высокие — на макушку, капюшон/бант — у основания ушей) */
   const hatsAt = (tx, ty, scale = 1) => `
-    <g class="hat-group hat-wizard" transform="translate(${tx} ${ty - 46}) scale(${scale})">
+    <g class="hat-group hat-wizard" transform="translate(${tx} ${ty - 42}) scale(${scale})">
       <ellipse cx="0" cy="0" rx="34" ry="7.5" fill="#323f29" stroke="#182112" stroke-width="1.4"/>
       <path d="M-18 0 Q-7 -36 3 -52 Q14 -38 18 0 Z" fill="url(#hatGrad)" stroke="#182112" stroke-width="1.4"/>
       <path d="M-14 -3 Q0 -10 14 -3" stroke="#b88628" stroke-width="2.8" fill="none"/>
       <polygon points="3,-36 5.5,-30 12,-30 7,-26 8.5,-20 3,-23.5 -2.5,-20 -1,-26 -6,-30 0.5,-30" fill="#f0c353"/>
     </g>
-    <g class="hat-group hat-bard" transform="translate(${tx} ${ty - 46}) scale(${scale})">
+    <g class="hat-group hat-bard" transform="translate(${tx} ${ty - 42}) scale(${scale})">
       <ellipse cx="0" cy="0" rx="31" ry="6.8" fill="#4c2f1b" stroke="#241308" stroke-width="1.4"/>
       <path d="M-16 0 Q0 -27 16 0 Z" fill="#6a4226" stroke="#241308" stroke-width="1.4"/>
       <path d="M-13 -2 Q0 -6 13 -2" stroke="#b88628" stroke-width="2.4" fill="none"/>
       <path d="M12 -9 Q33 -35 40 -21 Q29 -18 18 -4 Z" fill="#dfb968" stroke="#876114" stroke-width="1.1"/>
     </g>
-    <g class="hat-group hat-cap" transform="translate(${tx} ${ty - 46}) scale(${scale})">
+    <g class="hat-group hat-cap" transform="translate(${tx} ${ty - 42}) scale(${scale})">
       <path d="M-20 0 Q-22 -19 0 -20 Q22 -19 20 0 Z" fill="#783c1d" stroke="#361809" stroke-width="1.4"/>
       <path d="M-23 0 Q0 6 23 0" stroke="#4a2612" stroke-width="3.8" fill="none" stroke-linecap="round"/>
       <path d="M12 -14 Q26 -25 32 -10 Q22 -11 14 -7 Z" fill="#d98a4a" stroke="#783c1d" stroke-width="1.1"/>
     </g>
-    <g class="hat-group hat-crown" transform="translate(${tx} ${ty - 46}) scale(${scale})">
+    <g class="hat-group hat-crown" transform="translate(${tx} ${ty - 42}) scale(${scale})">
       <path d="M-17 0 L-21 -16 L-8.5 -7 L0 -21 L8.5 -7 L21 -16 L17 0 Z" fill="url(#goldGrad)" stroke="#6e4d0e" stroke-width="1.5" stroke-linejoin="round"/>
       <circle cx="0" cy="-9" r="2.8" fill="#b02c24"/>
       <circle cx="-11" cy="-5" r="1.8" fill="#296496"/>
       <circle cx="11" cy="-5" r="1.8" fill="#296496"/>
     </g>
     <g class="hat-group hat-flower" transform="translate(${tx} ${ty - 38}) scale(${scale})">
-      <g transform="translate(-29 8)">
+      <g transform="translate(-22 -5)">
         <path d="M0 0 Q-4 10 -2 20" stroke="#4d782c" stroke-width="2.2" fill="none"/>
         <circle cx="0" cy="-5.5" r="4.6" fill="#f7c6d9" stroke="#c47290" stroke-width=".8"/>
         <circle cx="5.5" cy="-1.5" r="4.6" fill="#f7c6d9" stroke="#c47290" stroke-width=".8"/>
@@ -2980,7 +2980,7 @@ function buildCatSvgMarkup() {
         <circle cx="0" cy="0" r="3.3" fill="#f0c353" stroke="#b88628" stroke-width=".7"/>
       </g>
     </g>
-    <g class="hat-group hat-straw" transform="translate(${tx} ${ty - 44}) scale(${scale})">
+    <g class="hat-group hat-straw" transform="translate(${tx} ${ty - 40}) scale(${scale})">
       <ellipse cx="0" cy="0" rx="38" ry="9" fill="#dfc07a" stroke="#826220" stroke-width="1.5"/>
       <path d="M-17 0 Q0 -21 17 0 Z" fill="#cfa95c" stroke="#826220" stroke-width="1.5"/>
       <path d="M-16 -1.5 Q0 3.5 16 -1.5" stroke="#96261f" stroke-width="3" fill="none"/>
@@ -3142,22 +3142,21 @@ function buildCatSvgMarkup() {
       <path d="M72 162 C68 134 86 116 110 124 C124 130 128 154 118 178 C108 190 86 188 72 162 Z" fill="url(#furGrad)" opacity="0.92"/>
       <path d="M188 162 C192 134 174 116 150 124 C136 130 132 154 142 178 C152 190 174 188 188 162 Z" fill="url(#furGrad)" opacity="0.92"/>
 
-      <!-- ПУШИСТЫЙ ХВОСТ-МЕТЁЛКА, ОБЁРНУТЫЙ ВОКРУГ ЛАП (вложенные шарниры от 184,178) -->
+      <!-- ПЛАВНЫЙ КОШАЧИЙ ХВОСТ, ОБЁРНУТЫЙ ВОКРУГ ЛАП (вложенные шарниры от 184,178) -->
       <g transform="translate(184 178)">
         <g class="tail-root">
-          <path d="M4 2 C18 18 4 28 -30 26 C-64 24 -102 16 -114 2 C-122 -8 -112 -18 -100 -12 C-84 -4 -56 2 -22 2 C4 2 12 -2 4 2 Z" fill="url(#furGrad)"/>
+          <path d="M3 -6 C 4 6 -12 14 -32 14 C -48 14 -60 12 -64 8" fill="none" stroke="url(#furGrad)" stroke-width="11" stroke-linecap="round"/>
           <g transform="translate(-64 8)">
             <g class="tail-mid">
-              <path d="M4 12 C-18 14 -42 8 -52 -4 C-56 -12 -48 -16 -40 -10 C-30 -2 -16 2 4 2 Z" fill="url(#furGrad)"/>
+              <path d="M0 0 C -12 4 -26 4 -36 2 C -42 1 -45 0 -46 -4" fill="none" stroke="url(#furGrad)" stroke-width="9" stroke-linecap="round"/>
               <g class="pat-group pat-tabby" stroke="var(--cat-spot, #5c3216)" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.65">
-                <path d="M-8 10 Q-8 4 -6 -2"/>
-                <path d="M-28 8 Q-28 2 -26 -4"/>
+                <path d="M-12 0 Q-14 4 -12 8"/>
+                <path d="M-28 -2 Q-30 2 -28 6"/>
               </g>
               <g transform="translate(-46 -4)">
                 <g class="tail-tip">
-                  <path d="M4 6 C-12 8 -28 4 -34 -6 C-38 -14 -30 -20 -22 -16 C-14 -12 -8 -4 2 -2 Z" fill="url(#furGrad)"/>
-                  <!-- Белый кончик метёлки -->
-                  <path d="M-6 -2 C-18 0 -28 -4 -32 -10 C-34 -16 -26 -18 -18 -14 C-10 -10 -4 -6 -6 -2 Z" fill="url(#maneGrad)" opacity="0.95"/>
+                  <path d="M0 0 C -4 2 -8 0 -10 -6 C -12 -13 -8 -19 -2 -20" fill="none" stroke="url(#furGrad)" stroke-width="7.5" stroke-linecap="round"/>
+                  <path d="M-8.5 -2 C -11 -7 -10 -13 -5 -17" fill="none" stroke="#fffdf6" stroke-width="7" stroke-linecap="round" opacity="0.95"/>
                 </g>
               </g>
             </g>
@@ -3214,12 +3213,11 @@ function buildCatSvgMarkup() {
           <path d="M-14 18 L-18 23 M14 18 L18 23 M-18 8 L-22 10 M18 8 L22 10"/>
         </g>
 
-        ${hatsAt(0, 0, 1)}
-        ${ears}
         ${eyeOpen}
         ${muzzle}
         ${whiskers}
         ${faceGroup}
+        ${hatsAt(0, 0, 1)}
       </g>
     </g>
 
@@ -3229,21 +3227,21 @@ function buildCatSvgMarkup() {
     <g class="pose pose-walk">
       <ellipse cx="118" cy="198" rx="76" ry="9.5" fill="rgba(20,10,2,.28)" filter="url(#softBlur)"/>
 
-      <!-- ХВОСТ ТРУБОЙ (крепление из крупа 62,124, вложенные шарниры) -->
+      <!-- ПЛАВНЫЙ ХВОСТ ТРУБОЙ (крепление из крупа 62,124, вложенные шарниры) -->
       <g transform="translate(62 124)">
         <g class="tail-root">
-          <path d="M8 4 C-12 6 -28 -4 -34 -24 C-36 -34 -28 -40 -20 -36 C-14 -33 -14 -24 -16 -17 C-20 -5 -10 6 8 8 Z" fill="url(#furGrad)"/>
+          <path d="M6 2 C -4 2 -16 -6 -22 -14 C -26 -20 -28 -24 -28 -28" fill="none" stroke="url(#furGrad)" stroke-width="10.5" stroke-linecap="round"/>
           <g transform="translate(-28 -28)">
             <g class="tail-mid">
-              <path d="M5 4 C-6 4 -15 -4 -17 -18 C-18 -26 -11 -31 -5 -26 C-1 -22 -2 -15 -4 -10 C-7 -2 0 6 7 6 Z" fill="url(#furGrad)"/>
+              <path d="M0 0 C -2 -6 -4 -13 -8 -18 C -9 -20 -10 -21 -10 -22" fill="none" stroke="url(#furGrad)" stroke-width="8.5" stroke-linecap="round"/>
               <g class="pat-group pat-tabby" stroke="var(--cat-spot, #5c3216)" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.65">
-                <path d="M-14 -6 Q-8 -4 -2 -6"/>
-                <path d="M-16 -16 Q-10 -14 -4 -16"/>
+                <path d="M-1 -6 Q-5 -7 -7 -10"/>
+                <path d="M-4 -14 Q-8 -15 -9 -18"/>
               </g>
               <g transform="translate(-10 -22)">
                 <g class="tail-tip">
-                  <path d="M5 4 C-5 4 -13 -3 -13 -14 C-13 -21 -7 -25 -1 -20 C3 -16 4 -9 3 -3 Z" fill="url(#furGrad)"/>
-                  <path d="M-2 -6 C-6 -10 -7 -15 -3 -19 C1 -22 5 -18 4 -12 C3 -8 0 -6 -2 -6 Z" fill="url(#maneGrad)" opacity="0.92"/>
+                  <path d="M0 0 C -2 -5 0 -11 4 -15 C 7 -18 10 -19 11 -19" fill="none" stroke="url(#furGrad)" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M3.5 -13 C 6 -16 8.5 -18 10 -18.5" fill="none" stroke="#fffdf6" stroke-width="6.5" stroke-linecap="round" opacity="0.95"/>
                 </g>
               </g>
             </g>
@@ -3324,9 +3322,8 @@ function buildCatSvgMarkup() {
             <path d="M10 -26 C22 -28 32 -14 24 -4 C18 4 6 -8 10 -26 Z" fill="var(--cat-spot, #5c3216)"/>
           </g>
         </g>
-        ${hatsAt(0, 0, 0.95)}
-        ${ears}
         ${eyeOpen}${muzzle}${whiskers}${faceGroup}
+        ${hatsAt(0, 0, 0.95)}
       </g>
     </g>
 
@@ -3358,17 +3355,17 @@ function buildCatSvgMarkup() {
         </g>
       </g>
 
-      <!-- Обёрнутый пушистый хвост (крепление 174,154) -->
+      <!-- Плавный хвост, обвивающий тело (крепление 174,154) -->
       <g transform="translate(174 154)">
         <g class="tail-root">
-          <path d="M2 4 C14 24 -20 38 -58 34 C-76 32 -84 22 -74 14 C-66 18 -58 24 -40 26 C-8 30 16 18 6 2 Z" fill="url(#furGrad)"/>
+          <path d="M2 0 C 6 10 -8 18 -28 18 C -48 18 -62 10 -68 -4" fill="none" stroke="url(#furGrad)" stroke-width="10.5" stroke-linecap="round"/>
           <g transform="translate(-68 -4)">
             <g class="tail-mid">
-              <path d="M-4 6 C-28 8 -52 2 -60 -10 C-64 -18 -56 -22 -48 -16 C-40 -10 -30 -2 -12 0 Z" fill="url(#furGrad)"/>
+              <path d="M0 0 C -10 4 -24 4 -34 0 C -44 -4 -50 -7 -54 -10" fill="none" stroke="url(#furGrad)" stroke-width="8.5" stroke-linecap="round"/>
               <g transform="translate(-54 -10)">
                 <g class="tail-tip">
-                  <path d="M2 4 C-8 4 -16 -2 -16 -11 C-16 -17 -10 -20 -4 -16 C0 -12 2 -6 2 -2 Z" fill="url(#furGrad)"/>
-                  <path d="M-4 -4 C-9 -7 -10 -12 -6 -15 C-2 -18 2 -13 0 -8 Z" fill="url(#maneGrad)" opacity="0.92"/>
+                  <path d="M0 0 C -2 -4 -2 -9 1 -13 C 3 -16 6 -17 7 -17" fill="none" stroke="url(#furGrad)" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M0 -8 C 0 -12 2 -15 5 -16" fill="none" stroke="#fffdf6" stroke-width="6.5" stroke-linecap="round" opacity="0.95"/>
                 </g>
               </g>
             </g>
@@ -3399,9 +3396,8 @@ function buildCatSvgMarkup() {
             <path d="M10 -24 C20 -26 30 -12 22 -2 C16 4 4 -8 10 -24 Z" fill="var(--cat-spot, #5c3216)"/>
           </g>
         </g>
-        ${hatsAt(0, 0, 0.9)}
-        ${ears}
         ${eyeClosed}${muzzle}${whiskers}${faceGroup}
+        ${hatsAt(0, 0, 0.9)}
       </g>
 
       <g class="zzz" fill="#f6d573" font-family="Cinzel, serif" font-weight="700" opacity="0">
