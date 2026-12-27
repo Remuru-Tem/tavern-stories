@@ -805,7 +805,7 @@ select option{background:#fffdf6;color:var(--ink);}
 .fp-bio { margin: 10px 0 18px; font-size: 14px; line-height: 1.45; color: #444a35; white-space: pre-wrap; }
 .fp-section-title { margin: 18px 0 8px; font-size: 15px; font-weight: 700; color: #3f472d; border-bottom: 1px solid #d5ddc0; padding-bottom: 4px; }
 .fp-empty { font-size: 13px; color: #6c7454; font-style: italic; }
- /* ================= КОТИК ТАВЕРНЫ (АДАПТИВНЫЙ) ================= */
+/* ================= КОТИК ТАВЕРНЫ v3.1 (ПУШИСТЫЙ + АКСЕССУАРЫ + ФИКСЫ) ================= */
 .tavern-cat {
   position: fixed;
   bottom: 4px;
@@ -852,6 +852,7 @@ select option{background:#fffdf6;color:var(--ink);}
   stroke: rgba(61, 40, 23, .22);
   stroke-width: 1.2px;
 }
+
 .tavern-cat .pose { display: none; }
 .tavern-cat.pose-walk .pose-walk { display: block; }
 .tavern-cat.pose-sit .pose-sit { display: block; }
@@ -865,38 +866,67 @@ select option{background:#fffdf6;color:var(--ink);}
 
 .tavern-cat .hat-group { display: none; }
 .tavern-cat[data-hat="wizard"] .hat-wizard { display: block; }
+.tavern-cat[data-hat="bard"] .hat-bard { display: block; }
 .tavern-cat[data-hat="cap"] .hat-cap { display: block; }
 .tavern-cat[data-hat="crown"] .hat-crown { display: block; }
 .tavern-cat[data-hat="flower"] .hat-flower { display: block; }
+.tavern-cat[data-hat="straw"] .hat-straw { display: block; }
+.tavern-cat[data-hat="hood"] .hat-hood { display: block; }
+.tavern-cat[data-hat="bow"] .hat-bow { display: block; }
 
-.tavern-cat .collar-group { display: block; }
-.tavern-cat[data-collar="none"] .collar-group { display: none; }
+.tavern-cat .collar-group { display: none; }
+.tavern-cat[data-collar="red"] .collar-red,
+.tavern-cat[data-collar="green"] .collar-green,
+.tavern-cat[data-collar="gold"] .collar-gold,
+.tavern-cat[data-collar="blue"] .collar-blue,
+.tavern-cat[data-collar="scarf"] .collar-scarf,
+.tavern-cat[data-collar="bandana"] .collar-bandana,
+.tavern-cat[data-collar="bowtie"] .collar-bowtie {
+  display: block;
+}
 
-.cat-eyes { animation: catBlink 4.4s infinite; transform-origin: center; }
+.tavern-cat .face-group { display: none; }
+.tavern-cat[data-face="round"] .face-round { display: block; }
+.tavern-cat[data-face="monocle"] .face-monocle { display: block; }
+.tavern-cat[data-face="eyepatch"] .face-eyepatch { display: block; }
+.tavern-cat[data-face="sunglasses"] .face-sunglasses { display: block; }
+
+/* Моргание и лапы привязаны к локальным координатам (глаза больше не отваливаются) */
+.cat-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: catBlink 4.4s infinite;
+}
 @keyframes catBlink {
   0%, 92%, 100% { transform: scaleY(1); }
-  95% { transform: scaleY(0.1); }
+  95% { transform: scaleY(0.12); }
+}
+.cat-tail {
+  transform-box: fill-box;
+  transform-origin: 80% 90%;
+}
+.cat-leg-fl,
+.cat-leg-br {
+  transform-box: fill-box;
+  transform-origin: 50% 10%;
 }
 
 .tavern-cat.pose-walk:not(.is-crouching):not(.is-windup):not(.is-pouncing):not(.is-landing) .cat-tail {
   animation: catTailWag 1.25s ease-in-out infinite alternate;
-  transform-origin: 38px 86px;
 }
 .tavern-cat.pose-walk:not(.is-crouching):not(.is-windup):not(.is-pouncing):not(.is-landing) .cat-leg-fl {
   animation: catLegStep .55s ease-in-out infinite alternate;
-  transform-origin: 92px 110px;
 }
 .tavern-cat.pose-walk:not(.is-crouching):not(.is-windup):not(.is-pouncing):not(.is-landing) .cat-leg-br {
   animation: catLegStep .55s ease-in-out infinite alternate-reverse;
-  transform-origin: 50px 110px;
 }
 @keyframes catTailWag {
-  0% { transform: rotate(-8deg); }
-  100% { transform: rotate(12deg); }
+  0% { transform: rotate(-7deg); }
+  100% { transform: rotate(11deg); }
 }
 @keyframes catLegStep {
-  0% { transform: rotate(-9deg); }
-  100% { transform: rotate(9deg); }
+  0% { transform: rotate(-8deg); }
+  100% { transform: rotate(8deg); }
 }
 
 .tavern-cat.is-crouching .cat-jumper {
@@ -905,11 +935,10 @@ select option{background:#fffdf6;color:var(--ink);}
 }
 .tavern-cat.is-crouching .cat-tail {
   animation: catCrouchTail .7s ease-in-out infinite alternate !important;
-  transform-origin: 38px 86px;
 }
 @keyframes catCrouchTail {
-  0% { transform: rotate(-14deg); }
-  100% { transform: rotate(10deg); }
+  0% { transform: rotate(-12deg); }
+  100% { transform: rotate(9deg); }
 }
 
 .tavern-cat.is-windup .cat-jumper {
@@ -918,15 +947,14 @@ select option{background:#fffdf6;color:var(--ink);}
 }
 .tavern-cat.is-windup .cat-tail {
   animation: catWindupTail .12s ease-in-out infinite alternate !important;
-  transform-origin: 38px 86px;
 }
 @keyframes catWindupWiggle {
   0% { transform: translate(-1.6%, 7%) scale(1.08, 0.84) rotate(-2deg); }
   100% { transform: translate(1.6%, 7%) scale(1.08, 0.84) rotate(2deg); }
 }
 @keyframes catWindupTail {
-  0% { transform: rotate(-24deg); }
-  100% { transform: rotate(22deg); }
+  0% { transform: rotate(-22deg); }
+  100% { transform: rotate(20deg); }
 }
 
 .tavern-cat.is-pouncing .cat-jumper {
@@ -944,7 +972,7 @@ select option{background:#fffdf6;color:var(--ink);}
 }
 @keyframes catPouncePaws {
   0%, 100% { transform: rotate(0); }
-  45% { transform: rotate(22deg) translateY(-4px); }
+  45% { transform: rotate(20deg); }
 }
 
 .tavern-cat.is-landing .cat-jumper {
@@ -1367,9 +1395,14 @@ body.cat-grass-active * {
     <div id="catCollarChips" class="cosmetic-grid"></div>
   </div>
 
-  <div class="cat-option-line" style="margin-bottom:0;">
+   <div class="cat-option-line">
     <span class="cat-option-label">Шляпка / аксессуар</span>
     <div id="catHatChips" class="cosmetic-grid"></div>
+  </div>
+
+  <div class="cat-option-line" style="margin-bottom:0;">
+    <span class="cat-option-label">Очки / мордочка</span>
+    <div id="catFaceChips" class="cosmetic-grid"></div>
   </div>
 </div>
                         <div class="toggle-row" style="margin-bottom:14px;">
@@ -2662,15 +2695,16 @@ function renderFriendProgress(p) {
     </div>
   `).join('')}</div>`;
 }
- /* =========================================================
-   АНИМИРОВАННЫЙ КОТИК ТАВЕРНЫ (АДАПТИВНЫЙ)
+/* =========================================================
+   АНИМИРОВАННЫЙ КОТИК ТАВЕРНЫ v3.1 (ФИНАЛЬНЫЙ)
    ========================================================= */
 const DEFAULT_CAT_CONFIG = {
   fur: '#d98a4a',
   pattern: 'tabby',
   spotColor: '#5c3417',
   collar: 'red',
-  hat: 'none'
+  hat: 'none',
+  face: 'none'
 };
 
 let catConfig = { ...DEFAULT_CAT_CONFIG };
@@ -2711,23 +2745,37 @@ const CAT_COLLARS = [
   { id: 'red', label: 'Красный с бубенцом', color: '#b83b2a' },
   { id: 'green', label: 'Лесной', color: '#4f6b33' },
   { id: 'gold', label: 'Золотой', color: '#c9922e' },
-  { id: 'blue', label: 'Синий', color: '#3b5f8a' }
+  { id: 'blue', label: 'Синий', color: '#3b5f8a' },
+  { id: 'scarf', label: 'Тёплый шарфик', color: '#b84a39' },
+  { id: 'bandana', label: 'Бандана', color: '#8a2f2f' },
+  { id: 'bowtie', label: 'Бабочка', color: '#6b2fa0' }
 ];
 const CAT_HATS = [
   { id: 'none', label: 'Без шляпы' },
   { id: 'wizard', label: 'Шляпа мага' },
+  { id: 'bard', label: 'Шляпа барда' },
   { id: 'cap', label: 'Колпак таверны' },
   { id: 'crown', label: 'Корона' },
-  { id: 'flower', label: 'Цветок' }
+  { id: 'flower', label: 'Цветок' },
+  { id: 'straw', label: 'Соломенная шляпа' },
+  { id: 'hood', label: 'Капюшон' },
+  { id: 'bow', label: 'Бантик' }
+];
+const CAT_FACES = [
+  { id: 'none', label: 'Без очков' },
+  { id: 'round', label: 'Круглые очки' },
+  { id: 'monocle', label: 'Монокль' },
+  { id: 'eyepatch', label: 'Повязка' },
+  { id: 'sunglasses', label: 'Тёмные очки' }
 ];
 
 function buildCatSvgMarkup() {
   const eyesOpen = `
     <g class="cat-eyes">
-      <ellipse cx="-7" cy="0" rx="3" ry="4.2" fill="#2b1e14"/>
-      <circle cx="-5.8" cy="-1.4" r="1.2" fill="#fff"/>
-      <ellipse cx="7" cy="0" rx="3" ry="4.2" fill="#2b1e14"/>
-      <circle cx="8.2" cy="-1.4" r="1.2" fill="#fff"/>
+      <ellipse cx="-7" cy="0" rx="3.2" ry="4.4" fill="#2b1e14"/>
+      <circle cx="-5.8" cy="-1.5" r="1.25" fill="#fff"/>
+      <ellipse cx="7" cy="0" rx="3.2" ry="4.4" fill="#2b1e14"/>
+      <circle cx="8.2" cy="-1.5" r="1.25" fill="#fff"/>
     </g>`;
   const eyesClosed = `
     <g class="cat-eyes">
@@ -2735,29 +2783,61 @@ function buildCatSvgMarkup() {
       <path d="M3.5 1 Q7 4.5 10.5 1" stroke="#2b1e14" stroke-width="2" fill="none" stroke-linecap="round"/>
     </g>`;
   const noseMouth = `
-    <path d="M-2.4 5 L2.4 5 L0 7.8 Z" fill="#d97a86"/>
-    <path d="M0 7.8 Q-2.8 10.6 -5.5 8.6 M0 7.8 Q2.8 10.6 5.5 8.6" stroke="#5c3417" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <path d="M-2.5 5 L2.5 5 L0 7.9 Z" fill="#d97a86"/>
+    <path d="M0 7.9 Q-2.8 10.7 -5.6 8.7 M0 7.9 Q2.8 10.7 5.6 8.7" stroke="#5c3417" stroke-width="1.2" fill="none" stroke-linecap="round"/>
   `;
   const whiskers = `
-    <g stroke="#fff8e8" stroke-width="1.25" stroke-linecap="round" opacity="0.9" style="filter:drop-shadow(0 0 1px rgba(50,30,10,.55));">
-      <line x1="-15" y1="4" x2="-27" y2="1"/>
-      <line x1="-15" y1="7" x2="-27" y2="8.5"/>
-      <line x1="15" y1="4" x2="27" y2="1"/>
-      <line x1="15" y1="7" x2="27" y2="8.5"/>
+    <g stroke="#fff8e8" stroke-width="1.3" stroke-linecap="round" opacity="0.92" style="filter:drop-shadow(0 0 1px rgba(50,30,10,.55));">
+      <line x1="-15" y1="4" x2="-28" y2="1"/>
+      <line x1="-15" y1="7" x2="-28" y2="8.5"/>
+      <line x1="15" y1="4" x2="28" y2="1"/>
+      <line x1="15" y1="7" x2="28" y2="8.5"/>
     </g>
   `;
   const ears = (fur) => `
-    <path class="cat-part" d="M-15 -10 L-17 -30 L-2 -17 Z" fill="${fur}"/>
-    <path d="M-13 -12.5 L-14.2 -25 L-4 -17 Z" fill="#eb9f9f"/>
-    <path class="cat-part" d="M3 -17 L16 -30 L17 -10 Z" fill="${fur}"/>
-    <path d="M5 -17 L14 -25 L14.5 -13 Z" fill="#eb9f9f"/>
+    <path class="cat-part" d="M-16 -9 L-18 -32 L-2 -17 Z" fill="${fur}"/>
+    <path d="M-13.5 -12 L-14.8 -26 L-4.5 -17 Z" fill="#eb9f9f"/>
+    <path class="cat-part" d="M3 -17 L17 -32 L18 -9 Z" fill="${fur}"/>
+    <path d="M5 -17 L15 -26 L15 -12 Z" fill="#eb9f9f"/>
+    <path d="M-18 -31 L-22 -37 L-16 -34 Z M17 -31 L21 -37 L15 -34 Z" fill="${fur}" opacity="0.9"/>
   `;
+  const cheekFluff = () => `
+    <path class="cat-part" d="M-19 -2 L-28 2 L-21 6 L-27 10 L-17 13 Z" fill="var(--cat-fur)"/>
+    <path class="cat-part" d="M19 -2 L28 2 L21 6 L27 10 L17 13 Z" fill="var(--cat-fur)"/>
+  `;
+
+  const faceGroup = () => `
+    <g class="face-group face-round">
+      <circle cx="-7" cy="0" r="6.2" fill="none" stroke="#3b2a1a" stroke-width="1.6"/>
+      <circle cx="7" cy="0" r="6.2" fill="none" stroke="#3b2a1a" stroke-width="1.6"/>
+      <line x1="-1" y1="0" x2="1" y2="0" stroke="#3b2a1a" stroke-width="1.6"/>
+    </g>
+    <g class="face-group face-monocle">
+      <circle cx="7" cy="0" r="6.8" fill="rgba(255,255,255,.2)" stroke="#c9922e" stroke-width="2"/>
+      <path d="M10 5 Q14 12 12 17" stroke="#c9922e" stroke-width="1.2" fill="none"/>
+    </g>
+    <g class="face-group face-eyepatch">
+      <path d="M1 -5 L13 -5 L11 6 L3 6 Z" fill="#2b211a"/>
+      <path d="M-16 -4 Q-9 -8 2 -5" stroke="#2b211a" stroke-width="1.6" fill="none"/>
+    </g>
+    <g class="face-group face-sunglasses">
+      <path d="M-14 -3 L-2 -3 L-3 4 L-12 4 Z M2 -3 L14 -3 L12 4 L3 4 Z" fill="#1f1a16"/>
+      <line x1="-2" y1="-1" x2="2" y2="-1" stroke="#1f1a16" stroke-width="2"/>
+    </g>
+  `;
+
   const hatsAt = (tx, ty, scale = 1) => `
     <g class="hat-group hat-wizard" transform="translate(${tx} ${ty}) scale(${scale})">
-      <ellipse cx="0" cy="-2" rx="20" ry="5" fill="#3e4d33" stroke="#293522" stroke-width="1.5"/>
+      <ellipse cx="0" cy="-2" rx="21" ry="5.2" fill="#3e4d33" stroke="#293522" stroke-width="1.5"/>
       <path d="M-12 -2 Q-4 -28 3 -34 Q11 -26 12 -2 Z" fill="#4f603c" stroke="#293522" stroke-width="1.5"/>
       <path d="M-9.5 -4 Q0 -10 9.5 -4" stroke="#c9922e" stroke-width="2.4" fill="none"/>
       <polygon points="3,-25 4.8,-21 9,-21 5.6,-18.5 6.8,-14.5 3,-16.8 -0.8,-14.5 0.4,-18.5 -3,-21 1.2,-21" fill="#f6d573"/>
+    </g>
+    <g class="hat-group hat-bard" transform="translate(${tx} ${ty}) scale(${scale})">
+      <ellipse cx="0" cy="-2" rx="20" ry="5" fill="#5c3b24" stroke="#382112" stroke-width="1.4"/>
+      <path d="M-11 -2 Q0 -22 11 -2 Z" fill="#734a2e" stroke="#382112" stroke-width="1.4"/>
+      <path d="M-9 -3 Q0 -6 9 -3" stroke="#c9922e" stroke-width="2" fill="none"/>
+      <path d="M9 -10 Q22 -26 26 -16 Q19 -15 13 -6 Z" fill="#e8c87a" stroke="#9a6f1c" stroke-width="1"/>
     </g>
     <g class="hat-group hat-cap" transform="translate(${tx} ${ty}) scale(${scale})">
       <path d="M-14 0 Q-15 -14 0 -15 Q15 -14 14 0 Z" fill="#8c4a27" stroke="#4f2813" stroke-width="1.5"/>
@@ -2778,14 +2858,51 @@ function buildCatSvgMarkup() {
         <circle cx="0" cy="0" r="2.5" fill="#f6d573"/>
       </g>
     </g>
-  `;
-  const collarAt = (x, y, rot) => `
-    <g class="collar-group" transform="translate(${x} ${y}) rotate(${rot})">
-      <path d="M-13 -3 Q0 5 13 -3" stroke="var(--collar-color)" stroke-width="6.5" fill="none" stroke-linecap="round" style="filter:drop-shadow(0 1px 1px rgba(0,0,0,.25));"/>
-      <circle class="collar-bell" cx="0" cy="5.5" r="5" fill="#f6d573" stroke="#8a621c" stroke-width="1.4"/>
-      <circle class="collar-bell" cx="-1.4" cy="4" r="1.4" fill="#fff8d6"/>
+    <g class="hat-group hat-straw" transform="translate(${tx} ${ty}) scale(${scale})">
+      <ellipse cx="0" cy="-2" rx="24" ry="6" fill="#e8c87a" stroke="#9a7b34" stroke-width="1.4"/>
+      <path d="M-11 -2 Q0 -17 11 -2 Z" fill="#d9b35c" stroke="#9a7b34" stroke-width="1.4"/>
+      <path d="M-10.5 -3 Q0 1 10.5 -3" stroke="#b83b2a" stroke-width="2.2" fill="none"/>
+    </g>
+    <g class="hat-group hat-hood" transform="translate(${tx} ${ty}) scale(${scale})">
+      <path d="M-19 6 Q-21 -19 0 -22 Q21 -19 19 6 Q12 -2 0 -3 Q-12 -2 -19 6 Z" fill="#4f603c" stroke="#2e3a23" stroke-width="1.5"/>
+    </g>
+    <g class="hat-group hat-bow" transform="translate(${tx} ${ty}) scale(${scale})">
+      <g transform="translate(10 -14) rotate(18)">
+        <path d="M0 0 L-9 -6 L-9 6 Z" fill="#c9403a" stroke="#7a201c" stroke-width="1"/>
+        <path d="M0 0 L9 -6 L9 6 Z" fill="#c9403a" stroke="#7a201c" stroke-width="1"/>
+        <circle cx="0" cy="0" r="3" fill="#e86b64" stroke="#7a201c" stroke-width="1"/>
+      </g>
     </g>
   `;
+
+  const collarAt = (x, y, rot, variant = 'red') => {
+    if (variant === 'scarf') {
+      return `<g class="collar-group collar-scarf" transform="translate(${x} ${y}) rotate(${rot})">
+        <path d="M-14 -2 Q0 7 14 -2" stroke="#b84a39" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M10 2 L16 15 L9 16 Z" fill="#b84a39" stroke="#6e251a" stroke-width="1.2"/>
+      </g>`;
+    }
+    if (variant === 'bandana') {
+      return `<g class="collar-group collar-bandana" transform="translate(${x} ${y}) rotate(${rot})">
+        <path d="M-14 -2 Q0 7 14 -2 L0 11 Z" fill="#8a2f2f" stroke="#521515" stroke-width="1.2"/>
+      </g>`;
+    }
+    if (variant === 'bowtie') {
+      return `<g class="collar-group collar-bowtie" transform="translate(${x} ${y}) rotate(${rot})">
+        <path d="M0 3 L-10 -2 L-10 8 Z" fill="#6b2fa0" stroke="#3d175e" stroke-width="1"/>
+        <path d="M0 3 L10 -2 L10 8 Z" fill="#6b2fa0" stroke="#3d175e" stroke-width="1"/>
+        <circle cx="0" cy="3" r="2.4" fill="#9b6ad1"/>
+      </g>`;
+    }
+    const colMap = { red: '#b83b2a', green: '#4f6b33', gold: '#c9922e', blue: '#3b5f8a' };
+    const c = colMap[variant] || colMap.red;
+    return `<g class="collar-group collar-${variant}" transform="translate(${x} ${y}) rotate(${rot})">
+      <path d="M-13 -3 Q0 5 13 -3" stroke="${c}" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+      <circle cx="0" cy="5.5" r="5" fill="#f6d573" stroke="#8a621c" stroke-width="1.4"/>
+      <circle cx="-1.4" cy="4" r="1.4" fill="#fff8d6"/>
+    </g>`;
+  };
+
   const pawSock = (x, y, w = 11.5, h = 24) => `
     <rect class="cat-part cat-leg" x="${x}" y="${y}" width="${w}" height="${h}" rx="${w/2}" fill="var(--cat-fur)"/>
     <rect class="cat-paw-sock" x="${x}" y="${y + h - 8}" width="${w}" height="8" rx="${w/2}" fill="var(--cat-belly)"/>
@@ -2793,136 +2910,210 @@ function buildCatSvgMarkup() {
   `;
 
   return `
-  <svg viewBox="0 0 160 130" xmlns="http://www.w3.org/2000/svg" class="cat-svg-inner">
+  <svg viewBox="0 0 170 135" xmlns="http://www.w3.org/2000/svg" class="cat-svg-inner">
     <defs>
       <clipPath id="clipBodyWalk">
-        <path d="M36 88 C34 64 52 56 78 56 C102 56 114 64 114 82 C114 96 96 104 74 104 C50 104 38 98 36 88 Z"/>
+        <path d="M36 90 C34 64 54 56 80 56 C104 56 118 64 118 84 C118 98 98 106 76 106 C52 106 38 100 36 90 Z"/>
       </clipPath>
-      <clipPath id="clipHeadWalk">
-        <ellipse cx="0" cy="0" rx="21" ry="18.5"/>
-      </clipPath>
+      <clipPath id="clipHeadWalk"><ellipse cx="0" cy="0" rx="21" ry="18.5"/></clipPath>
       <clipPath id="clipBodySit">
-        <path d="M48 94 C44 68 56 50 76 50 C96 50 108 68 104 94 C102 106 90 110 76 110 C62 110 50 106 48 94 Z"/>
+        <path d="M46 96 C42 68 56 50 76 50 C96 50 110 68 106 96 C104 108 90 112 76 112 C62 112 48 108 46 96 Z"/>
       </clipPath>
-      <clipPath id="clipHeadSit">
-        <ellipse cx="0" cy="0" rx="21" ry="18.5"/>
-      </clipPath>
+      <clipPath id="clipHeadSit"><ellipse cx="0" cy="0" rx="21" ry="18.5"/></clipPath>
       <clipPath id="clipBodyCurl">
-        <path d="M38 92 C36 70 54 58 82 58 C110 58 126 72 124 92 C122 106 104 112 80 112 C56 112 40 106 38 92 Z"/>
+        <path d="M36 94 C34 70 54 58 82 58 C112 58 128 72 126 94 C124 108 104 114 80 114 C56 114 38 108 36 94 Z"/>
       </clipPath>
-      <clipPath id="clipHeadCurl">
-        <ellipse cx="0" cy="0" rx="20" ry="17.5"/>
-      </clipPath>
+      <clipPath id="clipHeadCurl"><ellipse cx="0" cy="0" rx="20" ry="17.5"/></clipPath>
     </defs>
 
     <!-- ПОЗА 1: ХОДЬБА -->
     <g class="pose pose-walk">
-      <ellipse cx="80" cy="116" rx="46" ry="5.5" fill="rgba(30,20,10,.22)"/>
-      <path class="cat-part cat-tail" d="M40 84 C16 78 10 54 22 36 C28 27 39 28 38 38" fill="none" stroke="var(--cat-fur)" stroke-width="11" stroke-linecap="round"/>
-      <g class="cat-leg-br" style="transform-origin:50px 110px;">${pawSock(44, 86, 11, 24)}</g>
-      ${pawSock(58, 86, 11, 24)}
-      <path class="cat-part" d="M36 88 C34 64 52 56 78 56 C102 56 114 64 114 82 C114 96 96 104 74 104 C50 104 38 98 36 88 Z" fill="var(--cat-fur)"/>
-      <g clip-path="url(#clipBodyWalk)">
-        <ellipse cx="96" cy="88" rx="20" ry="15" fill="var(--cat-belly)" opacity="0.35"/>
-        <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="6.5" fill="none" stroke-linecap="round" opacity="0.8">
-          <path d="M46 58 Q42 74 46 94"/><path d="M62 55 Q58 74 62 98"/><path d="M78 55 Q75 74 78 98"/><path d="M94 58 Q91 74 94 94"/>
+      <ellipse cx="80" cy="118" rx="48" ry="5.5" fill="rgba(30,20,10,.22)"/>
+      <g class="cat-tail">
+        <path class="cat-part" d="M44 86 C18 86 4 64 12 38 C16 25 29 22 35 31 C39 22 48 26 43 38 C39 50 46 68 56 76 Z" fill="var(--cat-fur)"/>
+        <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.8">
+          <path d="M18 78 L32 82"/><path d="M11 63 L24 65"/><path d="M12 47 L23 48"/>
         </g>
-        <g class="pat-group pat-spots" fill="var(--cat-spot)" opacity="0.85">
-          <ellipse cx="54" cy="76" rx="12" ry="9"/><ellipse cx="82" cy="82" rx="14" ry="10"/><ellipse cx="68" cy="64" rx="8" ry="6"/>
+        <circle cx="24" cy="34" r="7.5" fill="var(--cat-belly)" opacity="0.85"/>
+      </g>
+      <g class="cat-leg-br">${pawSock(44, 88, 12, 24)}</g>
+      ${pawSock(60, 88, 12, 24)}
+      <path class="cat-part" d="M36 90 C34 64 54 56 80 56 C104 56 118 64 118 84 C118 98 98 106 76 106 C52 106 38 100 36 90 Z" fill="var(--cat-fur)"/>
+      <g clip-path="url(#clipBodyWalk)">
+        <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="6.2" fill="none" stroke-linecap="round" opacity="0.82">
+          <path d="M48 58 Q42 74 46 96"/><path d="M62 55 Q56 74 60 100"/><path d="M76 54 Q72 72 75 98"/><path d="M90 56 Q88 72 92 94"/><path d="M103 61 Q105 74 101 88"/>
+        </g>
+        <g class="pat-group pat-spots" fill="var(--cat-spot)" opacity="0.86">
+          <path d="M50 66 C44 62 37 68 39 76 C41 83 49 86 55 81 C60 76 57 68 50 66 Z"/>
+          <path d="M77 77 C70 74 64 80 67 88 C70 95 79 96 84 90 C88 85 84 79 77 77 Z"/>
+          <path d="M65 59 C59 57 55 63 59 67 C63 71 69 66 65 59 Z"/>
+          <path d="M96 66 C92 64 88 69 91 73 C94 77 99 74 96 66 Z"/>
+        </g>
+        <g class="pat-group pat-calico">
+          <path d="M44 70 C37 68 34 77 40 83 C46 89 54 84 53 76 C52 70 49 71 44 70 Z" fill="var(--cat-spot)" opacity="0.9"/>
+          <path d="M72 92 C66 90 61 96 67 101 C73 106 81 99 76 93 Z" fill="var(--cat-spot)" opacity="0.9"/>
+          <path d="M66 66 C61 64 59 70 64 74 C69 77 73 71 66 66 Z" fill="var(--cat-belly)"/>
+          <path d="M85 68 C80 66 77 72 82 77 C88 82 93 74 85 68 Z" fill="var(--cat-belly)"/>
         </g>
         <g class="pat-group pat-tuxedo">
-          <ellipse cx="96" cy="88" rx="22" ry="16" fill="var(--cat-belly)"/>
-          <ellipse cx="108" cy="72" rx="12" ry="14" fill="var(--cat-belly)"/>
-        </g>
-        <g class="pat-group pat-calico" opacity="0.92">
-          <ellipse cx="52" cy="72" rx="16" ry="14" fill="var(--cat-spot)"/><ellipse cx="86" cy="78" rx="15" ry="13" fill="var(--cat-belly)"/><ellipse cx="74" cy="96" rx="12" ry="8" fill="var(--cat-spot)"/>
+          <path d="M80 86 C76 78 84 68 96 69 C105 70 110 79 105 88 C100 97 85 96 80 86 Z" fill="var(--cat-belly)"/>
+          <path d="M98 66 C103 61 112 65 111 73 C110 79 101 79 98 66 Z" fill="var(--cat-belly)"/>
         </g>
       </g>
-      <g class="cat-leg-fl" style="transform-origin:92px 110px;">${pawSock(86, 86, 12, 24)}</g>
-      ${pawSock(100, 86, 12, 24)}
-      ${collarAt(111, 70, 18)}
-      <g transform="translate(120 52)">
+      <path class="cat-part" d="M94 66 L100 78 L108 70 L112 82 L102 85 L96 76 Z" fill="var(--cat-belly)"/>
+      <g class="cat-leg-fl">${pawSock(88, 88, 12.5, 24)}</g>
+      ${pawSock(102, 88, 12.5, 24)}
+      ${collarAt(112, 72, 18, catConfig.collar)}
+      <g transform="translate(122 54)">
         ${ears('var(--cat-fur)')}
+        ${cheekFluff()}
         <ellipse class="cat-part" cx="0" cy="0" rx="21" ry="18.5" fill="var(--cat-fur)"/>
         <g clip-path="url(#clipHeadWalk)">
-          <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="0.85">
-            <path d="M-5 -18 L-4 -10 M0 -19 L0 -10 M5 -18 L4 -10"/><path d="M-21 -2 L-14 -1 M-21 3 L-14 3 M21 -2 L14 -1 M21 3 L14 3"/>
+          <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.85">
+            <path d="M-7 -14 L-3 -8 L0 -12 L3 -8 L7 -14"/>
+            <path d="M-21 -1 L-14 0 M-21 4 L-14 4 M21 -1 L14 0 M21 4 L14 4"/>
           </g>
-          <g class="pat-group pat-spots" fill="var(--cat-spot)" opacity="0.85"><ellipse cx="-8" cy="-11" rx="8" ry="6"/></g>
-          <g class="pat-group pat-tuxedo"><ellipse cx="0" cy="10" rx="13" ry="11" fill="var(--cat-belly)"/></g>
-          <g class="pat-group pat-calico" opacity="0.9"><ellipse cx="11" cy="-8" rx="10" ry="9" fill="var(--cat-spot)"/></g>
+          <g class="pat-group pat-spots" fill="var(--cat-spot)" opacity="0.85">
+            <path d="M-14 -14 C-19 -10 -14 -3 -8 -5 C-3 -7 -6 -16 -14 -14 Z"/>
+            <path d="M11 5 C6 5 6 12 11 12 C16 12 16 5 11 5 Z"/>
+          </g>
+          <g class="pat-group pat-tuxedo">
+            <path d="M-12 8 C-12 2 12 2 12 8 C12 16 -12 16 -12 8 Z" fill="var(--cat-belly)"/>
+          </g>
+          <g class="pat-group pat-calico" opacity="0.9">
+            <path d="M6 -17 C13 -19 19 -10 14 -3 C10 1 3 -6 6 -17 Z" fill="var(--cat-spot)"/>
+            <path d="M-12 4 C-18 6 -16 14 -8 12 C-2 10 -6 4 -12 4 Z" fill="var(--cat-belly)"/>
+          </g>
         </g>
-        ${eyesOpen}${noseMouth}${whiskers}${hatsAt(0, -14, 1)}
+        ${eyesOpen}${noseMouth}${whiskers}
+        ${faceGroup()}
+        ${hatsAt(0, -14, 1)}
       </g>
     </g>
 
     <!-- ПОЗА 2: СИДИТ -->
     <g class="pose pose-sit">
-      <ellipse cx="76" cy="116" rx="36" ry="5.5" fill="rgba(30,20,10,.22)"/>
-      <path class="cat-part cat-tail" d="M94 94 C120 94 126 74 114 62" fill="none" stroke="var(--cat-fur)" stroke-width="10.5" stroke-linecap="round"/>
-      <path class="cat-part" d="M48 94 C44 68 56 50 76 50 C96 50 108 68 104 94 C102 106 90 110 76 110 C62 110 50 106 48 94 Z" fill="var(--cat-fur)"/>
+      <ellipse cx="76" cy="118" rx="38" ry="5.5" fill="rgba(30,20,10,.22)"/>
+      <g class="cat-tail">
+        <path class="cat-part" d="M92 96 C122 100 134 78 124 58 C118 46 104 48 108 60 C112 72 104 86 88 86 Z" fill="var(--cat-fur)"/>
+        <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="4.2" stroke-linecap="round" fill="none" opacity="0.8">
+          <path d="M102 92 L105 82"/><path d="M116 88 L111 79"/><path d="M124 76 L116 71"/>
+        </g>
+        <circle cx="122" cy="58" r="7.5" fill="var(--cat-belly)" opacity="0.85"/>
+      </g>
+      <path class="cat-part" d="M46 96 C42 68 56 50 76 50 C96 50 110 68 106 96 C104 108 90 112 76 112 C62 112 48 108 46 96 Z" fill="var(--cat-fur)"/>
       <g clip-path="url(#clipBodySit)">
-        <ellipse cx="76" cy="92" rx="18" ry="16" fill="var(--cat-belly)" opacity="0.35"/>
-        <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="6.5" fill="none" stroke-linecap="round" opacity="0.8">
-          <path d="M56 54 Q52 76 56 106"/><path d="M70 52 Q68 76 70 108"/><path d="M84 54 Q86 76 84 106"/>
+        <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.82">
+          <path d="M55 60 C50 72 50 86 54 99"/>
+          <path d="M62 53 C58 64 58 73 61 81"/>
+          <path d="M97 60 C102 72 102 86 98 99"/>
+          <path d="M90 53 C94 64 94 73 91 81"/>
+          <path d="M57 94 C60 100 60 104 58 108"/>
+          <path d="M95 94 C92 100 92 104 94 108"/>
         </g>
-        <g class="pat-group pat-spots" fill="var(--cat-spot)" opacity="0.85">
-          <ellipse cx="60" cy="78" rx="12" ry="10"/><ellipse cx="88" cy="86" rx="12" ry="9"/>
+        <g class="pat-group pat-spots" fill="var(--cat-spot)" opacity="0.86">
+          <path d="M52 72 C45 72 43 82 50 89 C57 95 65 88 60 80 C58 74 56 72 52 72 Z"/>
+          <path d="M92 77 C85 75 81 84 88 90 C95 96 103 90 98 81 C96 78 95 78 92 77 Z"/>
+          <path d="M68 100 C63 98 61 104 67 107 C73 110 77 104 68 100 Z"/>
+          <path d="M60 58 C56 56 53 60 57 63 C61 66 65 62 60 58 Z"/>
         </g>
-        <g class="pat-group pat-tuxedo"><ellipse cx="76" cy="88" rx="20" ry="22" fill="var(--cat-belly)"/></g>
-        <g class="pat-group pat-calico" opacity="0.92">
-          <ellipse cx="60" cy="80" rx="15" ry="16" fill="var(--cat-spot)"/><ellipse cx="90" cy="92" rx="13" ry="12" fill="var(--cat-belly)"/>
+        <g class="pat-group pat-calico">
+          <path d="M47 82 C40 80 39 93 48 99 C57 105 65 96 58 88 C55 84 52 84 47 82 Z" fill="var(--cat-spot)" opacity="0.9"/>
+          <path d="M86 61 C81 57 75 64 80 70 C85 76 93 70 86 61 Z" fill="var(--cat-spot)" opacity="0.9"/>
+          <path d="M85 88 C80 86 78 94 85 99 C92 103 96 94 85 88 Z" fill="var(--cat-belly)"/>
+          <path d="M62 96 C57 96 57 104 64 107 C71 109 71 98 62 96 Z" fill="var(--cat-belly)"/>
+        </g>
+        <g class="pat-group pat-tuxedo">
+          <path d="M76 66 C65 66 61 78 64 91 C67 101 77 107 87 100 C95 94 93 76 86 70 C82 66 80 66 76 66 Z" fill="var(--cat-belly)"/>
         </g>
       </g>
-      ${pawSock(62, 86, 12, 24)}
-      ${pawSock(80, 86, 12, 24)}
-      ${collarAt(76, 56, 0)}
-      <g transform="translate(76 38)">
+      <path class="cat-part" d="M64 58 L72 72 L80 60 L88 72 L94 58 Z" fill="var(--cat-belly)"/>
+      ${pawSock(62, 88, 12, 24)}
+      ${pawSock(80, 88, 12, 24)}
+      ${collarAt(76, 58, 0, catConfig.collar)}
+      <g transform="translate(76 40)">
         ${ears('var(--cat-fur)')}
+        ${cheekFluff()}
         <ellipse class="cat-part" cx="0" cy="0" rx="21" ry="18.5" fill="var(--cat-fur)"/>
         <g clip-path="url(#clipHeadSit)">
-          <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="0.85">
-            <path d="M-5 -18 L-4 -10 M0 -19 L0 -10 M5 -18 L4 -10"/>
+          <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.85">
+            <path d="M-7 -14 L-3 -8 L0 -12 L3 -8 L7 -14"/>
+            <path d="M-21 -1 L-14 0 M-21 4 L-14 4 M21 -1 L14 0 M21 4 L14 4"/>
           </g>
-          <g class="pat-group pat-spots" fill="var(--cat-spot)" opacity="0.85"><ellipse cx="-8" cy="-11" rx="8" ry="6"/></g>
-          <g class="pat-group pat-tuxedo"><ellipse cx="0" cy="10" rx="13" ry="11" fill="var(--cat-belly)"/></g>
-          <g class="pat-group pat-calico" opacity="0.9"><ellipse cx="11" cy="-8" rx="10" ry="9" fill="var(--cat-spot)"/></g>
+          <g class="pat-group pat-spots" fill="var(--cat-spot)" opacity="0.85">
+            <path d="M-14 -14 C-19 -10 -14 -3 -8 -5 C-3 -7 -6 -16 -14 -14 Z"/>
+            <path d="M11 5 C6 5 6 12 11 12 C16 12 16 5 11 5 Z"/>
+          </g>
+          <g class="pat-group pat-tuxedo">
+            <path d="M-12 8 C-12 2 12 2 12 8 C12 16 -12 16 -12 8 Z" fill="var(--cat-belly)"/>
+          </g>
+          <g class="pat-group pat-calico" opacity="0.9">
+            <path d="M6 -17 C13 -19 19 -10 14 -3 C10 1 3 -6 6 -17 Z" fill="var(--cat-spot)"/>
+            <path d="M-12 4 C-18 6 -16 14 -8 12 C-2 10 -6 4 -12 4 Z" fill="var(--cat-belly)"/>
+          </g>
         </g>
-        ${eyesOpen}${noseMouth}${whiskers}${hatsAt(0, -14, 1)}
+        ${eyesOpen}${noseMouth}${whiskers}
+        ${faceGroup()}
+        ${hatsAt(0, -14, 1)}
       </g>
     </g>
 
     <!-- ПОЗА 3: КЛУБОЧЕК -->
     <g class="pose pose-curl">
-      <ellipse cx="80" cy="112" rx="45" ry="6" fill="rgba(30,20,10,.22)"/>
-      <path class="cat-part" d="M38 92 C36 70 54 58 82 58 C110 58 126 72 124 92 C122 106 104 112 80 112 C56 112 40 106 38 92 Z" fill="var(--cat-fur)"/>
+      <ellipse cx="82" cy="114" rx="48" ry="6" fill="rgba(30,20,10,.22)"/>
+      <path class="cat-part" d="M36 94 C34 70 54 58 82 58 C112 58 128 72 126 94 C124 108 104 114 80 114 C56 114 38 108 36 94 Z" fill="var(--cat-fur)"/>
       <g clip-path="url(#clipBodyCurl)">
-        <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="6.5" fill="none" stroke-linecap="round" opacity="0.8">
-          <path d="M62 60 Q70 76 68 104"/><path d="M82 58 Q88 76 86 106"/><path d="M102 66 Q106 82 102 102"/>
+        <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.82">
+          <path d="M52 68 C64 60 78 60 90 68"/>
+          <path d="M48 82 C64 72 84 72 100 82"/>
+          <path d="M58 98 C74 88 94 88 110 98"/>
+          <path d="M88 62 C96 68 100 76 98 86"/>
         </g>
-        <g class="pat-group pat-spots" fill="var(--cat-spot)" opacity="0.85">
-          <ellipse cx="92" cy="76" rx="14" ry="10"/><ellipse cx="68" cy="94" rx="12" ry="9"/>
+        <g class="pat-group pat-spots" fill="var(--cat-spot)" opacity="0.86">
+          <path d="M86 68 C75 64 67 74 74 82 C81 90 95 86 95 76 C95 70 92 70 86 68 Z"/>
+          <path d="M58 90 C51 88 47 96 54 102 C61 108 69 100 62 94 Z"/>
+          <path d="M104 88 C97 86 93 94 100 99 C107 104 113 96 104 88 Z"/>
+          <path d="M72 102 C67 100 65 106 70 109 C76 112 79 106 72 102 Z"/>
         </g>
-        <g class="pat-group pat-tuxedo"><ellipse cx="70" cy="96" rx="20" ry="14" fill="var(--cat-belly)"/></g>
-        <g class="pat-group pat-calico" opacity="0.92">
-          <ellipse cx="96" cy="76" rx="16" ry="12" fill="var(--cat-spot)"/><ellipse cx="66" cy="94" rx="15" ry="11" fill="var(--cat-belly)"/>
+        <g class="pat-group pat-calico">
+          <path d="M88 64 C77 62 67 72 76 82 C85 92 101 84 99 72 C98 66 94 65 88 64 Z" fill="var(--cat-spot)" opacity="0.9"/>
+          <path d="M56 88 C49 88 47 98 56 102 C65 106 71 96 62 90 Z" fill="var(--cat-belly)"/>
+          <path d="M104 86 C97 86 95 94 102 98 C109 102 113 92 104 86 Z" fill="var(--cat-spot)" opacity="0.9"/>
+        </g>
+        <g class="pat-group pat-tuxedo">
+          <path d="M54 94 C47 92 43 102 52 108 C61 114 73 108 66 100 C63 96 58 95 54 94 Z" fill="var(--cat-belly)"/>
         </g>
       </g>
-      <path class="cat-part cat-tail" d="M118 90 C122 108 90 116 56 108 C46 105 42 98 46 93" fill="none" stroke="var(--cat-fur)" stroke-width="10.5" stroke-linecap="round"/>
-      <ellipse class="cat-paw-sock" cx="42" cy="104" rx="8" ry="5" fill="var(--cat-belly)"/>
-      <ellipse class="cat-paw-sock" cx="56" cy="106" rx="8" ry="5" fill="var(--cat-belly)"/>
-      ${collarAt(68, 96, 35)}
-      <g transform="translate(50 86) rotate(-12)">
+      <g class="cat-tail">
+        <path class="cat-part" d="M120 92 C126 112 90 120 54 112 C42 109 36 101 42 94 C48 96 50 102 58 104 C82 110 108 104 110 88 Z" fill="var(--cat-fur)"/>
+        <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="4.2" stroke-linecap="round" fill="none" opacity="0.8">
+          <path d="M108 103 L106 113"/><path d="M92 108 L92 118"/><path d="M74 109 L74 119"/>
+        </g>
+        <circle cx="44" cy="96" r="7" fill="var(--cat-belly)" opacity="0.85"/>
+      </g>
+      <ellipse class="cat-paw-sock" cx="40" cy="106" rx="8" ry="5" fill="var(--cat-belly)"/>
+      <ellipse class="cat-paw-sock" cx="54" cy="108" rx="8" ry="5" fill="var(--cat-belly)"/>
+      ${collarAt(68, 98, 35, catConfig.collar)}
+      <g transform="translate(48 88) rotate(-12)">
         ${ears('var(--cat-fur)')}
+        ${cheekFluff()}
         <ellipse class="cat-part" cx="0" cy="0" rx="20" ry="17.5" fill="var(--cat-fur)"/>
         <g clip-path="url(#clipHeadCurl)">
-          <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.85">
-            <path d="M-4 -17 L-3 -10 M0 -18 L0 -10 M4 -17 L3 -10"/>
+          <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="2.8" stroke-linecap="round" fill="none" opacity="0.85">
+            <path d="M-6 -13 L-2 -8 L0 -11 L2 -8 L6 -13"/>
+            <path d="M-19 -1 L-13 0 M19 -1 L13 0"/>
           </g>
-          <g class="pat-group pat-spots" fill="var(--cat-spot)" opacity="0.85"><ellipse cx="-7" cy="-10" rx="7" ry="5"/></g>
-          <g class="pat-group pat-calico" opacity="0.9"><ellipse cx="10" cy="-8" rx="9" ry="8" fill="var(--cat-spot)"/></g>
+          <g class="pat-group pat-spots" fill="var(--cat-spot)" opacity="0.85">
+            <path d="M-13 -13 C-18 -9 -13 -3 -7 -5 C-2 -7 -5 -15 -13 -13 Z"/>
+            <path d="M10 4 C5 4 5 11 10 11 C15 11 15 4 10 4 Z"/>
+          </g>
+          <g class="pat-group pat-calico" opacity="0.9">
+            <path d="M6 -16 C12 -18 18 -9 13 -3 C9 1 2 -6 6 -16 Z" fill="var(--cat-spot)"/>
+          </g>
         </g>
-        ${eyesClosed}${noseMouth}${whiskers}${hatsAt(0, -13, 0.95)}
+        ${eyesClosed}${noseMouth}${whiskers}
+        ${faceGroup()}
+        ${hatsAt(0, -13, 0.95)}
       </g>
       <g class="zzz" fill="#f6d573" font-family="Cinzel, serif" font-weight="700" opacity="0">
         <text x="84" y="54" font-size="14">z</text>
@@ -2943,6 +3134,7 @@ function applyCatAppearance() {
   el.dataset.collar = catConfig.collar || 'none';
   el.dataset.pattern = catConfig.pattern || 'none';
   el.dataset.hat = catConfig.hat || 'none';
+  el.dataset.face = catConfig.face || 'none';
 }
 
 function mountCatIfNeeded() {
@@ -2995,6 +3187,13 @@ function syncCatCustomizationUI() {
   document.getElementById('catHatChips').innerHTML = CAT_HATS.map(h => `
     <button type="button" class="cosmetic-chip ${catConfig.hat === h.id ? 'selected' : ''}" data-cat-hat="${h.id}">${h.label}</button>
   `).join('');
+
+  const faceBox = document.getElementById('catFaceChips');
+  if (faceBox) {
+    faceBox.innerHTML = CAT_FACES.map(f => `
+      <button type="button" class="cosmetic-chip ${catConfig.face === f.id ? 'selected' : ''}" data-cat-face="${f.id}">${f.label}</button>
+    `).join('');
+  }
 }
 
 document.addEventListener('click', e => {
@@ -3007,7 +3206,9 @@ document.addEventListener('click', e => {
   const colBtn = e.target.closest('[data-cat-collar]');
   if (colBtn) { catConfig.collar = colBtn.dataset.catCollar; syncCatCustomizationUI(); saveCatConfig(); return; }
   const hatBtn = e.target.closest('[data-cat-hat]');
-  if (hatBtn) { catConfig.hat = hatBtn.dataset.catHat; syncCatCustomizationUI(); saveCatConfig(); }
+  if (hatBtn) { catConfig.hat = hatBtn.dataset.catHat; syncCatCustomizationUI(); saveCatConfig(); return; }
+  const faceBtn = e.target.closest('[data-cat-face]');
+  if (faceBtn) { catConfig.face = faceBtn.dataset.catFace; syncCatCustomizationUI(); saveCatConfig(); }
 });
 
 document.addEventListener('input', e => {
