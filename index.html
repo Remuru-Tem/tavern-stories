@@ -805,26 +805,26 @@ select option{background:#fffdf6;color:var(--ink);}
 .fp-bio { margin: 10px 0 18px; font-size: 14px; line-height: 1.45; color: #444a35; white-space: pre-wrap; }
 .fp-section-title { margin: 18px 0 8px; font-size: 15px; font-weight: 700; color: #3f472d; border-bottom: 1px solid #d5ddc0; padding-bottom: 4px; }
 .fp-empty { font-size: 13px; color: #6c7454; font-style: italic; }
-/* ================= КОТИК ТАВЕРНЫ v5 (РЕАЛИСТИЧНЫЙ) ================= */
+/* ================= КОТИК ТАВЕРНЫ v6 (РЕАЛИСТИЧНЫЙ) ================= */
 .tavern-cat {
   position: fixed;
   bottom: 4px;
   left: 0;
-  width: clamp(140px, min(18vw, 28vh), 330px);
-  aspect-ratio: 210 / 155;
+  width: clamp(140px, min(18vw, 28vh), 340px);
+  aspect-ratio: 240 / 170;
   height: auto;
   z-index: 45;
   pointer-events: auto;
   cursor: pointer;
   will-change: transform;
   user-select: none;
-  filter: drop-shadow(0 6px 10px rgba(0,0,0,.28));
+  filter: drop-shadow(0 8px 14px rgba(0,0,0,.32));
   --cat-fur: #c87d3f;
-  --cat-fur-dark: #875124;
-  --cat-fur-light: #e39d62;
+  --cat-fur-dark: #7d4b21;
+  --cat-fur-light: #e6a56b;
   --cat-spot: #4d2c16;
-  --cat-spot-dark: #2e190b;
-  --cat-belly: #f8eedb;
+  --cat-spot-dark: #2b170a;
+  --cat-belly: #fbf2e3;
   --collar-color: #9e2a22;
 }
 .tavern-cat .cat-flip {
@@ -846,10 +846,9 @@ select option{background:#fffdf6;color:var(--ink);}
   display: block;
 }
 .cat-part {
-  paint-order: stroke fill;
-  stroke: rgba(45, 26, 12, .32);
-  stroke-width: 1.6px;
-  stroke-linejoin: round;
+  stroke: rgba(35, 18, 6, .16);
+  stroke-width: 0.8px;
+  paint-order: fill;
 }
 .cat-fur-strand {
   fill: none;
@@ -897,49 +896,49 @@ select option{background:#fffdf6;color:var(--ink);}
 .cat-eyes {
   transform-box: fill-box;
   transform-origin: center;
-  animation: catBlink 4.8s infinite;
+  animation: catBlink 5s infinite;
 }
 @keyframes catBlink {
-  0%, 91%, 100% { transform: scaleY(1); }
-  95% { transform: scaleY(0.12); }
+  0%, 93%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
 }
 .cat-tail {
   transform-box: fill-box;
-  transform-origin: 80% 90%;
+  transform-origin: 82% 88%;
 }
 .cat-leg-fl,
 .cat-leg-br {
   transform-box: fill-box;
-  transform-origin: 50% 15%;
+  transform-origin: 50% 12%;
 }
 
 .tavern-cat.pose-walk:not(.is-crouching):not(.is-windup):not(.is-pouncing):not(.is-landing) .cat-tail {
-  animation: catTailWag 1.35s ease-in-out infinite alternate;
+  animation: catTailWag 1.4s ease-in-out infinite alternate;
 }
 .tavern-cat.pose-walk:not(.is-crouching):not(.is-windup):not(.is-pouncing):not(.is-landing) .cat-leg-fl {
-  animation: catLegStep .55s ease-in-out infinite alternate;
+  animation: catLegStep .58s ease-in-out infinite alternate;
 }
 .tavern-cat.pose-walk:not(.is-crouching):not(.is-windup):not(.is-pouncing):not(.is-landing) .cat-leg-br {
-  animation: catLegStep .55s ease-in-out infinite alternate-reverse;
+  animation: catLegStep .58s ease-in-out infinite alternate-reverse;
 }
 @keyframes catTailWag {
   0% { transform: rotate(-6deg); }
   100% { transform: rotate(9deg); }
 }
 @keyframes catLegStep {
-  0% { transform: rotate(-8deg); }
-  100% { transform: rotate(8deg); }
+  0% { transform: rotate(-7deg); }
+  100% { transform: rotate(7deg); }
 }
 
 .tavern-cat.is-crouching .cat-jumper {
-  transform: translateY(6%) scale(1.04, 0.9);
-  transition: transform .32s cubic-bezier(.3,.9,.4,1);
+  transform: translateY(6%) scale(1.04, 0.88);
+  transition: transform .34s cubic-bezier(.3,.9,.4,1);
 }
 .tavern-cat.is-crouching .cat-tail {
   animation: catCrouchTail .7s ease-in-out infinite alternate !important;
 }
 @keyframes catCrouchTail {
-  0% { transform: rotate(-11deg); }
+  0% { transform: rotate(-10deg); }
   100% { transform: rotate(8deg); }
 }
 
@@ -951,37 +950,37 @@ select option{background:#fffdf6;color:var(--ink);}
   animation: catWindupTail .12s ease-in-out infinite alternate !important;
 }
 @keyframes catWindupWiggle {
-  0% { transform: translate(-1.6%, 7%) scale(1.08, 0.84) rotate(-2deg); }
-  100% { transform: translate(1.6%, 7%) scale(1.08, 0.84) rotate(2deg); }
+  0% { transform: translate(-1.5%, 7%) scale(1.07, 0.84) rotate(-1.5deg); }
+  100% { transform: translate(1.5%, 7%) scale(1.07, 0.84) rotate(1.5deg); }
 }
 @keyframes catWindupTail {
-  0% { transform: rotate(-20deg); }
-  100% { transform: rotate(18deg); }
+  0% { transform: rotate(-19deg); }
+  100% { transform: rotate(17deg); }
 }
 
 .tavern-cat.is-pouncing .cat-jumper {
-  animation: catPounceArc .5s cubic-bezier(.22,.85,.32,1) forwards;
+  animation: catPounceArc .52s cubic-bezier(.22,.85,.32,1) forwards;
 }
 @keyframes catPounceArc {
-  0%   { transform: translateY(6%) scale(1.07, 0.85) rotate(-2deg); }
-  38%  { transform: translateY(-58%) scale(0.92, 1.12) rotate(-10deg); }
+  0%   { transform: translateY(6%) scale(1.06, 0.85) rotate(-2deg); }
+  38%  { transform: translateY(-58%) scale(0.93, 1.12) rotate(-9deg); }
   72%  { transform: translateY(-36%) scale(0.96, 1.06) rotate(-4deg); }
   100% { transform: translateY(0) scale(1.04, 0.94) rotate(0deg); }
 }
 .tavern-cat.is-pouncing .cat-leg-fl,
 .tavern-cat.is-pouncing .cat-leg-br {
-  animation: catPouncePaws .5s ease forwards;
+  animation: catPouncePaws .52s ease forwards;
 }
 @keyframes catPouncePaws {
   0%, 100% { transform: rotate(0); }
-  45% { transform: rotate(20deg); }
+  45% { transform: rotate(18deg); }
 }
 
 .tavern-cat.is-landing .cat-jumper {
   animation: catLandSquash .24s ease-out forwards;
 }
 @keyframes catLandSquash {
-  0% { transform: translateY(2%) scale(1.1, 0.84); }
+  0% { transform: translateY(2%) scale(1.09, 0.85); }
   60% { transform: translateY(0) scale(0.96, 1.05); }
   100% { transform: translateY(0) scale(1, 1); }
 }
@@ -996,12 +995,12 @@ select option{background:#fffdf6;color:var(--ink);}
 }
 
 .tavern-cat.pose-curl .cat-jumper {
-  animation: catBreath 2.8s ease-in-out infinite;
+  animation: catBreath 3s ease-in-out infinite;
   transform-origin: center bottom;
 }
 @keyframes catBreath {
   0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.035, 0.975); }
+  50% { transform: scale(1.03, 0.975); }
 }
 .tavern-cat.pose-curl .zzz {
   display: block;
@@ -2739,7 +2738,7 @@ function renderFriendProgress(p) {
 
 <script>
 /* =========================================================
-   РЕАЛИСТИЧНЫЙ КОТИК ТАВЕРНЫ v5
+   РЕАЛИСТИЧНЫЙ КОТИК ТАВЕРНЫ v6
    ========================================================= */
 const DEFAULT_CAT_CONFIG = {
   fur: '#c87d3f',
@@ -2751,7 +2750,7 @@ const DEFAULT_CAT_CONFIG = {
 };
 
 let catConfig = { ...DEFAULT_CAT_CONFIG };
-let catX = 80;
+let catX = 90;
 let catDir = 1;
 let catState = 'walk';
 let catStateTimer = 4;
@@ -2812,7 +2811,6 @@ const CAT_FACES = [
   { id: 'sunglasses', label: 'Тёмные очки' }
 ];
 
-/* Утилита: затемнение/осветление HEX-цвета для градиентов шерсти */
 function shadeHex(hex, percent) {
   let c = (hex || '#c87d3f').replace('#', '');
   if (c.length === 3) c = c.split('').map(x => x + x).join('');
@@ -2831,148 +2829,154 @@ function shadeHex(hex, percent) {
 function buildCatSvgMarkup() {
   const eyeOpen = `
     <g class="cat-eyes">
-      <ellipse cx="-7" cy="0" rx="3.8" ry="4.6" fill="#8ea33e"/>
-      <ellipse cx="-7" cy="0" rx="3.8" ry="4.6" fill="none" stroke="#26190f" stroke-width="1"/>
-      <ellipse cx="-7" cy="0" rx="1.9" ry="4" fill="#1c120b"/>
-      <circle cx="-8.3" cy="-1.7" r="1.3" fill="#fffdf5"/>
-      <circle cx="-5.8" cy="1.6" r="0.6" fill="#fffdf5" opacity="0.8"/>
-      <path d="M-11.5 -2.2 Q-7 -5.2 -2.5 -2.2" stroke="#2b1c12" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <path d="M-11.5 0.2 Q-7.8 -4.6 -3.8 -0.2 Q-7.8 4.2 -11.5 0.2 Z" fill="#d9a436"/>
+      <path d="M-11.5 0.2 Q-7.8 -4.6 -3.8 -0.2 Q-7.8 4.2 -11.5 0.2 Z" fill="url(#irisGrad)"/>
+      <ellipse cx="-7.7" cy="0" rx="1.25" ry="3.6" fill="#140c06"/>
+      <path d="M-11.2 0.2 Q-7.8 -4.4 -4 0" stroke="#22140a" stroke-width="1.35" fill="none" stroke-linecap="round"/>
+      <circle cx="-9" cy="-1.4" r="1.05" fill="#fffdf6"/>
+      <circle cx="-6.4" cy="1.3" r="0.45" fill="#fffdf6" opacity="0.8"/>
 
-      <ellipse cx="7" cy="0" rx="3.8" ry="4.6" fill="#8ea33e"/>
-      <ellipse cx="7" cy="0" rx="3.8" ry="4.6" fill="none" stroke="#26190f" stroke-width="1"/>
-      <ellipse cx="7" cy="0" rx="1.9" ry="4" fill="#1c120b"/>
-      <circle cx="5.7" cy="-1.7" r="1.3" fill="#fffdf5"/>
-      <circle cx="8.2" cy="1.6" r="0.6" fill="#fffdf5" opacity="0.8"/>
-      <path d="M2.5 -2.2 Q7 -5.2 11.5 -2.2" stroke="#2b1c12" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <path d="M3.8 -0.2 Q7.8 -4.6 11.5 0.2 Q7.8 4.2 3.8 -0.2 Z" fill="#d9a436"/>
+      <path d="M3.8 -0.2 Q7.8 -4.6 11.5 0.2 Q7.8 4.2 3.8 -0.2 Z" fill="url(#irisGrad)"/>
+      <ellipse cx="7.7" cy="0" rx="1.25" ry="3.6" fill="#140c06"/>
+      <path d="M4 0 Q7.8 -4.4 11.2 0.2" stroke="#22140a" stroke-width="1.35" fill="none" stroke-linecap="round"/>
+      <circle cx="6.4" cy="-1.4" r="1.05" fill="#fffdf6"/>
+      <circle cx="9" cy="1.3" r="0.45" fill="#fffdf6" opacity="0.8"/>
     </g>`;
 
   const eyeClosed = `
     <g class="cat-eyes">
-      <path d="M-11 1 Q-7 4.5 -3 1" stroke="#2b1c12" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <path d="M3 1 Q7 4.5 11 1" stroke="#2b1c12" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M-11 0.8 Q-7.6 3.8 -4 0.8" stroke="#2b1c10" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <path d="M4 0.8 Q7.6 3.8 11 0.8" stroke="#2b1c10" stroke-width="1.8" fill="none" stroke-linecap="round"/>
     </g>`;
 
   const muzzle = `
-    <path d="M-2.5 5 L2.5 5 L0 8 Z" fill="#c96f7c"/>
-    <path d="M0 8 Q-2.7 10.6 -5.5 8.7 M0 8 Q2.7 10.6 5.5 8.7" stroke="#3b2416" stroke-width="1.15" fill="none" stroke-linecap="round"/>
-    <path d="M-4 7.5 Q0 9.5 4 7.5" stroke="rgba(255,255,255,.35)" stroke-width="0.8" fill="none"/>
+    <ellipse cx="-4.2" cy="7.2" rx="5.5" ry="4" fill="url(#bellyGrad)" opacity="0.9"/>
+    <ellipse cx="4.2" cy="7.2" rx="5.5" ry="4" fill="url(#bellyGrad)" opacity="0.9"/>
+    <path d="M-2.4 4.8 Q0 4.2 2.4 4.8 Q1.6 7.6 0 8.1 Q-1.6 7.6 -2.4 4.8 Z" fill="#b8656e"/>
+    <path d="M-1.6 5.2 Q0 4.8 1.6 5.2" stroke="#fff" stroke-width="0.7" opacity="0.55" fill="none"/>
+    <path d="M0 8.1 Q-2.5 10.7 -5.2 8.8 M0 8.1 Q2.5 10.7 5.2 8.8" stroke="#321e10" stroke-width="1.15" fill="none" stroke-linecap="round"/>
+    <g fill="#3a2414" opacity="0.55">
+      <circle cx="-4.5" cy="6.7" r="0.55"/><circle cx="-6.2" cy="7.4" r="0.55"/>
+      <circle cx="4.5" cy="6.7" r="0.55"/><circle cx="6.2" cy="7.4" r="0.55"/>
+    </g>
   `;
 
   const whiskers = `
-    <g stroke="#fdf8eb" stroke-width="1.15" stroke-linecap="round" opacity="0.88" style="filter:drop-shadow(0 0 1px rgba(30,18,8,.6));">
-      <path d="M-14 4 Q-22 2.5 -30 1.5" fill="none"/>
-      <path d="M-14 6.5 Q-22 7 -31 8.5" fill="none"/>
-      <path d="M-13 9 Q-20 11 -27 13.5" fill="none"/>
-      <path d="M14 4 Q22 2.5 30 1.5" fill="none"/>
-      <path d="M14 6.5 Q22 7 31 8.5" fill="none"/>
-      <path d="M13 9 Q20 11 27 13.5" fill="none"/>
+    <g stroke="#fffaf0" stroke-width="0.95" stroke-linecap="round" opacity="0.86" style="filter:drop-shadow(0 0 0.8px rgba(25,14,5,.65));">
+      <path d="M-13 4.2 Q-22 2.2 -31 1.2" fill="none"/>
+      <path d="M-13.5 6.8 Q-23 6.8 -32.5 8.2" fill="none"/>
+      <path d="M-12.5 9.2 Q-20.5 11 -28 13.5" fill="none"/>
+      <path d="M13 4.2 Q22 2.2 31 1.2" fill="none"/>
+      <path d="M13.5 6.8 Q23 6.8 32.5 8.2" fill="none"/>
+      <path d="M12.5 9.2 Q20.5 11 28 13.5" fill="none"/>
+      <path d="M-8 -10 Q-12 -18 -16 -20" stroke-width="0.8" opacity="0.65" fill="none"/>
+      <path d="M8 -10 Q12 -18 16 -20" stroke-width="0.8" opacity="0.65" fill="none"/>
     </g>`;
 
   const ears = `
-    <!-- Левое ухо -->
-    <path class="cat-part" d="M-17 -8 L-19 -32 L-3 -17 Z" fill="url(#furGrad)"/>
-    <path d="M-14.5 -11 L-15.8 -26 L-5 -17 Z" fill="#df9390"/>
-    <path d="M-15 -26 L-13 -16 M-11 -24 L-9 -16" stroke="#f7e6d4" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/>
-    <path d="M-19 -31 L-24 -38 L-16 -34 Z M-21 -34 L-23 -40" fill="var(--cat-fur)" stroke="var(--cat-fur)" stroke-width="1.5" stroke-linecap="round"/>
-
-    <!-- Правое ухо -->
-    <path class="cat-part" d="M3 -17 L19 -32 L17 -8 Z" fill="url(#furGrad)"/>
-    <path d="M5 -17 L15.8 -26 L14.5 -11 Z" fill="#df9390"/>
-    <path d="M15 -26 L13 -16 M11 -24 L9 -16" stroke="#f7e6d4" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/>
-    <path d="M19 -31 L24 -38 L16 -34 Z M21 -34 L23 -40" fill="var(--cat-fur)" stroke="var(--cat-fur)" stroke-width="1.5" stroke-linecap="round"/>
+    <g filter="url(#furRough)">
+      <path class="cat-part" d="M-17 -7 Q-19.5 -23 -18.5 -33 Q-9 -28 -2.5 -16.5 Z" fill="url(#furGrad)"/>
+      <path class="cat-part" d="M2.5 -16.5 Q9 -28 18.5 -33 Q19.5 -23 17 -7 Z" fill="url(#furGrad)"/>
+    </g>
+    <path d="M-15 -10 Q-16.5 -22 -16 -28 Q-9.5 -23.5 -5 -16 Z" fill="#d98c88"/>
+    <path d="M5 -16 Q9.5 -23.5 16 -28 Q16.5 -22 15 -10 Z" fill="#d98c88"/>
+    <g stroke="#fbf2e3" stroke-width="1.2" stroke-linecap="round" opacity="0.85">
+      <path d="M-17 -29 Q-20 -35 -22 -36"/><path d="M-16 -26 Q-18.5 -31 -20 -33"/>
+      <path d="M17 -29 Q20 -35 22 -36"/><path d="M16 -26 Q18.5 -31 20 -33"/>
+      <path d="M-14 -13 L-15 -20 M-11.5 -13.5 L-12 -19"/>
+      <path d="M14 -13 L15 -20 M11.5 -13.5 L12 -19"/>
+    </g>
   `;
 
   const cheekFluff = `
-    <path class="cat-part" d="M-18 -2 Q-26 0 -31 4 Q-24 5 -19 7 Q-27 10 -29 14 Q-20 14 -14 14 Z" fill="url(#furGrad)"/>
-    <path class="cat-part" d="M18 -2 Q26 0 31 4 Q24 5 19 7 Q27 10 29 14 Q20 14 14 14 Z" fill="url(#furGrad)"/>
-    <path d="M-21 4 Q-25 5 -29 5 M-20 9 Q-24 11 -27 12 M21 4 Q25 5 29 5 M20 9 Q24 11 27 12" stroke="#fff8eb" stroke-width="1" stroke-linecap="round" opacity="0.45" fill="none"/>
+    <g filter="url(#furRough)">
+      <path class="cat-part" d="M-18 -2 Q-26 0 -31 4 Q-25 5 -20 7 Q-27 9.5 -29 13.5 Q-21 13.5 -15 13 Z" fill="url(#furGrad)"/>
+      <path class="cat-part" d="M18 -2 Q26 0 31 4 Q25 5 20 7 Q27 9.5 29 13.5 Q21 13.5 15 13 Z" fill="url(#furGrad)"/>
+    </g>
+    <g class="cat-fur-strand" stroke="#fff8eb" stroke-width="0.95" opacity="0.5">
+      <path d="M-20 3.5 Q-25 4 -29 4.5"/><path d="M-19 8 Q-24 10 -27 11.5"/>
+      <path d="M20 3.5 Q25 4 29 4.5"/><path d="M19 8 Q24 10 27 11.5"/>
+    </g>
   `;
 
   const faceGroup = `
     <g class="face-group face-round">
-      <circle cx="-7" cy="0" r="6.4" fill="rgba(255,255,255,.12)" stroke="#362417" stroke-width="1.6"/>
-      <circle cx="7" cy="0" r="6.4" fill="rgba(255,255,255,.12)" stroke="#362417" stroke-width="1.6"/>
-      <path d="M-0.8 0 Q0 -1.8 0.8 0" stroke="#362417" stroke-width="1.5" fill="none"/>
-      <path d="M-12 -3 Q-14 -5 -15 -3 M12 -3 Q14 -5 15 -3" stroke="rgba(255,255,255,.6)" stroke-width="1.2" fill="none"/>
+      <circle cx="-7.7" cy="0" r="6.8" fill="rgba(255,255,255,.1)" stroke="#3d2a1a" stroke-width="1.3"/>
+      <circle cx="7.7" cy="0" r="6.8" fill="rgba(255,255,255,.1)" stroke="#3d2a1a" stroke-width="1.3"/>
+      <path d="M-0.9 -0.5 Q0 -2.2 0.9 -0.5" stroke="#3d2a1a" stroke-width="1.4" fill="none"/>
+      <path d="M-12.5 -3.2 Q-14.5 -5 -15.5 -3 M12.5 -3.2 Q14.5 -5 15.5 -3" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/>
     </g>
     <g class="face-group face-monocle">
-      <circle cx="7" cy="0" r="7" fill="rgba(255,255,255,.18)" stroke="#c9922e" stroke-width="2"/>
-      <circle cx="7" cy="0" r="7" fill="none" stroke="#f6d573" stroke-width="0.7" opacity="0.7"/>
-      <path d="M10.5 5 Q15 11 12 18" stroke="#c9922e" stroke-width="1.2" fill="none"/>
-      <path d="M3.5 -3 Q5 -5 7.5 -4.5" stroke="#fff" stroke-width="1.2" fill="none" opacity="0.7"/>
+      <circle cx="7.7" cy="0" r="7.4" fill="rgba(255,255,255,.16)" stroke="#b88628" stroke-width="1.8"/>
+      <circle cx="7.7" cy="0" r="7.4" fill="none" stroke="#f6d573" stroke-width="0.6" opacity="0.7"/>
+      <path d="M11.5 5 Q16 11 13 18" stroke="#b88628" stroke-width="1.1" fill="none"/>
+      <path d="M4 -3 Q5.5 -5 8 -4.5" stroke="#fff" stroke-width="1.1" fill="none" opacity="0.65"/>
     </g>
     <g class="face-group face-eyepatch">
-      <path d="M1 -5.5 L13.5 -5.5 L11.5 6 L3 6 Z" fill="#231a14" stroke="#110c09" stroke-width="1"/>
-      <path d="M-16 -4 Q-9 -8 2 -5" stroke="#231a14" stroke-width="1.7" fill="none"/>
-      <path d="M4 -3 L10 -3" stroke="#47362b" stroke-width="0.8" opacity="0.6"/>
+      <path d="M1 -5.8 L14 -5.8 L12 5.8 L3 5.8 Z" fill="#1f1711" stroke="#0e0a07" stroke-width="0.8"/>
+      <path d="M-16.5 -4.5 Q-9 -8 2 -5.5" stroke="#1f1711" stroke-width="1.5" fill="none"/>
+      <path d="M4 -3 L11 -3" stroke="#46352a" stroke-width="0.7" opacity="0.55"/>
     </g>
     <g class="face-group face-sunglasses">
-      <path d="M-14.5 -3.5 L-1.5 -3.5 L-2.5 4.5 L-12.5 4.5 Z" fill="#181512" stroke="#3d342c" stroke-width="1"/>
-      <path d="M1.5 -3.5 L14.5 -3.5 L12.5 4.5 L2.5 4.5 Z" fill="#181512" stroke="#3d342c" stroke-width="1"/>
-      <path d="M-1.5 -1 L1.5 -1" stroke="#181512" stroke-width="2"/>
-      <path d="M-12 -2 L-5 -2 M4 -2 L11 -2" stroke="rgba(255,255,255,.28)" stroke-width="1.2"/>
+      <path d="M-14.8 -3.6 L-1.5 -3.6 L-2.6 4.2 L-12.6 4.2 Z" fill="#171411" stroke="#3b322b" stroke-width="0.9"/>
+      <path d="M1.5 -3.6 L14.8 -3.6 L12.6 4.2 L2.6 4.2 Z" fill="#171411" stroke="#3b322b" stroke-width="0.9"/>
+      <path d="M-1.5 -1.1 L1.5 -1.1" stroke="#171411" stroke-width="1.8"/>
+      <path d="M-12.2 -2.2 L-5 -2.2 M4 -2.2 L11 -2.2" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
     </g>
   `;
 
   const hatsAt = (tx, ty, scale = 1) => `
-    <!-- Шляпа мага -->
     <g class="hat-group hat-wizard" transform="translate(${tx} ${ty}) scale(${scale})">
-      <ellipse cx="0" cy="0" rx="23" ry="5.5" fill="#34422b" stroke="#1e2819" stroke-width="1.4"/>
-      <path d="M-12 0 Q-5 -25 2 -35 Q9 -26 12 0 Z" fill="url(#hatGrad)" stroke="#1e2819" stroke-width="1.4"/>
-      <path d="M-9.5 -2 Q0 -7.5 9.5 -2" stroke="#c9922e" stroke-width="2.4" fill="none"/>
-      <polygon points="2,-24 3.8,-20 8,-20 4.6,-17.5 5.8,-13.5 2,-15.8 -1.8,-13.5 -0.6,-17.5 -4,-20 0.2,-20" fill="#f6d573"/>
+      <ellipse cx="0" cy="0" rx="23" ry="5.2" fill="#34422b" stroke="#1b2416" stroke-width="1.2"/>
+      <path d="M-12 0 Q-5 -26 2 -36 Q9 -27 12 0 Z" fill="url(#hatGrad)" stroke="#1b2416" stroke-width="1.2"/>
+      <path d="M-9.5 -2 Q0 -7.5 9.5 -2" stroke="#b88628" stroke-width="2.1" fill="none"/>
+      <polygon points="2,-25 3.8,-21 8,-21 4.6,-18.5 5.8,-14.5 2,-16.8 -1.8,-14.5 -0.6,-18.5 -4,-21 0.2,-21" fill="#f0c353"/>
     </g>
-    <!-- Шляпа барда -->
     <g class="hat-group hat-bard" transform="translate(${tx} ${ty}) scale(${scale})">
-      <ellipse cx="0" cy="0" rx="21" ry="5" fill="#4f321e" stroke="#2a190c" stroke-width="1.4"/>
-      <path d="M-11 0 Q0 -18 11 0 Z" fill="#6e4629" stroke="#2a190c" stroke-width="1.4"/>
-      <path d="M-9 -1.5 Q0 -4.5 9 -1.5" stroke="#c9922e" stroke-width="2" fill="none"/>
-      <path d="M8 -6 Q22 -23 27 -14 Q20 -12 12 -3 Z" fill="#e6c47a" stroke="#8f681b" stroke-width="1"/>
-      <path d="M10 -7 Q18 -16 23 -14" stroke="#fff3cc" stroke-width="0.9" fill="none" opacity="0.6"/>
+      <ellipse cx="0" cy="0" rx="21" ry="4.8" fill="#4f321e" stroke="#26150a" stroke-width="1.2"/>
+      <path d="M-11 0 Q0 -19 11 0 Z" fill="#6e4629" stroke="#26150a" stroke-width="1.2"/>
+      <path d="M-9 -1.5 Q0 -4.5 9 -1.5" stroke="#b88628" stroke-width="1.8" fill="none"/>
+      <path d="M8 -6 Q22 -24 27 -15 Q20 -13 12 -3 Z" fill="#dfb968" stroke="#876114" stroke-width="0.9"/>
+      <path d="M10 -7 Q18 -16 23 -14" stroke="#fff3cc" stroke-width="0.8" fill="none" opacity="0.6"/>
     </g>
-    <!-- Колпак таверны -->
     <g class="hat-group hat-cap" transform="translate(${tx} ${ty}) scale(${scale})">
-      <path d="M-14 0 Q-15 -13 0 -14 Q15 -13 14 0 Z" fill="#7a3e1f" stroke="#3f1e0d" stroke-width="1.4"/>
-      <path d="M-16 0 Q0 4.5 16 0" stroke="#4d2814" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-      <path d="M8 -10 Q18 -18 22 -7 Q15 -8 10 -5 Z" fill="#c87d3f" stroke="#7a3e1f" stroke-width="1.2"/>
+      <path d="M-14 0 Q-15 -13 0 -14 Q15 -13 14 0 Z" fill="#7a3e1f" stroke="#3a1b0b" stroke-width="1.2"/>
+      <path d="M-16 0 Q0 4.2 16 0" stroke="#4d2814" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+      <path d="M8 -10 Q18 -18 22 -7 Q15 -8 10 -5 Z" fill="#c87d3f" stroke="#7a3e1f" stroke-width="1"/>
     </g>
-    <!-- Корона -->
     <g class="hat-group hat-crown" transform="translate(${tx} ${ty}) scale(${scale})">
-      <path d="M-12 0 L-14.5 -11 L-6 -5 L0 -14.5 L6 -5 L14.5 -11 L12 0 Z" fill="url(#goldGrad)" stroke="#7d5915" stroke-width="1.4" stroke-linejoin="round"/>
-      <circle cx="0" cy="-6" r="2.3" fill="#b8322a"/>
-      <circle cx="-8" cy="-3.5" r="1.4" fill="#2a699e"/>
-      <circle cx="8" cy="-3.5" r="1.4" fill="#2a699e"/>
+      <path d="M-12 0 L-14.5 -11 L-6 -5 L0 -14.5 L6 -5 L14.5 -11 L12 0 Z" fill="url(#goldGrad)" stroke="#735010" stroke-width="1.2" stroke-linejoin="round"/>
+      <circle cx="0" cy="-6" r="2.1" fill="#b02c24"/>
+      <circle cx="-8" cy="-3.5" r="1.3" fill="#296496"/>
+      <circle cx="8" cy="-3.5" r="1.3" fill="#296496"/>
     </g>
-    <!-- Цветок -->
     <g class="hat-group hat-flower" transform="translate(${tx} ${ty}) scale(${scale})">
-      <g transform="translate(-13 -5)">
-        <path d="M0 0 Q-3 8 -1 15" stroke="#4d782c" stroke-width="1.8" fill="none"/>
+      <g transform="translate(-13 -4)">
+        <path d="M0 0 Q-3 8 -1 15" stroke="#4d782c" stroke-width="1.7" fill="none"/>
         <path d="M-1 6 Q-6 6 -7 2 Q-3 2 -1 6 Z" fill="#5b8a35"/>
-        <circle cx="0" cy="-4" r="3.5" fill="#f7c6d9" stroke="#c97a96" stroke-width=".8"/>
-        <circle cx="4.2" cy="-1" r="3.5" fill="#f7c6d9" stroke="#c97a96" stroke-width=".8"/>
-        <circle cx="2.6" cy="4" r="3.5" fill="#f7c6d9" stroke="#c97a96" stroke-width=".8"/>
-        <circle cx="-2.6" cy="4" r="3.5" fill="#f7c6d9" stroke="#c97a96" stroke-width=".8"/>
-        <circle cx="-4.2" cy="-1" r="3.5" fill="#f7c6d9" stroke="#c97a96" stroke-width=".8"/>
-        <circle cx="0" cy="0" r="2.6" fill="#f6d573" stroke="#c9922e" stroke-width=".6"/>
+        <circle cx="0" cy="-4" r="3.3" fill="#f5bfd4" stroke="#c47290" stroke-width=".7"/>
+        <circle cx="4" cy="-1" r="3.3" fill="#f5bfd4" stroke="#c47290" stroke-width=".7"/>
+        <circle cx="2.4" cy="3.8" r="3.3" fill="#f5bfd4" stroke="#c47290" stroke-width=".7"/>
+        <circle cx="-2.4" cy="3.8" r="3.3" fill="#f5bfd4" stroke="#c47290" stroke-width=".7"/>
+        <circle cx="-4" cy="-1" r="3.3" fill="#f5bfd4" stroke="#c47290" stroke-width=".7"/>
+        <circle cx="0" cy="0" r="2.4" fill="#f0c353" stroke="#b88628" stroke-width=".5"/>
       </g>
     </g>
-    <!-- Соломенная шляпа -->
     <g class="hat-group hat-straw" transform="translate(${tx} ${ty}) scale(${scale})">
-      <ellipse cx="0" cy="0" rx="25" ry="6.2" fill="#dfc07a" stroke="#8c6d2b" stroke-width="1.4"/>
-      <path d="M-11 0 Q0 -15 11 0 Z" fill="#cfa95c" stroke="#8c6d2b" stroke-width="1.4"/>
-      <path d="M-10.5 -1 Q0 2.5 10.5 -1" stroke="#9e2a22" stroke-width="2.3" fill="none"/>
+      <ellipse cx="0" cy="0" rx="25" ry="6" fill="#dfc07a" stroke="#856624" stroke-width="1.2"/>
+      <path d="M-11 0 Q0 -15 11 0 Z" fill="#cfa95c" stroke="#856624" stroke-width="1.2"/>
+      <path d="M-10.5 -1 Q0 2.4 10.5 -1" stroke="#96261f" stroke-width="2.1" fill="none"/>
     </g>
-    <!-- Капюшон -->
     <g class="hat-group hat-hood" transform="translate(${tx} ${ty}) scale(${scale})">
-      <path d="M-19 5 Q-21 -18 0 -22 Q21 -18 19 5 Q12 -2 0 -3 Q-12 -2 -19 5 Z" fill="#3f542f" stroke="#22301a" stroke-width="1.5"/>
-      <path d="M-15 2 Q0 -16 15 2" stroke="#5b7545" stroke-width="1.2" fill="none" opacity="0.6"/>
+      <path d="M-19 5 Q-21 -18 0 -22 Q21 -18 19 5 Q12 -2 0 -3 Q-12 -2 -19 5 Z" fill="#3f542f" stroke="#1f2c17" stroke-width="1.3"/>
+      <path d="M-15 2 Q0 -16 15 2" stroke="#5b7545" stroke-width="1" fill="none" opacity="0.55"/>
     </g>
-    <!-- Бантик -->
     <g class="hat-group hat-bow" transform="translate(${tx} ${ty}) scale(${scale})">
-      <g transform="translate(11 -12) rotate(20)">
-        <path d="M0 0 L-9.5 -6 L-9.5 6 Z" fill="#b5322b" stroke="#6b1814" stroke-width="1"/>
-        <path d="M0 0 L9.5 -6 L9.5 6 Z" fill="#b5322b" stroke="#6b1814" stroke-width="1"/>
-        <circle cx="0" cy="0" r="3" fill="#d9554e" stroke="#6b1814" stroke-width="1"/>
+      <g transform="translate(11 -11) rotate(18)">
+        <path d="M0 0 L-9.5 -6 L-9.5 6 Z" fill="#ad2e27" stroke="#611411" stroke-width="0.9"/>
+        <path d="M0 0 L9.5 -6 L9.5 6 Z" fill="#ad2e27" stroke="#611411" stroke-width="0.9"/>
+        <circle cx="0" cy="0" r="2.8" fill="#d14d46" stroke="#611411" stroke-width="0.9"/>
       </g>
     </g>
   `;
@@ -2981,328 +2985,337 @@ function buildCatSvgMarkup() {
     if (variant === 'none') return '';
     if (variant === 'scarf') {
       return `<g class="collar-group collar-scarf" transform="translate(${x} ${y}) rotate(${rot})">
-        <path d="M-15 -1 Q0 8 15 -1" stroke="#a83e2d" stroke-width="7.5" fill="none" stroke-linecap="round"/>
-        <path d="M-13 0 Q0 6 13 0" stroke="#e0b354" stroke-width="1.6" fill="none" stroke-dasharray="3 3"/>
-        <path d="M9 2 L16 16 L8 17 Z" fill="#a83e2d" stroke="#611f15" stroke-width="1.1"/>
-        <path d="M12 15 L12 19 M14 15 L14 19" stroke="#a83e2d" stroke-width="1.2"/>
+        <path d="M-15 -1 Q0 8 15 -1" stroke="#9e3626" stroke-width="7.2" fill="none" stroke-linecap="round"/>
+        <path d="M-13 0 Q0 6 13 0" stroke="#e0b354" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>
+        <path d="M9 2 L16 16 L8 17 Z" fill="#9e3626" stroke="#591a11" stroke-width="1"/>
+        <path d="M12 15 L12 19 M14 15 L14 19" stroke="#9e3626" stroke-width="1.1"/>
       </g>`;
     }
     if (variant === 'bandana') {
       return `<g class="collar-group collar-bandana" transform="translate(${x} ${y}) rotate(${rot})">
-        <path d="M-15 -1 Q0 7 15 -1 L0 12 Z" fill="#7a2424" stroke="#421111" stroke-width="1.2"/>
-        <circle cx="-5" cy="3" r="1.2" fill="#f0d6a8"/><circle cx="0" cy="5.5" r="1.2" fill="#f0d6a8"/><circle cx="5" cy="3" r="1.2" fill="#f0d6a8"/>
+        <path d="M-15 -1 Q0 7 15 -1 L0 12 Z" fill="#702020" stroke="#3b0e0e" stroke-width="1"/>
+        <circle cx="-5" cy="3" r="1.1" fill="#ecd2a2"/><circle cx="0" cy="5.5" r="1.1" fill="#ecd2a2"/><circle cx="5" cy="3" r="1.1" fill="#ecd2a2"/>
       </g>`;
     }
     if (variant === 'bowtie') {
       return `<g class="collar-group collar-bowtie" transform="translate(${x} ${y}) rotate(${rot})">
-        <path d="M0 3 L-10.5 -2.5 L-10.5 8.5 Z" fill="#592680" stroke="#2f1045" stroke-width="1"/>
-        <path d="M0 3 L10.5 -2.5 L10.5 8.5 Z" fill="#592680" stroke="#2f1045" stroke-width="1"/>
-        <circle cx="0" cy="3" r="2.5" fill="#8d5ab8" stroke="#2f1045" stroke-width=".8"/>
+        <path d="M0 3 L-10.5 -2.5 L-10.5 8.5 Z" fill="#522178" stroke="#290d3d" stroke-width="0.9"/>
+        <path d="M0 3 L10.5 -2.5 L10.5 8.5 Z" fill="#522178" stroke="#290d3d" stroke-width="0.9"/>
+        <circle cx="0" cy="3" r="2.4" fill="#8753b3" stroke="#290d3d" stroke-width="0.7"/>
       </g>`;
     }
     const colMap = { red: '#9e2a22', green: '#3f5e2a', gold: '#b88628', blue: '#2f4f78' };
     const c = colMap[variant] || colMap.red;
-    const dark = shadeHex(c, -35);
+    const dark = shadeHex(c, -38);
     return `<g class="collar-group collar-${variant}" transform="translate(${x} ${y}) rotate(${rot})">
-      <path d="M-14 -2 Q0 6 14 -2" stroke="${c}" stroke-width="6.5" fill="none" stroke-linecap="round"/>
-      <path d="M-12 -2.5 Q0 4.5 12 -2.5" stroke="${shadeHex(c, 35)}" stroke-width="1.2" fill="none" opacity="0.5"/>
-      <circle cx="0" cy="5.5" r="5" fill="url(#goldGrad)" stroke="${dark}" stroke-width="1.3"/>
-      <circle cx="-1.5" cy="4" r="1.5" fill="#fff9dc"/>
-      <path d="M-1 7 L1 7" stroke="#6e4e12" stroke-width="1"/>
+      <path d="M-14 -2 Q0 6 14 -2" stroke="${dark}" stroke-width="7.2" fill="none" stroke-linecap="round" opacity="0.55"/>
+      <path d="M-14 -2 Q0 6 14 -2" stroke="${c}" stroke-width="5.8" fill="none" stroke-linecap="round"/>
+      <path d="M-12 -2.4 Q0 4.2 12 -2.4" stroke="${shadeHex(c, 35)}" stroke-width="1" fill="none" opacity="0.5"/>
+      <circle cx="0" cy="5.5" r="4.8" fill="url(#goldGrad)" stroke="${dark}" stroke-width="1.2"/>
+      <circle cx="-1.4" cy="4.1" r="1.4" fill="#fff9dc"/>
+      <path d="M-1 6.8 L1 6.8" stroke="#63440c" stroke-width="0.9"/>
     </g>`;
   };
 
-  const pawSock = (x, y, w = 13, h = 25) => `
-    <path class="cat-part" d="M${x} ${y+4} Q${x-2.2} ${y+12} ${x+1} ${y+19} L${x+w-1} ${y+19} Q${x+w+2.2} ${y+12} ${x+w} ${y+4} Z" fill="url(#furGrad)"/>
-    <path d="M${x+1} ${y+h-9} Q${x-1} ${y+h-3} ${x+2} ${y+h} Q${x+w/2} ${y+h+1.5} ${x+w-2} ${y+h} Q${x+w+1} ${y+h-3} ${x+w-1} ${y+h-9} Z" fill="var(--cat-belly)" opacity="0.94"/>
-    <path d="M${x + w/2 - 2.4} ${y + h} L${x + w/2 - 2.4} ${y + h - 4} M${x + w/2 + 2.4} ${y + h} L${x + w/2 + 2.4} ${y + h - 4}" stroke="rgba(50,32,18,.45)" stroke-width="1.1" stroke-linecap="round"/>
-    <path d="M${x+1} ${y+18} L${x-2.2} ${y+21} M${x+w-1} ${y+18} L${x+w+2.2} ${y+21}" stroke="var(--cat-fur)" stroke-width="2.4" stroke-linecap="round"/>
+  const paw = (x, y, scaleX = 1, isBack = false) => `
+    <g transform="translate(${x} ${y}) scale(${scaleX} 1)">
+      <path class="cat-part" d="M-6 -18 Q-7 0 -4 12 Q0 16 4 12 Q7 0 6 -18 Z" fill="url(#furGrad)" ${isBack ? 'filter="brightness(0.84)"' : ''}/>
+      <path d="M-5 3 Q-6 12 -2.5 15 Q0 16.5 2.5 15 Q6 12 5 3 Z" fill="url(#bellyGrad)"/>
+      <path d="M-2 15 L-2 11.2 M2 15 L2 11.2" stroke="rgba(50,30,15,.45)" stroke-width="0.95" stroke-linecap="round"/>
+      <path d="M-4 -4 Q-5 -1 -4 2 M4 -4 Q5 -1 4 2" class="cat-fur-strand" stroke="#fff" stroke-width="0.85" opacity="0.3"/>
+    </g>
   `;
 
   return `
-  <svg viewBox="0 0 210 155" xmlns="http://www.w3.org/2000/svg" class="cat-svg-inner">
+  <svg viewBox="0 0 240 170" xmlns="http://www.w3.org/2000/svg" class="cat-svg-inner">
     <defs>
-      <linearGradient id="furGrad" x1="0" y1="0" x2="0" y2="1">
+      <filter id="furRough" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.065 0.18" numOctaves="3" seed="11" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.8" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="1.4"/>
+      </filter>
+
+      <linearGradient id="furGrad" x1="0.15" y1="0" x2="0.85" y2="1">
         <stop offset="0%" style="stop-color:var(--cat-fur-light)"/>
-        <stop offset="55%" style="stop-color:var(--cat-fur)"/>
+        <stop offset="45%" style="stop-color:var(--cat-fur)"/>
         <stop offset="100%" style="stop-color:var(--cat-fur-dark)"/>
       </linearGradient>
-      <radialGradient id="bellyGrad" cx="50%" cy="35%" r="65%">
-        <stop offset="0%" style="stop-color:#fffdf7"/>
-        <stop offset="75%" style="stop-color:var(--cat-belly)"/>
-        <stop offset="100%" style="stop-color:var(--cat-fur-light)"/>
+      <linearGradient id="furRim" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" style="stop-color:#fff2d0" stop-opacity="0.55"/>
+        <stop offset="50%" style="stop-color:#fff2d0" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="bellyGrad" cx="48%" cy="35%" r="65%">
+        <stop offset="0%" style="stop-color:#fffdf8"/>
+        <stop offset="72%" style="stop-color:var(--cat-belly)"/>
+        <stop offset="100%" style="stop-color:#e3d2b8"/>
+      </radialGradient>
+      <radialGradient id="irisGrad" cx="50%" cy="40%" r="60%">
+        <stop offset="0%" stop-color="#e8c455"/>
+        <stop offset="65%" stop-color="#9ca63b"/>
+        <stop offset="100%" stop-color="#4f591c"/>
       </radialGradient>
       <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#fff3b0"/>
-        <stop offset="45%" stop-color="#f0c353"/>
-        <stop offset="100%" stop-color="#9e711e"/>
+        <stop offset="0%" stop-color="#fff1a8"/>
+        <stop offset="45%" stop-color="#eab945"/>
+        <stop offset="100%" stop-color="#8f6518"/>
       </linearGradient>
       <linearGradient id="hatGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#5a6e45"/>
-        <stop offset="100%" stop-color="#2b3821"/>
+        <stop offset="0%" stop-color="#586d43"/>
+        <stop offset="100%" stop-color="#27331e"/>
       </linearGradient>
 
       <clipPath id="clipWalkBody">
-        <path d="M46 98 C40 78 54 64 78 62 C100 60 118 62 130 74 C138 84 134 102 122 110 C108 118 82 120 66 116 C52 112 48 106 46 98 Z"/>
+        <path d="M54 106 C46 84 60 68 88 65 C112 62 132 64 144 77 C154 88 148 108 134 117 C118 126 88 128 70 123 C56 119 56 113 54 106 Z"/>
       </clipPath>
-      <clipPath id="clipWalkHead"><ellipse cx="0" cy="0" rx="21" ry="18.5"/></clipPath>
+      <clipPath id="clipWalkHead"><ellipse cx="0" cy="0" rx="20" ry="17.5"/></clipPath>
       <clipPath id="clipSitBody">
-        <path d="M58 110 C50 84 62 62 92 60 C122 62 132 84 124 110 C118 124 106 128 92 128 C78 128 64 124 58 110 Z"/>
+        <path d="M66 120 C56 92 68 66 100 64 C132 66 144 92 134 120 C128 136 114 140 100 140 C84 140 72 136 66 120 Z"/>
       </clipPath>
-      <clipPath id="clipSitHead"><ellipse cx="0" cy="0" rx="21" ry="18.5"/></clipPath>
+      <clipPath id="clipSitHead"><ellipse cx="0" cy="0" rx="20" ry="17.5"/></clipPath>
       <clipPath id="clipCurlBody">
-        <path d="M44 106 C40 80 64 66 96 66 C130 66 148 82 144 106 C140 122 116 128 90 128 C62 128 46 122 44 106 Z"/>
+        <path d="M48 116 C44 88 70 72 106 72 C144 72 164 90 160 116 C156 134 128 140 98 140 C68 140 50 134 48 116 Z"/>
       </clipPath>
-      <clipPath id="clipCurlHead"><ellipse cx="0" cy="0" rx="20" ry="17.5"/></clipPath>
+      <clipPath id="clipCurlHead"><ellipse cx="0" cy="0" rx="19.5" ry="17"/></clipPath>
     </defs>
 
-    <!-- ========== ПОЗА 1: ХОДЬБА ========== -->
+    <!-- ПОЗА 1: ХОДЬБА -->
     <g class="pose pose-walk">
-      <ellipse cx="94" cy="136" rx="58" ry="6.5" fill="rgba(20,12,5,.25)"/>
-
-      <!-- Пушистый хвост -->
+      <ellipse cx="104" cy="148" rx="66" ry="7" fill="rgba(16,9,3,.28)" filter="url(#softBlur)"/>
       <g class="cat-tail">
-        <path class="cat-part" d="M54 100 C30 104 12 86 14 58 C15 40 24 28 36 32 C31 22 44 18 48 28 C56 23 62 32 56 42 C50 54 56 78 70 88 Z" fill="url(#furGrad)"/>
-        <path d="M16 68 Q8 66 5 61 M19 52 Q11 48 9 42 M25 38 Q19 32 18 26" stroke="var(--cat-fur)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-        <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="4.2" stroke-linecap="round" fill="none" opacity="0.82">
-          <path d="M23 84 Q31 85 39 86"/>
-          <path d="M15 69 Q25 69 33 71"/>
-          <path d="M17 53 Q26 53 33 55"/>
-          <path d="M23 40 Q29 41 34 43"/>
+        <g filter="url(#furRough)">
+          <path class="cat-part" d="M62 108 C34 114 14 92 18 60 C20 42 30 30 42 35 C36 24 50 19 54 30 C63 25 70 35 62 46 C56 60 62 86 78 96 Z" fill="url(#furGrad)"/>
         </g>
-        <path d="M23 36 C17 26 29 20 37 26 C43 30 41 38 35 40 C29 42 25 40 23 36 Z" fill="url(#bellyGrad)" opacity="0.92"/>
-        <path d="M21 72 Q29 78 39 82 M19 57 Q27 63 37 67" class="cat-fur-strand" stroke="#fff" stroke-width="1.2" opacity="0.35" fill="none"/>
+        <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="3.8" stroke-linecap="round" fill="none" opacity="0.72" filter="url(#furRough)">
+          <path d="M28 92 Q37 92 46 94"/><path d="M18 76 Q29 76 39 78"/><path d="M20 58 Q31 58 40 60"/><path d="M27 43 Q34 44 40 46"/>
+        </g>
+        <path d="M28 40 C22 29 34 23 42 30 C48 34 45 43 39 44 C33 46 30 44 28 40 Z" fill="url(#bellyGrad)" opacity="0.9"/>
+        <g class="cat-fur-strand" stroke="#fff" stroke-width="1" opacity="0.35">
+          <path d="M24 82 Q33 88 44 92"/><path d="M21 66 Q30 72 41 76"/><path d="M27 50 Q34 54 42 58"/>
+        </g>
+        <g stroke="var(--cat-fur)" stroke-width="2.4" stroke-linecap="round" fill="none">
+          <path d="M18 70 L11 67"/><path d="M22 54 L15 50"/><path d="M30 39 L25 33"/>
+        </g>
       </g>
-
-      <!-- Задние лапы -->
-      <g class="cat-leg-br">${pawSock(52, 94, 14, 26)}</g>
-      ${pawSock(68, 94, 14, 26)}
-
-      <!-- Тело -->
-      <path class="cat-part" d="M46 98 C40 78 54 64 78 62 C100 60 118 62 130 74 C138 84 134 102 122 110 C108 118 82 120 66 116 C52 112 48 106 46 98 Z" fill="url(#furGrad)"/>
-      <!-- Мягкая тень снизу живота -->
-      <path d="M52 104 Q78 118 112 110 Q124 104 126 96 Q116 112 78 114 Q56 112 52 104 Z" fill="rgba(35,18,5,.28)"/>
-      <!-- Пушистые прядки на спине -->
-      <path d="M62 65 L66 59 L71 64 L77 59 L82 64 M56 108 L53 114 L60 112" fill="var(--cat-fur)" stroke="rgba(50,30,15,.3)" stroke-width="1.3"/>
-
+      <g class="cat-leg-br">${paw(62, 126, 1.05, true)}</g>
+      ${paw(78, 127, 1, true)}
+      <g filter="url(#furRough)">
+        <path class="cat-part" d="M54 106 C46 84 60 68 88 65 C112 62 132 64 144 77 C154 88 148 108 134 117 C118 126 88 128 70 123 C56 119 56 113 54 106 Z" fill="url(#furGrad)"/>
+      </g>
+      <path d="M62 78 C78 64 112 62 138 74 C148 80 150 90 146 98 C142 84 126 72 100 72 C78 72 64 78 62 78 Z" fill="url(#furRim)"/>
+      <path d="M60 112 Q88 128 126 120 Q140 112 142 102 Q132 122 92 124 Q66 122 60 112 Z" fill="rgba(28,13,4,.34)" filter="url(#softBlur)"/>
+      <g fill="var(--cat-fur)" stroke="rgba(45,25,10,.22)" stroke-width="0.9">
+        <path d="M72 68 L76 62 L81 67 L87 62 L92 67"/>
+        <path d="M132 72 Q138 78 142 86 Q146 78 149 73 Q154 82 151 92 Q142 94 136 88 Z" fill="url(#bellyGrad)"/>
+      </g>
       <g clip-path="url(#clipWalkBody)">
-        <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="5.8" fill="none" stroke-linecap="round" opacity="0.82">
-          <path d="M58 66 Q51 82 56 104"/>
-          <path d="M73 62 Q66 81 71 108"/>
-          <path d="M88 62 Q83 80 87 106"/>
-          <path d="M103 64 Q100 80 104 102"/>
+        <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="5.2" fill="none" stroke-linecap="round" opacity="0.72" filter="url(#furRough)">
+          <path d="M66 69 Q58 86 63 112"/><path d="M83 65 Q75 85 80 116"/><path d="M100 65 Q95 84 99 114"/><path d="M116 67 Q113 84 117 110"/>
         </g>
-        <g class="pat-group pat-spots" fill="var(--cat-spot)" opacity="0.86">
-          <path d="M56 72 C49 68 42 76 45 84 C48 91 57 92 61 86 C65 81 62 74 56 72 Z"/>
-          <path d="M86 80 C78 76 71 84 75 93 C79 101 89 101 93 94 C97 88 92 82 86 80 Z"/>
-          <path d="M70 64 C64 62 61 68 66 72 C71 76 75 70 70 64 Z"/>
-          <path d="M103 70 C98 68 95 74 99 78 C103 82 107 77 103 70 Z"/>
+        <g class="pat-group pat-spots" fill="var(--cat-spot)" opacity="0.78" filter="url(#furRough)">
+          <path d="M64 76 C56 72 49 80 53 89 C57 96 67 97 71 90 C75 84 71 78 64 76 Z"/>
+          <path d="M96 84 C88 80 80 89 84 98 C88 107 99 107 103 99 C107 93 102 86 96 84 Z"/>
+          <path d="M79 68 C72 66 69 73 75 77 C81 81 85 74 79 68 Z"/>
         </g>
         <g class="pat-group pat-calico">
-          <path d="M48 74 C40 72 37 83 45 90 C53 96 61 89 59 80 C58 75 54 75 48 74 Z" fill="var(--cat-spot)" opacity="0.9"/>
-          <path d="M80 100 C73 98 68 105 75 110 C82 115 90 107 84 102 Z" fill="var(--cat-spot)" opacity="0.9"/>
-          <path d="M72 70 C66 68 64 74 70 78 C76 82 79 75 72 70 Z" fill="var(--cat-belly)"/>
-          <path d="M92 72 C86 70 83 77 89 82 C95 87 99 79 92 72 Z" fill="var(--cat-belly)"/>
+          <path d="M56 78 C47 76 44 88 53 95 C62 102 71 94 68 84 C66 79 62 79 56 78 Z" fill="var(--cat-spot)" opacity="0.85" filter="url(#furRough)"/>
+          <path d="M90 106 C82 104 77 112 85 118 C93 124 102 115 95 109 Z" fill="var(--cat-spot)" opacity="0.85" filter="url(#furRough)"/>
+          <path d="M82 74 C75 72 73 79 80 83 C87 87 90 79 82 74 Z" fill="url(#bellyGrad)" opacity="0.9" filter="url(#furRough)"/>
         </g>
         <g class="pat-group pat-tuxedo">
-          <path d="M88 94 C84 86 92 76 104 76 C113 76 116 86 111 95 C106 104 92 103 88 94 Z" fill="url(#bellyGrad)"/>
+          <path d="M100 100 C96 90 105 78 118 78 C128 78 131 90 125 100 C119 110 104 109 100 100 Z" fill="url(#bellyGrad)" filter="url(#furRough)"/>
         </g>
       </g>
-
-      <!-- Шерстинки -->
-      <g class="cat-fur-strand" stroke="#fff" stroke-width="1.2" opacity="0.38" fill="none">
-        <path d="M64 78 Q68 84 66 90"/><path d="M78 74 Q82 81 80 88"/><path d="M94 76 Q97 82 95 89"/><path d="M56 90 Q60 96 58 102"/>
+      <g class="cat-fur-strand" stroke="#fff9eb" stroke-width="1" opacity="0.32">
+        <path d="M72 86 Q77 93 74 100"/><path d="M88 82 Q92 90 90 98"/><path d="M106 84 Q110 91 108 99"/><path d="M64 98 Q68 105 66 112"/>
       </g>
-      <g class="cat-fur-strand" stroke="#2e1a0c" stroke-width="1.1" opacity="0.25" fill="none">
-        <path d="M70 84 Q73 90 71 96"/><path d="M86 82 Q89 88 87 94"/><path d="M104 82 Q106 88 104 94"/>
+      <g class="cat-fur-strand" stroke="#2e190b" stroke-width="0.95" opacity="0.28">
+        <path d="M78 92 Q82 99 79 106"/><path d="M96 90 Q99 97 97 104"/><path d="M114 90 Q117 97 115 104"/>
       </g>
-
-      <!-- Пушистая грудка поверх узора -->
-      <path class="cat-part" d="M102 70 Q110 76 114 88 Q120 80 124 74 Q130 82 129 92 Q120 96 112 90 Q106 86 102 70 Z" fill="url(#bellyGrad)"/>
-      <path d="M108 78 L106 86 M116 79 L116 88 M122 80 L123 90" class="cat-fur-strand" stroke="#b09066" stroke-width="1.1" opacity="0.7" fill="none"/>
-
-      <!-- Передние лапы -->
-      <g class="cat-leg-fl">${pawSock(102, 94, 14, 26)}</g>
-      ${pawSock(117, 94, 14, 26)}
-
-      <!-- Ошейник -->
-      ${collarAt(129, 80, 22, catConfig.collar)}
-
-      <!-- Голова -->
-      <g transform="translate(140 60)">
+      <g class="cat-leg-fl">${paw(112, 127, 1.05)}</g>
+      ${paw(128, 127, 1.05)}
+      ${collarAt(142, 88, 22, catConfig.collar)}
+      <g transform="translate(154 66)">
         ${ears}
         ${cheekFluff}
-        <ellipse class="cat-part" cx="0" cy="0" rx="21" ry="18.5" fill="url(#furGrad)"/>
-        <path d="M-5 -19 L-2 -13 L0 -17 L2 -13 L5 -19" fill="var(--cat-fur)" stroke="rgba(50,30,15,.3)" stroke-width="1.3"/>
+        <g filter="url(#furRough)">
+          <ellipse class="cat-part" cx="0" cy="0" rx="20" ry="17.5" fill="url(#furGrad)"/>
+        </g>
+        <path d="M-12 13 Q0 20 12 13 Q6 17 0 17 Q-6 17 -12 13 Z" fill="rgba(28,13,4,.35)"/>
+        <path d="M-5 -18 L-2 -12.5 L0 -16.5 L2 -12.5 L5 -18" fill="var(--cat-fur)" stroke="rgba(45,25,10,.22)" stroke-width="0.9"/>
         <g clip-path="url(#clipWalkHead)">
-          <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="2.8" stroke-linecap="round" fill="none" opacity="0.85">
-            <path d="M-6 -14 L-3 -9 M0 -15 L0 -9 M6 -14 L3 -9"/>
-            <path d="M-21 -1 L-15 0 M-21 4 L-15 4 M21 -1 L15 0 M21 4 L15 4"/>
+          <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.75" filter="url(#furRough)">
+            <path d="M-6 -14 L-3 -8.5 M0 -15 L0 -8.5 M6 -14 L3 -8.5"/>
+            <path d="M-20 -1 L-14 0 M-20 4 L-14 4 M20 -1 L14 0 M20 4 L14 4"/>
           </g>
-          <g class="pat-group pat-spots" fill="var(--cat-spot)" opacity="0.85">
+          <g class="pat-group pat-spots" fill="var(--cat-spot)" opacity="0.78" filter="url(#furRough)">
             <path d="M-14 -14 C-19 -9 -14 -2 -8 -4 C-3 -6 -7 -16 -14 -14 Z"/>
-            <path d="M11 5 C6 5 6 12 11 12 C16 12 16 5 11 5 Z"/>
           </g>
-          <g class="pat-group pat-tuxedo"><path d="M-12 8 C-12 2 12 2 12 8 C12 16 -12 16 -12 8 Z" fill="url(#bellyGrad)"/></g>
-          <g class="pat-group pat-calico" opacity="0.9">
+          <g class="pat-group pat-tuxedo">
+            <path d="M-12 7 C-12 1 12 1 12 7 C12 16 -12 16 -12 7 Z" fill="url(#bellyGrad)"/>
+          </g>
+          <g class="pat-group pat-calico" opacity="0.85" filter="url(#furRough)">
             <path d="M6 -17 C13 -19 19 -10 14 -3 C10 1 3 -6 6 -17 Z" fill="var(--cat-spot)"/>
-            <path d="M-12 4 C-18 6 -16 14 -8 12 C-2 10 -6 4 -12 4 Z" fill="var(--cat-belly)"/>
           </g>
         </g>
-        <path d="M-8 10 L-11 13 M8 10 L11 13 M-10 5 L-13 6 M10 5 L13 6" class="cat-fur-strand" stroke="#fff" stroke-width="1.1" opacity="0.45" fill="none"/>
+        <g class="cat-fur-strand" stroke="#fff" stroke-width="0.95" opacity="0.4">
+          <path d="M-8 9.5 L-11 12.5 M8 9.5 L11 12.5 M-10 4.5 L-13 5.5 M10 4.5 L13 5.5"/>
+        </g>
         ${eyeOpen}${muzzle}${whiskers}
         ${faceGroup}
-        ${hatsAt(0, -21, 1)}
+        ${hatsAt(0, -20, 1)}
       </g>
     </g>
 
-    <!-- ========== ПОЗА 2: СИДИТ ========== -->
+    <!-- ПОЗА 2: СИДИТ -->
     <g class="pose pose-sit">
-      <ellipse cx="94" cy="136" rx="46" ry="6.5" fill="rgba(20,12,5,.25)"/>
-
-      <!-- Хвост -->
+      <ellipse cx="102" cy="148" rx="52" ry="7" fill="rgba(16,9,3,.28)" filter="url(#softBlur)"/>
       <g class="cat-tail">
-        <path class="cat-part" d="M106 108 C138 112 158 94 150 68 C146 52 130 50 130 62 C130 76 120 90 100 94 Z" fill="url(#furGrad)"/>
-        <path d="M148 80 L156 82 M146 68 L154 66" stroke="var(--cat-fur)" stroke-width="3.2" stroke-linecap="round"/>
-        <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="4.2" stroke-linecap="round" fill="none" opacity="0.82">
-          <path d="M112 104 Q114 98 113 92"/><path d="M126 102 Q128 94 124 88"/><path d="M140 92 Q139 84 134 81"/>
+        <g filter="url(#furRough)">
+          <path class="cat-part" d="M116 116 C150 122 172 102 164 74 C160 57 142 54 142 67 C142 82 130 98 108 102 Z" fill="url(#furGrad)"/>
         </g>
-        <path d="M144 60 C139 52 128 54 129 64 C130 72 140 74 145 68 C148 64 147 62 144 60 Z" fill="url(#bellyGrad)" opacity="0.92"/>
-        <path d="M116 102 Q122 98 124 92 M134 94 Q138 88 137 82" class="cat-fur-strand" stroke="#fff" stroke-width="1.2" opacity="0.35" fill="none"/>
+        <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="3.8" stroke-linecap="round" fill="none" opacity="0.72" filter="url(#furRough)">
+          <path d="M122 112 Q124 105 123 98"/><path d="M138 110 Q140 101 136 94"/><path d="M153 98 Q151 89 146 86"/>
+        </g>
+        <path d="M158 64 C152 55 140 58 141 69 C142 78 153 80 159 73 C162 69 161 66 158 64 Z" fill="url(#bellyGrad)" opacity="0.9"/>
+        <g class="cat-fur-strand" stroke="#fff" stroke-width="1" opacity="0.32">
+          <path d="M128 110 Q134 104 136 98"/><path d="M146 100 Q150 94 149 88"/>
+        </g>
       </g>
-
-      <!-- Тело -->
-      <path class="cat-part" d="M58 110 C50 84 62 62 92 60 C122 62 132 84 124 110 C118 124 106 128 92 128 C78 128 64 124 58 110 Z" fill="url(#furGrad)"/>
-      <path d="M64 122 Q92 132 118 122 Q110 126 92 126 Q74 126 64 122 Z" fill="rgba(35,18,5,.25)"/>
-      <path d="M56 90 L49 96 L57 100 M126 90 L133 96 L125 100 M62 120 L58 126 L66 124 M122 120 L126 126 L118 124" fill="var(--cat-fur)" stroke="rgba(50,30,15,.3)" stroke-width="1.3"/>
-
+      <g filter="url(#furRough)">
+        <path class="cat-part" d="M66 120 C56 92 68 66 100 64 C132 66 144 92 134 120 C128 136 114 140 100 140 C84 140 72 136 66 120 Z" fill="url(#furGrad)"/>
+      </g>
+      <path d="M72 86 C78 68 92 64 100 64 C116 64 128 72 133 88 C126 74 114 70 100 70 C86 70 76 76 72 86 Z" fill="url(#furRim)"/>
+      <path d="M70 132 Q100 144 128 132 Q118 138 100 138 Q80 138 70 132 Z" fill="rgba(28,13,4,.3)"/>
+      <g fill="var(--cat-fur)" stroke="rgba(45,25,10,.22)" stroke-width="0.9">
+        <path d="M64 98 L56 104 L65 108 M136 98 L144 104 L135 108"/>
+        <path d="M70 128 L65 135 L74 133 M130 128 L135 135 L126 133"/>
+      </g>
       <g clip-path="url(#clipSitBody)">
-        <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="5.8" fill="none" stroke-linecap="round" opacity="0.82">
-          <path d="M64 68 Q58 82 61 102"/><path d="M70 62 Q65 74 67 86"/>
-          <path d="M120 68 Q126 82 123 102"/><path d="M114 62 Q119 74 117 86"/>
+        <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="5.2" fill="none" stroke-linecap="round" opacity="0.72" filter="url(#furRough)">
+          <path d="M72 72 Q65 88 68 110"/><path d="M79 66 Q73 80 75 94"/><path d="M128 72 Q135 88 132 110"/><path d="M121 66 Q127 80 125 94"/>
         </g>
-        <g class="pat-group pat-spots" fill="var(--cat-spot)" opacity="0.86">
-          <path d="M58 80 C51 80 49 90 56 97 C63 103 71 96 66 88 C64 82 62 80 58 80 Z"/>
-          <path d="M122 84 C115 82 111 91 118 98 C125 104 133 98 128 89 C126 86 125 85 122 84 Z"/>
-          <path d="M64 108 C59 106 57 112 63 115 C69 118 73 112 64 108 Z"/>
+        <g class="pat-group pat-spots" fill="var(--cat-spot)" opacity="0.78" filter="url(#furRough)">
+          <path d="M66 88 C58 88 56 98 63 105 C70 111 78 104 73 96 C71 90 69 88 66 88 Z"/>
+          <path d="M134 92 C127 90 123 99 130 106 C137 112 145 106 140 97 C138 94 137 93 134 92 Z"/>
         </g>
         <g class="pat-group pat-calico">
-          <path d="M54 88 C47 86 46 100 55 106 C64 112 72 103 65 95 C62 91 59 90 54 88 Z" fill="var(--cat-spot)" opacity="0.9"/>
-          <path d="M120 66 C115 62 109 69 114 75 C119 81 127 75 120 66 Z" fill="var(--cat-spot)" opacity="0.9"/>
-          <path d="M118 96 C113 94 111 102 118 107 C125 111 129 102 118 96 Z" fill="var(--cat-belly)"/>
+          <path d="M62 96 C54 94 53 108 62 114 C71 120 79 111 72 103 C69 99 66 98 62 96 Z" fill="var(--cat-spot)" opacity="0.85" filter="url(#furRough)"/>
+          <path d="M132 72 C127 68 121 75 126 81 C131 87 139 81 132 72 Z" fill="var(--cat-spot)" opacity="0.85" filter="url(#furRough)"/>
         </g>
       </g>
-
-      <g class="cat-fur-strand" stroke="#fff" stroke-width="1.2" opacity="0.38" fill="none">
-        <path d="M64 80 Q67 88 64 96"/><path d="M72 88 Q75 96 72 104"/><path d="M120 80 Q117 88 120 96"/><path d="M112 88 Q109 96 112 104"/>
+      <g class="cat-fur-strand" stroke="#fff" stroke-width="1" opacity="0.32">
+        <path d="M72 88 Q75 96 72 104"/><path d="M80 96 Q83 104 80 112"/><path d="M128 88 Q125 96 128 104"/><path d="M120 96 Q117 104 120 112"/>
       </g>
-
-      <!-- Пушистая грудка ПОВЕРХ узора -->
-      <path class="cat-part" d="M76 64 Q72 76 70 96 Q76 90 80 100 Q86 92 92 102 Q98 92 104 100 Q108 90 114 96 Q112 76 108 64 Q100 70 92 70 Q84 70 76 64 Z" fill="url(#bellyGrad)"/>
-      <path d="M80 74 L78 84 M86 72 L86 86 M92 72 L92 86 M98 74 L100 84 M76 88 L74 96 M108 88 L110 96" class="cat-fur-strand" stroke="#b09066" stroke-width="1.1" opacity="0.7" fill="none"/>
-
-      <!-- Передние лапы -->
-      ${pawSock(76, 102, 13.5, 25)}
-      ${pawSock(95, 102, 13.5, 25)}
-
-      <!-- Ошейник -->
-      ${collarAt(92, 70, 0, catConfig.collar)}
-
-      <!-- Голова -->
-      <g transform="translate(92 46)">
+      <g filter="url(#furRough)">
+        <path class="cat-part" d="M82 70 Q77 82 75 102 Q81 96 86 106 Q92 98 98 108 Q104 98 110 106 Q115 96 121 102 Q119 82 114 70 Q106 75 98 75 Q90 75 82 70 Z" fill="url(#bellyGrad)"/>
+      </g>
+      <g class="cat-fur-strand" stroke="#b59468" stroke-width="1" opacity="0.68">
+        <path d="M86 80 L84 90 M92 78 L92 92 M98 78 L98 92 M104 80 L106 90 M82 94 L80 102 M114 94 L116 102"/>
+      </g>
+      ${paw(84, 132, 1)}
+      ${paw(102, 132, 1)}
+      ${collarAt(98, 76, 0, catConfig.collar)}
+      <g transform="translate(98 52)">
         ${ears}
         ${cheekFluff}
-        <ellipse class="cat-part" cx="0" cy="0" rx="21" ry="18.5" fill="url(#furGrad)"/>
-        <path d="M-5 -19 L-2 -13 L0 -17 L2 -13 L5 -19" fill="var(--cat-fur)" stroke="rgba(50,30,15,.3)" stroke-width="1.3"/>
+        <g filter="url(#furRough)">
+          <ellipse class="cat-part" cx="0" cy="0" rx="20" ry="17.5" fill="url(#furGrad)"/>
+        </g>
+        <path d="M-12 13 Q0 20 12 13 Q6 17 0 17 Q-6 17 -12 13 Z" fill="rgba(28,13,4,.35)"/>
+        <path d="M-5 -18 L-2 -12.5 L0 -16.5 L2 -12.5 L5 -18" fill="var(--cat-fur)" stroke="rgba(45,25,10,.22)" stroke-width="0.9"/>
         <g clip-path="url(#clipSitHead)">
-          <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="2.8" stroke-linecap="round" fill="none" opacity="0.85">
-            <path d="M-6 -14 L-3 -9 M0 -15 L0 -9 M6 -14 L3 -9"/>
-            <path d="M-21 -1 L-15 0 M-21 4 L-15 4 M21 -1 L15 0 M21 4 L15 4"/>
+          <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.75" filter="url(#furRough)">
+            <path d="M-6 -14 L-3 -8.5 M0 -15 L0 -8.5 M6 -14 L3 -8.5"/>
+            <path d="M-20 -1 L-14 0 M-20 4 L-14 4 M20 -1 L14 0 M20 4 L14 4"/>
           </g>
-          <g class="pat-group pat-spots" fill="var(--cat-spot)" opacity="0.85">
+          <g class="pat-group pat-spots" fill="var(--cat-spot)" opacity="0.78" filter="url(#furRough)">
             <path d="M-14 -14 C-19 -9 -14 -2 -8 -4 C-3 -6 -7 -16 -14 -14 Z"/>
-            <path d="M11 5 C6 5 6 12 11 12 C16 12 16 5 11 5 Z"/>
           </g>
-          <g class="pat-group pat-tuxedo"><path d="M-12 8 C-12 2 12 2 12 8 C12 16 -12 16 -12 8 Z" fill="url(#bellyGrad)"/></g>
-          <g class="pat-group pat-calico" opacity="0.9">
+          <g class="pat-group pat-tuxedo">
+            <path d="M-12 7 C-12 1 12 1 12 7 C12 16 -12 16 -12 7 Z" fill="url(#bellyGrad)"/>
+          </g>
+          <g class="pat-group pat-calico" opacity="0.85" filter="url(#furRough)">
             <path d="M6 -17 C13 -19 19 -10 14 -3 C10 1 3 -6 6 -17 Z" fill="var(--cat-spot)"/>
-            <path d="M-12 4 C-18 6 -16 14 -8 12 C-2 10 -6 4 -12 4 Z" fill="var(--cat-belly)"/>
           </g>
         </g>
-        <path d="M-8 10 L-11 13 M8 10 L11 13 M-10 5 L-13 6 M10 5 L13 6" class="cat-fur-strand" stroke="#fff" stroke-width="1.1" opacity="0.45" fill="none"/>
+        <g class="cat-fur-strand" stroke="#fff" stroke-width="0.95" opacity="0.4">
+          <path d="M-8 9.5 L-11 12.5 M8 9.5 L11 12.5 M-10 4.5 L-13 5.5 M10 4.5 L13 5.5"/>
+        </g>
         ${eyeOpen}${muzzle}${whiskers}
         ${faceGroup}
-        ${hatsAt(0, -21, 1)}
+        ${hatsAt(0, -20, 1)}
       </g>
     </g>
 
-    <!-- ========== ПОЗА 3: КЛУБОЧЕК ========== -->
+    <!-- ПОЗА 3: КЛУБОЧЕК -->
     <g class="pose pose-curl">
-      <ellipse cx="96" cy="132" rx="56" ry="7" fill="rgba(20,12,5,.25)"/>
-      <path class="cat-part" d="M44 106 C40 80 64 66 96 66 C130 66 148 82 144 106 C140 122 116 128 90 128 C62 128 46 122 44 106 Z" fill="url(#furGrad)"/>
-      <path d="M86 66 L90 60 L95 66 L101 61 L105 67 M120 74 L127 72 L124 79 M136 98 L143 100 L138 105" fill="var(--cat-fur)" stroke="rgba(50,30,15,.3)" stroke-width="1.3"/>
+      <ellipse cx="104" cy="144" rx="64" ry="7.5" fill="rgba(16,9,3,.28)" filter="url(#softBlur)"/>
+      <g filter="url(#furRough)">
+        <path class="cat-part" d="M48 116 C44 88 70 72 106 72 C144 72 164 90 160 116 C156 134 128 140 98 140 C68 140 50 134 48 116 Z" fill="url(#furGrad)"/>
+      </g>
+      <path d="M58 96 C70 76 96 72 118 73 C132 74 144 80 152 90 C140 80 122 78 102 78 C80 78 66 84 58 96 Z" fill="url(#furRim)"/>
       <g clip-path="url(#clipCurlBody)">
-        <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="5.8" fill="none" stroke-linecap="round" opacity="0.82">
-          <path d="M58 76 Q76 66 94 74"/><path d="M52 92 Q76 78 104 88"/><path d="M66 110 Q88 94 118 102"/><path d="M98 69 Q108 76 106 88"/>
+        <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="5.2" fill="none" stroke-linecap="round" opacity="0.72" filter="url(#furRough)">
+          <path d="M64 82 Q84 72 104 80"/><path d="M58 100 Q84 84 116 96"/><path d="M74 120 Q98 102 130 112"/><path d="M110 76 Q121 83 119 96"/>
         </g>
-        <g class="pat-group pat-spots" fill="var(--cat-spot)" opacity="0.86">
-          <path d="M92 74 C80 70 72 80 79 89 C86 98 101 93 101 82 C101 76 98 76 92 74 Z"/>
-          <path d="M64 98 C57 96 53 104 60 110 C67 116 75 108 68 102 Z"/>
-          <path d="M112 94 C105 92 101 100 108 106 C115 112 121 103 112 94 Z"/>
+        <g class="pat-group pat-spots" fill="var(--cat-spot)" opacity="0.78" filter="url(#furRough)">
+          <path d="M104 82 C90 78 82 89 90 99 C98 109 114 103 114 91 C114 84 110 84 104 82 Z"/>
+          <path d="M72 108 C64 106 60 115 68 122 C76 128 85 120 77 113 Z"/>
         </g>
         <g class="pat-group pat-calico">
-          <path d="M94 70 C82 68 72 79 82 90 C92 101 109 92 106 79 C105 73 100 71 94 70 Z" fill="var(--cat-spot)" opacity="0.9"/>
-          <path d="M62 96 C54 96 52 106 62 110 C72 114 78 104 68 98 Z" fill="var(--cat-belly)"/>
-          <path d="M112 92 C105 92 103 100 110 104 C117 108 121 98 112 92 Z" fill="var(--cat-spot)" opacity="0.9"/>
+          <path d="M106 78 C92 76 82 88 93 100 C104 112 123 102 120 88 C119 81 113 79 106 78 Z" fill="var(--cat-spot)" opacity="0.85" filter="url(#furRough)"/>
+          <path d="M70 106 C61 106 59 117 70 122 C81 126 88 115 77 109 Z" fill="url(#bellyGrad)"/>
         </g>
-        <g class="pat-group pat-tuxedo"><path d="M58 102 C50 100 46 110 56 116 C66 122 78 116 70 108 C67 104 62 103 58 102 Z" fill="url(#bellyGrad)"/></g>
+        <g class="pat-group pat-tuxedo">
+          <path d="M64 112 C55 110 51 121 62 128 C73 134 86 127 78 119 C74 115 69 113 64 112 Z" fill="url(#bellyGrad)" filter="url(#furRough)"/>
+        </g>
       </g>
-
-      <g class="cat-fur-strand" stroke="#fff" stroke-width="1.2" opacity="0.38" fill="none">
-        <path d="M78 78 Q86 74 94 80"/><path d="M92 90 Q102 86 110 92"/><path d="M72 98 Q82 94 90 100"/>
+      <g class="cat-fur-strand" stroke="#fff" stroke-width="1" opacity="0.32">
+        <path d="M88 86 Q97 82 106 88"/><path d="M102 98 Q113 94 122 100"/><path d="M80 108 Q91 103 100 110"/>
       </g>
-
-      <!-- Обёрнутый хвост -->
       <g class="cat-tail">
-        <path class="cat-part" d="M138 102 C144 122 102 132 60 124 C46 121 40 112 48 104 C54 106 56 114 66 116 C92 122 122 114 122 96 Z" fill="url(#furGrad)"/>
-        <path d="M64 122 L68 129 L73 123 M44 116 L38 120 L46 124" fill="var(--cat-fur)" stroke="rgba(50,30,15,.3)" stroke-width="1.3"/>
-        <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="4.2" stroke-linecap="round" fill="none" opacity="0.82">
-          <path d="M118 116 Q116 122 114 126"/><path d="M100 120 Q100 126 98 130"/><path d="M82 121 Q82 127 81 131"/>
+        <g filter="url(#furRough)">
+          <path class="cat-part" d="M152 112 C158 134 112 144 66 136 C50 133 44 124 52 115 C59 117 61 125 72 128 C100 134 134 126 134 106 Z" fill="url(#furGrad)"/>
         </g>
-        <path d="M50 104 C44 106 42 116 50 120 C58 124 64 116 60 108 C58 104 54 103 50 104 Z" fill="url(#bellyGrad)" opacity="0.92"/>
-        <path d="M68 118 Q80 122 92 120" class="cat-fur-strand" stroke="#fff" stroke-width="1.2" opacity="0.35" fill="none"/>
+        <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="3.8" stroke-linecap="round" fill="none" opacity="0.72" filter="url(#furRough)">
+          <path d="M130 128 Q128 134 126 138"/><path d="M110 132 Q110 138 108 142"/><path d="M90 133 Q90 139 89 143"/>
+        </g>
+        <path d="M54 115 C48 117 46 127 54 132 C62 136 68 128 64 120 C62 115 58 114 54 115 Z" fill="url(#bellyGrad)" opacity="0.9"/>
+        <g class="cat-fur-strand" stroke="#fff" stroke-width="1" opacity="0.32">
+          <path d="M74 130 Q87 134 100 132"/>
+        </g>
       </g>
-
-      <ellipse class="cat-paw-sock" cx="48" cy="120" rx="9.5" ry="5.5" fill="var(--cat-belly)"/>
-      <ellipse class="cat-paw-sock" cx="64" cy="123" rx="9.5" ry="5.5" fill="var(--cat-belly)"/>
-
-      ${collarAt(80, 110, 36, catConfig.collar)}
-
-      <!-- Спящая голова -->
-      <g transform="translate(58 98) rotate(-12)">
+      <ellipse cx="52" cy="132" rx="10" ry="5.5" fill="url(#bellyGrad)"/>
+      <ellipse cx="68" cy="135" rx="10" ry="5.5" fill="url(#bellyGrad)"/>
+      ${collarAt(84, 122, 36, catConfig.collar)}
+      <g transform="translate(62 108) rotate(-12)">
         ${ears}
         ${cheekFluff}
-        <ellipse class="cat-part" cx="0" cy="0" rx="20" ry="17.5" fill="url(#furGrad)"/>
+        <g filter="url(#furRough)">
+          <ellipse class="cat-part" cx="0" cy="0" rx="19.5" ry="17" fill="url(#furGrad)"/>
+        </g>
         <g clip-path="url(#clipCurlHead)">
-          <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="0.85">
+          <g class="pat-group pat-tabby" stroke="var(--cat-spot)" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0.75" filter="url(#furRough)">
             <path d="M-5 -13 L-2 -8 M0 -14 L0 -8 M5 -13 L2 -8"/>
             <path d="M-19 -1 L-13 0 M19 -1 L13 0"/>
           </g>
-          <g class="pat-group pat-spots" fill="var(--cat-spot)" opacity="0.85">
+          <g class="pat-group pat-spots" fill="var(--cat-spot)" opacity="0.78" filter="url(#furRough)">
             <path d="M-13 -13 C-18 -9 -13 -3 -7 -5 C-2 -7 -5 -15 -13 -13 Z"/>
-            <path d="M10 4 C5 4 5 11 10 11 C15 11 15 4 10 4 Z"/>
           </g>
-          <g class="pat-group pat-calico" opacity="0.9"><path d="M6 -16 C12 -18 18 -9 13 -3 C9 1 2 -6 6 -16 Z" fill="var(--cat-spot)"/></g>
+          <g class="pat-group pat-calico" opacity="0.85" filter="url(#furRough)">
+            <path d="M6 -16 C12 -18 18 -9 13 -3 C9 1 2 -6 6 -16 Z" fill="var(--cat-spot)"/>
+          </g>
         </g>
         ${eyeClosed}${muzzle}${whiskers}
         ${faceGroup}
-        ${hatsAt(0, -20, 0.95)}
+        ${hatsAt(0, -19, 0.95)}
       </g>
-
       <g class="zzz" fill="#f6d573" font-family="Cinzel, serif" font-weight="700" opacity="0">
-        <text x="94" y="60" font-size="14">z</text>
-        <text x="105" y="46" font-size="11">z</text>
-        <text x="113" y="34" font-size="8">z</text>
+        <text x="100" y="66" font-size="14">z</text>
+        <text x="111" y="52" font-size="11">z</text>
+        <text x="119" y="40" font-size="8">z</text>
       </g>
     </g>
   </svg>`;
@@ -3311,20 +3324,16 @@ function buildCatSvgMarkup() {
 function applyCatAppearance() {
   const el = document.getElementById('tavernCat');
   if (!el) return;
-
   const fur = catConfig.fur || DEFAULT_CAT_CONFIG.fur;
   const spot = catConfig.spotColor || DEFAULT_CAT_CONFIG.spotColor;
-
   el.style.setProperty('--cat-fur', fur);
-  el.style.setProperty('--cat-fur-dark', shadeHex(fur, -32));
-  el.style.setProperty('--cat-fur-light', shadeHex(fur, 24));
+  el.style.setProperty('--cat-fur-dark', shadeHex(fur, -34));
+  el.style.setProperty('--cat-fur-light', shadeHex(fur, 26));
   el.style.setProperty('--cat-spot', spot);
   el.style.setProperty('--cat-spot-dark', shadeHex(spot, -30));
-  el.style.setProperty('--cat-belly', '#f8eedb');
-
+  el.style.setProperty('--cat-belly', '#fbf2e3');
   const collarObj = CAT_COLLARS.find(c => c.id === catConfig.collar) || CAT_COLLARS[0];
   el.style.setProperty('--collar-color', collarObj.color || '#9e2a22');
-
   el.dataset.pattern = catConfig.pattern || 'none';
   el.dataset.collar = catConfig.collar || 'none';
   el.dataset.hat = catConfig.hat || 'none';
@@ -3358,9 +3367,7 @@ async function saveCatConfig() {
   if (!currentUserProfile.cosmetic) currentUserProfile.cosmetic = {};
   currentUserProfile.cosmetic.cat = { ...catConfig };
   try {
-    await sb.from('profiles')
-      .update({ cosmetic: currentUserProfile.cosmetic })
-      .eq('id', currentUserProfile.id);
+    await sb.from('profiles').update({ cosmetic: currentUserProfile.cosmetic }).eq('id', currentUserProfile.id);
   } catch (e) {
     console.warn('saveCatConfig:', e);
   }
@@ -3368,7 +3375,6 @@ async function saveCatConfig() {
 
 function syncCatCustomizationUI() {
   if (!document.getElementById('catFurPresets')) return;
-
   document.getElementById('catFurPresets').innerHTML = CAT_FUR_PRESETS.map(c => `
     <button type="button" class="cat-color-dot ${catConfig.fur === c ? 'selected' : ''}" style="background:${c};" data-cat-fur="${c}" title="${c}"></button>
   `).join('');
@@ -3432,9 +3438,9 @@ function getCatEls() {
 
 function getCatSize() {
   const { cat } = getCatEls();
-  const w = cat ? cat.offsetWidth : 200;
+  const w = cat ? cat.offsetWidth : 210;
   const h = cat ? cat.offsetHeight : 150;
-  return { w: w || 200, h: h || 150 };
+  return { w: w || 210, h: h || 150 };
 }
 
 function setCatPose(poseClass) {
@@ -3567,21 +3573,16 @@ function catOnViewChange(viewName) {
 function catTick(now) {
   const dt = Math.min(0.05, (now - catLastFrame) / 1000);
   catLastFrame = now;
-
   const { cat } = getCatEls();
   if (!cat) { requestAnimationFrame(catTick); return; }
-
   if (currentUserProfile && currentUserProfile.id !== catLastLoadedProfileId) {
     loadCatConfigFromProfile();
   }
-
   const { w: catW, h: catH } = getCatSize();
   const minX = 8;
   const maxX = Math.max(minX + 20, window.innerWidth - catW - 8);
   catX = Math.max(minX, Math.min(maxX, catX));
-
   if (catCooldown > 0) catCooldown -= dt;
-
   const catCenterX = catX + catW / 2;
   const catCenterY = window.innerHeight - catH / 2;
   const distToMouse = Math.hypot(catMouseX - catCenterX, catMouseY - catCenterY);
@@ -3602,8 +3603,7 @@ function catTick(now) {
     return;
   }
 
-  if (nearMouse && catCooldown <= 0 &&
-      (catState === 'walk' || catState === 'idle' || catState === 'read')) {
+  if (nearMouse && catCooldown <= 0 && (catState === 'walk' || catState === 'idle' || catState === 'read')) {
     showCatGrass(true);
     startCatHunt(catMouseX);
   } else if (!nearMouse && (catState === 'crouch' || catState === 'windup')) {
