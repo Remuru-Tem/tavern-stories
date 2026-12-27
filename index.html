@@ -698,6 +698,113 @@ select option{background:#fffdf6;color:var(--ink);}
 @media(max-width:640px){
   .floating-home-btn{width:42px;height:42px;font-size:1.1rem;bottom:14px;left:14px;}
 }
+  /* Аватарка + огонёк */
+.friend-avatar-wrap {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+}
+.friend-avatar {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--amber-soft), var(--bark-amber));
+  color: #fff;
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 18px;
+}
+.friend-avatar img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.fp-header .friend-avatar {
+  font-size: 24px;
+}
+.online-flame {
+  position: absolute; right: -3px; bottom: -2px;
+  width: 15px; height: 15px;
+  opacity: 0; transform: scale(0);
+  transition: opacity .25s ease, transform .25s ease;
+  pointer-events: none;
+}
+.friend-avatar-wrap.is-online .online-flame {
+  opacity: 1; transform: scale(1);
+}
+.online-flame::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 70%, #fff6c2 0%, #ffb703 45%, #ff6b00 75%, #d62828 100%);
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  border: 1.5px solid #f7f3dc;
+  transform-origin: 50% 85%;
+  animation: flameFlicker .9s ease-in-out infinite alternate, flameGlow 1.6s ease-in-out infinite;
+}
+.online-flame__core {
+  position: absolute; left: 50%; bottom: 2px;
+  width: 6px; height: 8px; margin-left: -3px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: linear-gradient(to top, #fffdf0, #ffe066);
+  animation: coreDance .7s ease-in-out infinite alternate;
+}
+.online-flame::after {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: 12px; height: 12px; margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 183, 3, .85);
+  animation: sparkRing 2s ease-out infinite;
+}
+@keyframes flameFlicker {
+  0% { transform: scale(1, 1) skewX(0deg); }
+  25% { transform: scale(.95, 1.08) skewX(-4deg); }
+  50% { transform: scale(1.05, .95) skewX(3deg); }
+  75% { transform: scale(.96, 1.06) skewX(-2deg); }
+  100% { transform: scale(1.03, 1.02) skewX(2deg); }
+}
+@keyframes flameGlow {
+  0%, 100% { box-shadow: 0 0 5px #ffb703, 0 0 12px rgba(255,120,0,.8), 0 0 20px rgba(255,60,0,.35); }
+  50% { box-shadow: 0 0 8px #ffe066, 0 0 18px rgba(255,140,0,.95), 0 0 28px rgba(255,80,0,.55); }
+}
+@keyframes coreDance {
+  from { transform: translateX(-.5px) scale(1); opacity: .95; }
+  to { transform: translateX(.5px) scale(1.15, .9); opacity: 1; }
+}
+@keyframes sparkRing {
+  0% { transform: scale(.6); opacity: .85; }
+  70% { transform: scale(2.1); opacity: 0; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+/* Окно профиля друга */
+.fp-modal {
+  position: fixed; inset: 0;
+  background: rgba(20, 25, 15, .55);
+  backdrop-filter: blur(3px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 2000; padding: 16px;
+}
+.fp-modal.hidden { display: none; }
+.fp-card {
+  position: relative; width: 100%; max-width: 520px; max-height: 85vh;
+  overflow-y: auto; background: #f4f7e8; color: #2f3324;
+  border-radius: 20px; padding: 24px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.35);
+  border: 1px solid #d9e0c5;
+}
+.fp-close {
+  position: absolute; top: 12px; right: 14px;
+  border: none; background: transparent;
+  font-size: 26px; cursor: pointer; color: #5b6245; line-height: 1;
+}
+.fp-header { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.fp-header .friend-avatar-wrap { width: 64px; height: 64px; }
+.fp-name { margin: 0; font-size: 22px; font-weight: 700; }
+.fp-status { margin: 4px 0 0; font-size: 13px; color: #6c7454; }
+.fp-bio { margin: 10px 0 18px; font-size: 14px; line-height: 1.45; color: #444a35; white-space: pre-wrap; }
+.fp-section-title { margin: 18px 0 8px; font-size: 15px; font-weight: 700; color: #3f472d; border-bottom: 1px solid #d5ddc0; padding-bottom: 4px; }
+.fp-empty { font-size: 13px; color: #6c7454; font-style: italic; }
 </style>
 
 </head>
@@ -1862,12 +1969,15 @@ function renderFriendRow({ profile, friendship }) {
   }
 
   return `
-    <div class="friend-row">
+    <div class="friend-row" onclick="openFriendProfile('${profile.id}')" style="cursor:pointer">
       <div class="who">
-        <div class="mini-avatar">${avatar}</div>
+        <div class="friend-avatar-wrap" data-last-seen="${profile.last_seen || ''}">
+          <div class="friend-avatar">${avatar}</div>
+          <span class="online-flame"><span class="online-flame__core"></span></span>
+        </div>
         <div><span class="friend-name">${escapeHtml(profile.username || '—')}</span></div>
       </div>
-      <div class="card-actions">${actions}</div>
+      <div class="card-actions" onclick="event.stopPropagation()">${actions}</div>
     </div>`;
 }
 
@@ -2099,6 +2209,181 @@ document.getElementById('avatarUploadInput').addEventListener('change', async e 
    СТАРТ
    ========================================================= */
 loadCloudData();
+/* --- Онлайн-пульс --- */
+async function updateLastSeen() {
+  const { data: { user } } = await sb.auth.getUser();
+  if (!user) return;
+  await sb.from('profiles')
+    .update({ last_seen: new Date().toISOString() })
+    .eq('id', user.id);
+}
+
+let presenceTimer = null;
+function startPresenceHeartbeat() {
+  updateLastSeen();
+  if (presenceTimer) clearInterval(presenceTimer);
+  presenceTimer = setInterval(updateLastSeen, 60 * 1000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') updateLastSeen();
+  });
+}
+
+sb.auth.onAuthStateChange((_event, session) => {
+  if (session?.user) startPresenceHeartbeat();
+});
+updateLastSeen();
+setTimeout(() => {
+  sb.auth.getUser().then(({ data }) => {
+    if (data?.user) startPresenceHeartbeat();
+  });
+}, 500);
+
+function isUserOnline(lastSeenIso) {
+  if (!lastSeenIso) return false;
+  return (Date.now() - new Date(lastSeenIso).getTime()) < 3 * 60 * 1000;
+}
+
+function formatLastSeen(lastSeenIso) {
+  if (!lastSeenIso) return 'давно';
+  const diffMin = Math.floor((Date.now() - new Date(lastSeenIso).getTime()) / 60000);
+  if (diffMin < 1) return 'только что';
+  if (diffMin < 60) return `${diffMin} мин. назад`;
+  const diffH = Math.floor(diffMin / 60);
+  if (diffH < 24) return `${diffH} ч. назад`;
+  return 'давно';
+}
+
+function refreshOnlineFlames() {
+  document.querySelectorAll('.friend-avatar-wrap').forEach(wrap => {
+    wrap.classList.toggle('is-online', isUserOnline(wrap.dataset.lastSeen));
+  });
+}
+setInterval(refreshOnlineFlames, 5000);
+
+/* --- Профиль друга --- */
+async function openFriendProfile(userId) {
+  const modal = document.getElementById('friendProfileModal');
+  const body = document.getElementById('friendProfileBody');
+  if (!modal || !body) return;
+
+  modal.classList.remove('hidden');
+  body.innerHTML = '<p class="fp-empty">Загрузка профиля...</p>';
+
+  const { data: p, error } = await sb
+    .from('profiles')
+    .select('id, username, privacy, cosmetic, progress, last_seen')
+    .eq('id', userId)
+    .single();
+
+  if (error || !p) {
+    body.innerHTML = `<p class="fp-empty">Ошибка загрузки профиля</p>`;
+    return;
+  }
+
+  const online = isUserOnline(p.last_seen);
+  const cos = p.cosmetic || {};
+  const avatarHtml = cos.avatar_url
+    ? `<img src="${escapeHtml(cos.avatar_url)}" alt="">`
+    : escapeHtml((p.username || '?')[0].toUpperCase());
+
+  body.innerHTML = `
+    <div class="fp-header">
+      <div class="friend-avatar-wrap ${online ? 'is-online' : ''}" data-last-seen="${p.last_seen || ''}">
+        <div class="friend-avatar">${avatarHtml}</div>
+        <span class="online-flame"><span class="online-flame__core"></span></span>
+      </div>
+      <div>
+        <h2 class="fp-name">${escapeHtml(p.username || 'Без имени')}</h2>
+        <p class="fp-status">${online ? '🔥 В сети' : `Был(а) в сети ${formatLastSeen(p.last_seen)}`}</p>
+      </div>
+    </div>
+    <h3 class="fp-section-title">Достижения</h3>
+    <div id="fpAchievements"></div>
+    <h3 class="fp-section-title">Прочитанные истории</h3>
+    <div id="fpReads"></div>
+  `;
+
+  renderFriendProgress(p);
+}
+
+function closeFriendProfile() {
+  const modal = document.getElementById('friendProfileModal');
+  if (modal) modal.classList.add('hidden');
+}
+
+function getFriendStats(p) {
+  const u = p.progress || {};
+  let readCount = 0;
+  const genresRead = new Set();
+
+  Object.keys(u).forEach(sid => {
+    if (u[sid] && u[sid].read) {
+      readCount++;
+      const story = stories.find(s => s.id === sid);
+      if (story && story.genre) genresRead.add(story.genre);
+    }
+  });
+
+  const writtenCount = stories.filter(s =>
+    s.user_id === p.id || (s.author && s.author === p.username)
+  ).length;
+
+  return { readCount, writtenCount, genresCount: genresRead.size };
+}
+
+function renderFriendProgress(p) {
+  const achBox = document.getElementById('fpAchievements');
+  const readsBox = document.getElementById('fpReads');
+  if (!achBox || !readsBox) return;
+
+  const st = getFriendStats(p);
+  const unlockedIds = ACHIEVEMENTS.filter(a => a.test(st)).map(a => a.id);
+
+  achBox.innerHTML = `<div class="achievements-grid">${ACHIEVEMENTS.map(a => {
+    const on = unlockedIds.includes(a.id);
+    return `<div class="ach ${on ? '' : 'locked'}">
+      <div class="ach-icon">${a.icon}</div>
+      <div class="ach-body">
+        <strong>${a.title}</strong>
+        <span>${a.desc}</span>
+      </div>
+    </div>`;
+  }).join('')}</div>`;
+
+  if (p.privacy) {
+    readsBox.innerHTML = '<p class="fp-empty">Пользователь скрыл список прочитанного.</p>';
+    return;
+  }
+
+  const u = p.progress || {};
+  const readStories = Object.keys(u)
+    .filter(sid => u[sid] && u[sid].read)
+    .map(sid => {
+      const story = stories.find(s => s.id === sid);
+      return story ? { story, readAt: u[sid].ts || 0 } : null;
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.readAt - a.readAt);
+
+  if (!readStories.length) {
+    readsBox.innerHTML = '<p class="fp-empty">Пока ничего не прочитано.</p>';
+    return;
+  }
+
+  readsBox.innerHTML = `<div class="fp-reads">${readStories.map(({ story, readAt }) => `
+    <div class="fp-read-item">
+      <b>${escapeHtml(story.title)}</b>
+      ${story.author ? ` — ${escapeHtml(story.author)}` : ''}
+      <small>${escapeHtml(story.genre || '')}${readAt ? ` · ${new Date(readAt).toLocaleDateString('ru-RU')}` : ''}</small>
+    </div>
+  `).join('')}</div>`;
+}
 </script>
+  <div id="friendProfileModal" class="fp-modal hidden" onclick="if(event.target===this) closeFriendProfile()">
+  <div class="fp-card">
+    <button class="fp-close" onclick="closeFriendProfile()">×</button>
+    <div id="friendProfileBody">Загрузка...</div>
+  </div>
+</div>
 </body>
 </html>
