@@ -3431,6 +3431,26 @@ function buildCatSvgMarkup() {
     </g>
   </svg>`;
 }
+function applyCatAppearance() {
+  const cat = document.getElementById('tavernCat');
+  if (!cat) return;
+  const fur = catConfig.fur || DEFAULT_CAT_CONFIG.fur;
+  const spot = catConfig.spotColor || DEFAULT_CAT_CONFIG.spotColor;
+  const collar = CAT_COLLARS.find(c => c.id === (catConfig.collar || 'none'));
+  const belly = shadeHex(fur, 52);
+  cat.style.setProperty('--cat-fur', fur);
+  cat.style.setProperty('--cat-fur-dark', shadeHex(fur, -42));
+  cat.style.setProperty('--cat-fur-light', shadeHex(fur, 34));
+  cat.style.setProperty('--cat-spot', spot);
+  cat.style.setProperty('--cat-spot-dark', shadeHex(spot, -38));
+  cat.style.setProperty('--cat-belly', belly);
+  cat.style.setProperty('--collar-color', collar?.color || '#9e2a22');
+  cat.dataset.pattern = catConfig.pattern || 'tabby';
+  cat.dataset.collar = catConfig.collar || 'none';
+  cat.dataset.hat = catConfig.hat || 'none';
+  cat.dataset.face = catConfig.face || 'none';
+}
+
 function mountCatIfNeeded() {
   const mount = document.getElementById('catSvgMount');
   if (mount && !mount.dataset.built) {
