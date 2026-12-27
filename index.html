@@ -2518,9 +2518,7 @@ loadCloudData();
 async function updateLastSeen() {
   const { data: { user } } = await sb.auth.getUser();
   if (!user) return;
-  await sb.from('profiles')
-    .update({ last_seen: new Date().toISOString() })
-    .eq('id', user.id);
+  await sb.from('profiles').update({ last_seen: new Date().toISOString() }).eq('id', user.id);
 }
 
 let presenceTimer = null;
@@ -2581,7 +2579,7 @@ async function openFriendProfile(userId) {
     .single();
 
   if (error || !p) {
-    body.innerHTML = `<p class="fp-empty">Ошибка загрузки профиля</p>`;
+    body.innerHTML = '<p class="fp-empty">Ошибка загрузки профиля</p>';
     return;
   }
 
