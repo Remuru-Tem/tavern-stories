@@ -917,10 +917,13 @@ select option{background:#fffdf6;color:var(--ink);}
   transform-box: fill-box;
   animation: earTwitch 6.5s ease-in-out infinite;
 }
+/* ось вращения — основание уха: дёргается только кончик */
+.cat-ear-l { transform-origin: 60% 100%; }
+.cat-ear-r { transform-origin: 40% 100%; animation-delay: -2.7s; }
 @keyframes earTwitch {
   0%, 88%, 100% { transform: rotate(0deg); }
-  91% { transform: rotate(-4deg); }
-  94% { transform: rotate(3deg); }
+  91% { transform: rotate(-6deg); }
+  94% { transform: rotate(3.5deg); }
 }
 
 /* Хвост: вложенные шарниры (никогда не отрывается) */
@@ -938,13 +941,13 @@ select option{background:#fffdf6;color:var(--ink);}
 @keyframes tsMid  { 0%,100% { transform: rotate(-1.5deg); } 50% { transform: rotate(2.2deg); } }
 @keyframes tsTip  { 0%,75%,100% { transform: rotate(0deg); } 82% { transform: rotate(-8deg); } 90% { transform: rotate(5deg); } }
 
-/* Ходьба: хвост трубой плавно колышется */
-.pose-walk .tail-root { animation: twRoot 2.6s ease-in-out infinite; }
-.pose-walk .tail-mid  { animation: twMid  2.6s ease-in-out -0.55s infinite; }
-.pose-walk .tail-tip  { animation: twTip  2.6s ease-in-out -1.1s infinite; }
-@keyframes twRoot { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
-@keyframes twMid  { 0%,100% { transform: rotate(-7deg); } 50% { transform: rotate(9deg); } }
-@keyframes twTip  { 0%,100% { transform: rotate(-10deg); } 50% { transform: rotate(12deg); } }
+/* Ходьба: хвост трубой мягко колышется, без дёрганья */
+.pose-walk .tail-root { animation: twRoot 3.4s ease-in-out infinite; }
+.pose-walk .tail-mid  { animation: twMid  3.4s ease-in-out -0.9s infinite; }
+.pose-walk .tail-tip  { animation: twTip  3.4s ease-in-out -1.8s infinite; }
+@keyframes twRoot { 0%,100% { transform: rotate(-2.5deg); } 50% { transform: rotate(3deg); } }
+@keyframes twMid  { 0%,100% { transform: rotate(-3.5deg); } 50% { transform: rotate(4.5deg); } }
+@keyframes twTip  { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(6.5deg); } }
 
 /* Клубочек: медленное сонное дыхание хвоста */
 .pose-curl .tail-root { animation: tcRoot 4.4s ease-in-out infinite; }
@@ -2884,24 +2887,24 @@ function buildCatSvgMarkup() {
       <path d="M14 -18 Q22 -30 30 -32" stroke-width="1" opacity="0.7" fill="none"/>
     </g>`;
 
-  /* Пушистые уши с кисточками */
+  /* Пушистые уши с кисточками: прилеплены к макушке, дёргаются только кончиками */
   const ears = `
     <g class="cat-ear-l">
-      <path d="M-28 -22 Q-36 -48 -30 -58 Q-15 -50 -8 -32 Z" fill="url(#furGrad)"/>
-      <path d="M-25 -26 Q-31 -44 -27 -52 Q-17 -46 -12 -33 Z" fill="url(#earInner)"/>
+      <path d="M-28 -20 Q-36 -44 -26 -57 Q-11 -49 -6 -29 Z" fill="url(#furGrad)"/>
+      <path d="M-24 -24 Q-30 -40 -24 -49 Q-14 -43 -10 -31 Z" fill="url(#earInner)"/>
       <g stroke="#fff8e8" stroke-width="1.4" stroke-linecap="round" opacity="0.9">
-        <path d="M-29 -55 Q-33 -64 -36 -66"/>
-        <path d="M-26 -48 Q-29 -56 -32 -58"/>
-        <path d="M-22 -30 L-24 -40 M-18 -31 L-19 -39"/>
+        <path d="M-27 -54 Q-31 -63 -34 -65"/>
+        <path d="M-24 -47 Q-27 -55 -30 -57"/>
+        <path d="M-20 -32 L-22 -42 M-16 -33 L-17 -41"/>
       </g>
     </g>
     <g class="cat-ear-r">
-      <path d="M8 -32 Q15 -50 30 -58 Q36 -48 28 -22 Z" fill="url(#furGrad)"/>
-      <path d="M12 -33 Q17 -46 27 -52 Q31 -44 25 -26 Z" fill="url(#earInner)"/>
+      <path d="M6 -29 Q11 -49 26 -57 Q36 -44 28 -20 Z" fill="url(#furGrad)"/>
+      <path d="M10 -31 Q14 -43 24 -49 Q30 -40 24 -24 Z" fill="url(#earInner)"/>
       <g stroke="#fff8e8" stroke-width="1.4" stroke-linecap="round" opacity="0.9">
-        <path d="M29 -55 Q33 -64 36 -66"/>
-        <path d="M26 -48 Q29 -56 32 -58"/>
-        <path d="M22 -30 L24 -40 M18 -31 L19 -39"/>
+        <path d="M27 -54 Q31 -63 34 -65"/>
+        <path d="M24 -47 Q27 -55 30 -57"/>
+        <path d="M20 -32 L22 -42 M16 -33 L17 -41"/>
       </g>
     </g>`;
 
@@ -2943,31 +2946,31 @@ function buildCatSvgMarkup() {
 
   /* Шляпы (высокие — на макушку, капюшон/бант — у основания ушей) */
   const hatsAt = (tx, ty, scale = 1) => `
-    <g class="hat-group hat-wizard" transform="translate(${tx} ${ty - 42}) scale(${scale})">
+    <g class="hat-group hat-wizard" transform="translate(${tx} ${ty - 46}) scale(${scale})">
       <ellipse cx="0" cy="0" rx="34" ry="7.5" fill="#323f29" stroke="#182112" stroke-width="1.4"/>
       <path d="M-18 0 Q-7 -36 3 -52 Q14 -38 18 0 Z" fill="url(#hatGrad)" stroke="#182112" stroke-width="1.4"/>
       <path d="M-14 -3 Q0 -10 14 -3" stroke="#b88628" stroke-width="2.8" fill="none"/>
       <polygon points="3,-36 5.5,-30 12,-30 7,-26 8.5,-20 3,-23.5 -2.5,-20 -1,-26 -6,-30 0.5,-30" fill="#f0c353"/>
     </g>
-    <g class="hat-group hat-bard" transform="translate(${tx} ${ty - 42}) scale(${scale})">
+    <g class="hat-group hat-bard" transform="translate(${tx} ${ty - 46}) scale(${scale})">
       <ellipse cx="0" cy="0" rx="31" ry="6.8" fill="#4c2f1b" stroke="#241308" stroke-width="1.4"/>
       <path d="M-16 0 Q0 -27 16 0 Z" fill="#6a4226" stroke="#241308" stroke-width="1.4"/>
       <path d="M-13 -2 Q0 -6 13 -2" stroke="#b88628" stroke-width="2.4" fill="none"/>
       <path d="M12 -9 Q33 -35 40 -21 Q29 -18 18 -4 Z" fill="#dfb968" stroke="#876114" stroke-width="1.1"/>
     </g>
-    <g class="hat-group hat-cap" transform="translate(${tx} ${ty - 42}) scale(${scale})">
+    <g class="hat-group hat-cap" transform="translate(${tx} ${ty - 46}) scale(${scale})">
       <path d="M-20 0 Q-22 -19 0 -20 Q22 -19 20 0 Z" fill="#783c1d" stroke="#361809" stroke-width="1.4"/>
       <path d="M-23 0 Q0 6 23 0" stroke="#4a2612" stroke-width="3.8" fill="none" stroke-linecap="round"/>
       <path d="M12 -14 Q26 -25 32 -10 Q22 -11 14 -7 Z" fill="#d98a4a" stroke="#783c1d" stroke-width="1.1"/>
     </g>
-    <g class="hat-group hat-crown" transform="translate(${tx} ${ty - 42}) scale(${scale})">
+    <g class="hat-group hat-crown" transform="translate(${tx} ${ty - 46}) scale(${scale})">
       <path d="M-17 0 L-21 -16 L-8.5 -7 L0 -21 L8.5 -7 L21 -16 L17 0 Z" fill="url(#goldGrad)" stroke="#6e4d0e" stroke-width="1.5" stroke-linejoin="round"/>
       <circle cx="0" cy="-9" r="2.8" fill="#b02c24"/>
       <circle cx="-11" cy="-5" r="1.8" fill="#296496"/>
       <circle cx="11" cy="-5" r="1.8" fill="#296496"/>
     </g>
     <g class="hat-group hat-flower" transform="translate(${tx} ${ty - 38}) scale(${scale})">
-      <g transform="translate(-22 -5)">
+      <g transform="translate(-29 8)">
         <path d="M0 0 Q-4 10 -2 20" stroke="#4d782c" stroke-width="2.2" fill="none"/>
         <circle cx="0" cy="-5.5" r="4.6" fill="#f7c6d9" stroke="#c47290" stroke-width=".8"/>
         <circle cx="5.5" cy="-1.5" r="4.6" fill="#f7c6d9" stroke="#c47290" stroke-width=".8"/>
@@ -2977,7 +2980,7 @@ function buildCatSvgMarkup() {
         <circle cx="0" cy="0" r="3.3" fill="#f0c353" stroke="#b88628" stroke-width=".7"/>
       </g>
     </g>
-    <g class="hat-group hat-straw" transform="translate(${tx} ${ty - 40}) scale(${scale})">
+    <g class="hat-group hat-straw" transform="translate(${tx} ${ty - 44}) scale(${scale})">
       <ellipse cx="0" cy="0" rx="38" ry="9" fill="#dfc07a" stroke="#826220" stroke-width="1.5"/>
       <path d="M-17 0 Q0 -21 17 0 Z" fill="#cfa95c" stroke="#826220" stroke-width="1.5"/>
       <path d="M-16 -1.5 Q0 3.5 16 -1.5" stroke="#96261f" stroke-width="3" fill="none"/>
@@ -3081,7 +3084,7 @@ function buildCatSvgMarkup() {
         <ellipse cx="0" cy="0" rx="36" ry="30"/>
       </clipPath>
       <clipPath id="clipWalkBody">
-        <path d="M48 162 C46 132 68 112 104 108 C142 104 172 110 188 128 C198 140 194 160 176 170 C154 180 108 182 82 176 C62 172 52 170 48 162 Z"/>
+        <path d="M58 156 C58 124 84 104 122 104 C158 104 184 118 192 140 C197 156 188 170 166 175 C132 183 94 180 74 171 C63 166 58 162 58 156 Z"/>
       </clipPath>
       <clipPath id="clipWalkHead">
         <ellipse cx="0" cy="0" rx="34" ry="29"/>
@@ -3174,18 +3177,7 @@ function buildCatSvgMarkup() {
         <path d="M146 190 L146 185 M138 191 L138 186" stroke="rgba(55,30,12,.45)" stroke-width="1.1" stroke-linecap="round"/>
       </g>
 
-      <!-- ПЫШНОЕ ЖАБО / ГРИВА НА ГРУДИ (многослойные мягкие пряди, как на фото) -->
-      <path d="M92 106 C84 126 86 152 102 166 C110 172 118 170 122 164 C126 172 136 172 140 164 C146 170 156 170 162 162 C176 148 176 124 168 106 C154 96 106 96 92 106 Z" fill="url(#maneGrad)"/>
-      <path d="M102 112 C96 130 98 150 110 160 C116 164 122 160 124 154 C128 162 136 160 138 154 C142 160 148 160 154 152 C162 140 162 124 158 112 C146 104 114 104 102 112 Z" fill="#fffdf8" opacity="0.65"/>
-      <g class="cat-fur-strand" stroke="#c9ae88" stroke-width="1.2" opacity="0.58">
-        <path d="M106 122 Q102 138 108 152"/>
-        <path d="M118 118 Q116 136 120 154"/>
-        <path d="M130 118 Q130 136 130 156"/>
-        <path d="M142 118 Q144 136 140 154"/>
-        <path d="M154 122 Q158 138 152 152"/>
-      </g>
-
-      <!-- ОШЕЙНИК (между гривой и подбородком) -->
+      <!-- ОШЕЙНИК (на шее) -->
       ${allCollarsAt(130, 108, 0)}
 
       <!-- ================= ГОЛОВА ================= -->
@@ -3222,11 +3214,12 @@ function buildCatSvgMarkup() {
           <path d="M-14 18 L-18 23 M14 18 L18 23 M-18 8 L-22 10 M18 8 L22 10"/>
         </g>
 
+        ${hatsAt(0, 0, 1)}
+        ${ears}
         ${eyeOpen}
         ${muzzle}
         ${whiskers}
         ${faceGroup}
-        ${hatsAt(0, 0, 1)}
       </g>
     </g>
 
@@ -3236,8 +3229,8 @@ function buildCatSvgMarkup() {
     <g class="pose pose-walk">
       <ellipse cx="118" cy="198" rx="76" ry="9.5" fill="rgba(20,10,2,.28)" filter="url(#softBlur)"/>
 
-      <!-- ХВОСТ ТРУБОЙ (крепление 56,136, вложенные шарниры) -->
-      <g transform="translate(56 136)">
+      <!-- ХВОСТ ТРУБОЙ (крепление из крупа 62,124, вложенные шарниры) -->
+      <g transform="translate(62 124)">
         <g class="tail-root">
           <path d="M8 4 C-12 6 -28 -4 -34 -24 C-36 -34 -28 -40 -20 -36 C-14 -33 -14 -24 -16 -17 C-20 -5 -10 6 8 8 Z" fill="url(#furGrad)"/>
           <g transform="translate(-28 -28)">
@@ -3269,13 +3262,13 @@ function buildCatSvgMarkup() {
         <path d="M82 191 L82 186 M89 191 L89 186" stroke="rgba(55,30,12,.45)" stroke-width="1.1" stroke-linecap="round"/>
       </g>
 
-      <!-- ТЕЛО (прогиб спины, пушистый живот) -->
+      <!-- ТЕЛО (компактный корпус, дуга спины, грудь поднята к голове) -->
       <g filter="url(#furSoft)">
-        <path d="M48 162 C46 132 68 112 104 108 C142 104 172 110 188 128 C198 140 194 160 176 170 C154 180 108 182 82 176 C62 172 52 170 48 162 Z" fill="url(#furGrad)"/>
+        <path d="M58 156 C58 124 84 104 122 104 C158 104 184 118 192 140 C197 156 188 170 166 175 C132 183 94 180 74 171 C63 166 58 162 58 156 Z" fill="url(#furGrad)"/>
       </g>
-      <path d="M48 162 C46 132 68 112 104 108 C142 104 172 110 188 128 C198 140 194 160 176 170 C154 180 108 182 82 176 C62 172 52 170 48 162 Z" fill="url(#furBackShade)"/>
+      <path d="M58 156 C58 124 84 104 122 104 C158 104 184 118 192 140 C197 156 188 170 166 175 C132 183 94 180 74 171 C63 166 58 162 58 156 Z" fill="url(#furBackShade)"/>
       <!-- Пушистый подвес живота -->
-      <path d="M84 172 C96 180 132 180 156 170 C148 180 110 184 84 172 Z" fill="url(#maneGrad)" opacity="0.75"/>
+      <path d="M78 168 C96 177 134 177 156 166 C148 176 108 180 78 168 Z" fill="url(#maneGrad)" opacity="0.75"/>
 
       <!-- Окрас тела -->
       <g clip-path="url(#clipWalkBody)">
@@ -3298,12 +3291,6 @@ function buildCatSvgMarkup() {
         </g>
       </g>
 
-      <!-- Грудка / жабо на ходу -->
-      <path d="M164 108 C180 118 184 142 170 160 C160 168 146 164 140 156 C152 146 158 126 162 108 Z" fill="url(#maneGrad)" opacity="0.95"/>
-      <g class="cat-fur-strand" stroke="#c9ae88" stroke-width="1.1" opacity="0.55">
-        <path d="M166 122 Q164 134 158 144 M174 124 Q173 138 168 148"/>
-      </g>
-
       <!-- ПЕРЕДНИЕ ЛАПЫ -->
       <g class="cat-leg-fl">
         <path d="M148 146 C142 162 142 176 148 188 L162 188 C158 174 160 160 166 148 Z" fill="url(#furGrad)"/>
@@ -3316,7 +3303,7 @@ function buildCatSvgMarkup() {
         <path d="M170 193 L170 188 M177 193 L177 188" stroke="rgba(55,30,12,.45)" stroke-width="1.1" stroke-linecap="round"/>
       </g>
 
-      ${allCollarsAt(178, 124, 18)}
+      ${allCollarsAt(184, 122, 12)}
 
       <!-- ГОЛОВА (в 3/4) -->
       <g transform="translate(198 98)">
@@ -3337,8 +3324,9 @@ function buildCatSvgMarkup() {
             <path d="M10 -26 C22 -28 32 -14 24 -4 C18 4 6 -8 10 -26 Z" fill="var(--cat-spot, #5c3216)"/>
           </g>
         </g>
-        ${eyeOpen}${muzzle}${whiskers}${faceGroup}
         ${hatsAt(0, 0, 0.95)}
+        ${ears}
+        ${eyeOpen}${muzzle}${whiskers}${faceGroup}
       </g>
     </g>
 
@@ -3411,8 +3399,9 @@ function buildCatSvgMarkup() {
             <path d="M10 -24 C20 -26 30 -12 22 -2 C16 4 4 -8 10 -24 Z" fill="var(--cat-spot, #5c3216)"/>
           </g>
         </g>
-        ${eyeClosed}${muzzle}${whiskers}${faceGroup}
         ${hatsAt(0, 0, 0.9)}
+        ${ears}
+        ${eyeClosed}${muzzle}${whiskers}${faceGroup}
       </g>
 
       <g class="zzz" fill="#f6d573" font-family="Cinzel, serif" font-weight="700" opacity="0">
